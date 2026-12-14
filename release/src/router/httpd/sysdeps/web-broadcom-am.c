@@ -536,6 +536,8 @@ sta_list:
 			if (leaselistptr) free(leaselistptr);
 
 			if (found) {
+				/* dnsmasq accepts any printable char before '@' in client hostnames */
+				replace_chars(tmp, JS_UNSAFE_CHARS, '_');
 				if (str_escape_quotes(hostnameentry, tmp, sizeof(hostnameentry)) == 0 )
 					strlcpy(hostnameentry, tmp, sizeof(hostnameentry));
 			} else {
@@ -719,6 +721,8 @@ sta_list:
 					if (leaselistptr) free(leaselistptr);
 
 					if (found) {
+						/* dnsmasq accepts any printable char before '@' in client hostnames */
+						replace_chars(tmp, JS_UNSAFE_CHARS, '_');
 						if (str_escape_quotes(hostnameentry, tmp, sizeof(hostnameentry)) == 0 )
 							strlcpy(hostnameentry, tmp, sizeof(hostnameentry));
 					} else {

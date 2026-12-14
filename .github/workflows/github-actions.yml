@@ -2,8 +2,14 @@ name: Images
 run-name: "Building images 🚀"
 on:
   push:
-    # Update-feed and documentation commits must not restart firmware builds.
+    # Only master and tags need a push build.  Feature branches are built
+    # through their pull request, so pushing a branch that also has an open
+    # PR does not start the same build twice.
     # Path filters are not evaluated for tag pushes, so tags still build.
+    branches:
+      - master
+    tags:
+      - '**'
     paths-ignore:
       - 'updates/**'
       - '**/*.md'
@@ -20,7 +26,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # Key on the branch name so a pull_request run supersedes the push run of
+  # the same branch (github.head_ref is only set for pull_request events).
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

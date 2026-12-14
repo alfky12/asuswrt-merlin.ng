@@ -1,11 +1,169 @@
 Asuswrt-Merlin GNUton's builds Changelog
 ========================
 
+3004.388.13_2 (11-Dec-2026)
+  - NOTE: the Asuswrt-Merlin project and its related repos,
+          including Gnuton's, were moved to a new Github
+          Organization called Asuswrt-Merlin.
+
+          https://github.com/Asuswrt-Merlin
+
+          There is also a new am-buildtools repo that contains
+          the previous build/merge scripts, as well
+          as new Docker containers used to compile the firmware
+
+  - NOTE: Asuswrt-Merlin releases are now PGP-signed.
+
+  - UPDATED: OpenSSL to 3.5.10.
+  - UPDATED: OpenVPN to 2.7.10.
+  - UPDATED: Tor to 0.4.9.17
+  - UPDATED: zlib to 1.3.2 (ported from 388_25817)
+  - UPDATED: CA bundle (removing the emSign signing certs)
+  - FIXED: Webui code injection through malicious UPnP
+           comment (andrewfader)
+  - FIXED: httpd could crash on malformed AiMesh data file
+           (chrisfu)
+  - FIXED: CVE-2026-139281 in the kernel.
+  - FIXED: Webui injection through malicious DHCP hostname
+           (Wentian Zong)
+  - FIXED: Various issues, and CVE-2021-31879, CVE-2026-15146,
+           CVE-2026-58469/58470/58471/58472 affecting wget 1.25
+           (backported from upstream wget repo by Wentian Zong)
+  - FIXED: Various dnsmasq issues, many related to DNSSEC.
+           Backported fixes from upstream.
+  - FIXED: Webui script injection on Wireless Log page
+           (Wentian Zong)
+  - FIXED: Internet Speed iframe might have the wrong height
+           (backported fix from 102_40585)
+
+
+3004.388.13 (7-Nov-2026)
+  - NEW: Migrated all devices to OpenSSL 3.5.
+         To work around closed source components linked against
+         OpenSSL 1.1.1, a shim was developped to pretend being
+         the openssl 1.1.1 library, redirecting calls to the
+         actual 3.5.x library.  A similar shim for 1.0.0.0 was
+         also implemented for WTFast.  (RSDNTWK)
+  - NEW: IPv6 support in Tor.  Previously, any IPv6 traffic
+         would leak outside of the proxy.  (Claude)
+  - UPDATED: amtm to 7.0. (decoderman)
+  - UPDATED: tor to 0.4.9.11.
+  - UPDATED: zoneinfo data to 2026c.
+  - UPDATED: OpenVPN to 2.7.8.
+  - UPDATED: haveged to 1.9.27.
+  - CHANGED: Tweaks to OpenVPN Server and Tor pages.  Use
+             the new CSS radio switcher instead of old
+             switcherplugin.
+  - CHANGED: Stop forcing FTP TLS to be (re-)enabled after
+             a firmware upgrade.
+  - CHANGED: Removed emSign ECC Root CA - G3 signing cert
+             from the CA bundle.
+  - FIXED: Various issues with Dual WAN failover/failback,
+           and DNS probing (TheUnboundDeveloper/Claude)
+  - FIXED: Various issues with the "Internet is down"
+           redirection page (TheUnboundDeveloper/Claude)
+  - FIXED: CVE-2026-107159 in miniupnpd.
+  - FIXED: Webui would stall or fail to load certain
+           elements when using Chrome on a self-signed
+           certificate. (Claude)
+
+
+3004.388.12_2 (20-Aug-2026)
+  - UPDATED: OpenVPN to 2.7.6.
+  - UPDATED: miniupnpd to 2.3.11.
+  - CHANGED: When downgrading an OVPN server from TLS Encrypt V2
+             mode to tls auth mode, the V2 key will be replaced
+             with an appropriate V1 key.
+  - FIXED: Cannot connect to gaming servers if a game forwards
+           a port through UPnP (3004.388.12 regression)
+  - FIXED: A couple of potential security issues in httpd and
+           ipsec cert handling
+  - FIXED: netstat-nat would return an empty list if no option
+           is selected on the Netool webui interface
+
+
+3004.388.12 (31-July-2026)
+  - NOTE: There has been important changes to OpenVPN, some
+          necessary with the update to OpenVPN 2.7.  Make
+          sure you read the details below, especially if
+          running an OpenVPN server with deprecated features
+          that have now been removed.
+
+  - NEW: Added tls-crypt V2 authentication support to OpenVPN
+         servers.  Don't forget to generate a client key for
+         each client that will connect to you.  The keys can
+         be generated from the webui, after you have started
+         the server with TLS control set to "Encrypt Channel
+         V2".  A new button will appear that can generate
+         a new client key each time you click on it.
+  - UPDATED: Merged with GPL 388_25633.
+  - UPDATED: dnsmasq to 2.93 + some backports.
+  - UPDATED: OpenVPN to 2.7.5.
+  - UPDATED: tor to 0.4.8.22.
+  - UPDATED: curl to 8.17 (backport from 102_39848).
+  - UPDATED: wget to 1.25 (backport from 102_39848).
+  - UPDATED: dropbear to 2026.94.
+  - UPDATED: miniupnpd to 2.3.10-g91eeeae.
+  - UPDATED: haveged to 1.9.22.
+  - CHANGED: Added new 2024 DNSSEC trust anchor, which will
+             start being used in October 2026.
+  - CHANGED: VPN Status page can now detect running but
+             non-connected WireGuard client tunnels, and
+             report them as being in an error state.
+  - CHANGED: Include two separate miniupnpd builds - with,
+             and without IGDv2 support.  Run the appropriate
+             version based on whether the user enables IGDv2
+             or not.  This is to improve compatibility, as
+             IGDv2 support is still problematic for some
+             clients, and cannot be fully disabled at
+             run time.
+  - CHANGED: dhcpc-event script will now be run after the event
+             occured rather than before, allowing it to modify
+             what was applied to the router configuration.
+  - CHANGED: Tweaks to temperature and last 24 traffic charts
+             (Joel Samson)
+  - FIXED: Multiple minor CVE for OpenSSL 1.1: CVE-2025-68160,
+           CVE-2025-69418, CVE-2025-69419, CVE-2025-69420,
+           CVE-2025-69421, CVE-2026-22795, CVE-2026-22796,
+           CVE-2026-28387, CVE-2026-28388, CVE-2026-28389,
+           CVE-2026-7383, CVE-2026-9076, CVE-2026-34180,
+           CVE-2026-42766 and CVE-2026-45447 (backports
+           by RSDNTWK)
+  - FIXED: Starting a client through VPNDirector would fail to
+           update routing rules.
+  - FIXED: Security issue on the Site Survey page
+           (reported by Sasha Romijn).
+  - FIXED: UPnP port forwards not working if port forwarding
+           or NAT weren't already enabled (patch from Asus)
+  - FIXED: hostname missing from hosts file (regression from
+           GPL merge)
+  - FIXED: ntpd stops answering after a few days (workaround
+           by restarting it every 24 hours)
+  - FIXED: Option to show/hide DHCP events was missing.
+  - FIXED: IPv6 DDNS update would repeat when using a custom
+           script (dave14305)
+  - REMOVED: Support for secret static key authentication
+             from both OpenVPN clients and servers.  Deprecated
+             since 2.7.0, and considered outdated in terms of
+             security.
+  - REMOVED: Compression support from OpenVPN server.  Update
+             your client configs if you were using it.
+             Client support is still available for backward
+             compatibility with old remote server setups,
+             but expect it to be removed from OpenVPN 2.8.
+             If for some reason you absolutely need it for
+             your server (despite the security implications),
+             you can still enable it through the Custom settings.
+  - REMOVED: Some obsolete/non-working OpenVPN settings such
+             as fast-io (no longer working with 2.7) or data
+             cipher (were replaced with NCP a few years ago).
+
+
 3004.388.11_1-gnuton1 (10-Jun-2026)
   - UPDATED: Upstream code to 3004.388.11
   - UPDATED: Merged GPL 388_25575
   - REMOVED: AiCloud support, due to security reasons.
-  
+
 
 3004.388.11 (26-Dec-2025)
   - NOTE: AiCloud has been removed from Asuswrt-Merlin due
@@ -248,7 +406,6 @@ Asuswrt-Merlin GNUton's builds Changelog
              releases).
 
 
-<<<<<<< HEAD
 3004.388.7_1-gnuton1 (09-June-2024)
   - ADDED: XT kernel module for SDK 5.04 models
          Allows Skynet and other addons to work
@@ -257,8 +414,6 @@ Asuswrt-Merlin GNUton's builds Changelog
   - FIXED: RT-AX82U V2 firmware upgrade not working
 
 
-=======
->>>>>>> 3004.388.9
 3004.388.7 (26-Apr-2024)
   - NOTE: RT-AX56U is exceptionally included in this release.
 
@@ -310,23 +465,17 @@ Asuswrt-Merlin GNUton's builds Changelog
   - REMOVED: Temperature page (charts are now part of the redesigned
              Tools->Sysinfo page).
 
-<<<<<<< HEAD
 3004.388.6_2-gnuton1 (4-Apr-2024)
   - ADDED: Support for TUF-AX3000 V2
   - ADDED: Support for RT-AX58U V2
-=======
->>>>>>> 3004.388.9
 
 3004.388.6_2 (26-Feb-2024)
   - UPDATED: dnsmasq to 2.90 (resolves CVE 2023-50868 and CVE 2023-50387).
   - FIXED: LACP support was missing on the XT12.
 
-<<<<<<< HEAD
 3004.388.6_0-gnuton1 (25-Feb-2024)
   - ADDED: Support for RT-AX5400
 
-=======
->>>>>>> 3004.388.9
 
 3004.388.6 (20-Jan-2024)
   - NOTE: Since Asus provided GPL code for the RT-AX56U, this model
@@ -353,14 +502,11 @@ Asuswrt-Merlin GNUton's builds Changelog
            on the Forwarded Ports page.
 
 
-<<<<<<< HEAD
 3004.388.5_0-gnuton1 (29-Dec-2023)
   - ADDED: Support for RT-AX82U_V2
   - FIXED: AiMesh icons for TUF UI
 
 
-=======
->>>>>>> 3004.388.9
 3004.388.5 (2-Dec-2023)
   - UPDATED: OpenSSL to 1.1.1w.
   - UPDATED: Curl to 8.4.0.
@@ -385,13 +531,10 @@ Asuswrt-Merlin GNUton's builds Changelog
            having USB 3.0 ports
 
 
-<<<<<<< HEAD
 3004.388.4_0-gnuton1 (25-Oct-2023)
   - NEW: Merged with GPL 388_23588.
 
 
-=======
->>>>>>> 3004.388.9
 3004.388.4 (21-Aug-2023)
   - NOTE: In preparation for the new 3.0.0.6 codebase, the version
           string will now start with 3004 or 3006 to match with
@@ -430,19 +573,16 @@ Asuswrt-Merlin GNUton's builds Changelog
 
 388.3 (9-June-2023)
   - NOTE: This release is only available for the RT-AX88U_Pro.
-<<<<<<< HEAD
   - NEW: Merged with GPL 388_23110, adding support for a new
          RT-AX88U PRO hardware revision.
 
 388.2_2_0-gnuton1 (1-Jun-2023)
   - UPDATED: Merged GPL 388_22582 for the ZenWifi devices
   - UPDATED: Merged GPL 388_22525 for all routers but not Zen
-=======
 
   - NEW: Merged with GPL 388_23110, adding support for a new
          RT-AX88U PRO hardware revision.
 
->>>>>>> 3004.388.9
 
 388.2_2 (7-May-2023)
   - UPDATED: Merged GPL 388_22668 for the XT12 (only)
@@ -497,10 +637,7 @@ Asuswrt-Merlin GNUton's builds Changelog
   - FIXED: ICMPv6 pings would be dropped when DoS protection
            was enabled (regression in 388.1).
 
-<<<<<<< HEAD
-=======
 
->>>>>>> 3004.388.9
 388.1 (3-Dec-2022)
   - NOTE: This release is only available for AX models.
           AC models will remain on the 386_xx release branch.
@@ -572,14 +709,11 @@ Asuswrt-Merlin GNUton's builds Changelog
              not supported by kernel 4.19, so it wasn't working)
 
 
-<<<<<<< HEAD
 386.08_0-gnuton1 (8-Oct-2022)
   - NOTE: This release is only available for the DSL-AX82U and RT-AX92U.
   - NEW: Added support for the RT-AX92U.
   - FIX: FlexQOS for TUF devices.
   
-=======
->>>>>>> 3004.388.9
 386.8 (13-Aug-2022)
   - NOTE: This release is only available for the RT-AX88U as
           well as the two new models listed below.
@@ -605,7 +739,6 @@ Asuswrt-Merlin GNUton's builds Changelog
            characters (like emojis or other UTF8 entities)
 
 
-<<<<<<< HEAD
 
 386.07_2-gnuton1 (6-Aug-2022)
   - NEW: Added support for TUF-AX3000
@@ -614,8 +747,6 @@ Asuswrt-Merlin GNUton's builds Changelog
   - FIXED: WiFi insight page for TUF models
 
 
-=======
->>>>>>> 3004.388.9
 386.7_2 (24-July-2022)
   - UPDATED: openssl to 1.1.1q.
   - UPDATED: RT-AX86U driver + SDK updated to latest upstream version

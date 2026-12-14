@@ -161,6 +161,8 @@ build_fw()
 			CHANGELOG="Changelog-NG.txt"
 		elif [[ "$FWNAME" == *"3006_102"* ]]; then
 			CHANGELOG="Changelog-3006.txt"
+		elif [[ "$FWNAME" == *"900"* ]]; then
+			echo "Test build, no changelog"
 		else
 			CHANGELOG="Changelog-386.txt"
 		fi
@@ -234,6 +236,7 @@ clean_tree()
 
 echo "--- $(date +%R) - Global cleanup..."
 mkdir -p "$STAGE_LOC/backup"
+mv -n "$STAGE_LOC"/sha256sums-ng.txt "$STAGE_LOC"/sha256sums-ng-$(date +%Y%m%d).txt
 mv "$STAGE_LOC"/* "$STAGE_LOC/backup/" 2>/dev/null
 cp "$SRC_LOC/README-merlin.txt" "$STAGE_LOC/"
 cp "$SRC_LOC"/Changelog*.txt "$STAGE_LOC/"
@@ -437,8 +440,7 @@ if [ "$BAC5300" = "y" ]; then
 	build_fw amng.ac5300 release/src-rt-7.14.114.x/src rt-ac5300 &
 fi
 
-sleep 5\
-
+sleep 3
 echo "--- $(date +%R) - All builds launched, please wait..."
 
 wait
@@ -461,7 +463,6 @@ fi
 
 echo
 cd "$STAGE_LOC" || exit 1
-mv -n sha256sums-ng.txt sha256sums-ng-$(date +%Y%m%d).txt
 sha256sum *.trx  | unix2dos >> sha256sums-ng.txt
 sha256sum *.w  | unix2dos >> sha256sums-ng.txt
 sha256sum *.pkgtb  | unix2dos >> sha256sums-ng.txt

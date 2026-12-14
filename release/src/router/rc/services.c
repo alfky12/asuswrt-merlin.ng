@@ -1425,7 +1425,7 @@ int write_etc_hosts()
 
 			if (ip && *ip != '\0' && hostname && *hostname != '\0' && is_valid_hostname(hostname))
 			{
-				fprintf(fp, "%s %s.%s\n", ip, hostname, lan_domain);
+				fprintf(fp, "%s %s.%s %s\n", ip, hostname, lan_domain, hostname);
 			}
 		}
 		free(nv);
@@ -2020,16 +2020,18 @@ void start_dnsmasq(void)
 		/* DNS server */
 		value = nvram_safe_get("ipv6_dns1_x");
 		value2 = nvram_safe_get("ipv6_dns2_x");
-		const char *p = NULL, *p2 = NULL;
-		if ((*value && *(p = ipv6_address(value))) || (*value2 && *(p2 = ipv6_address(value2)))) {
+		/* ipv6_address() returns a static buffer, so test each value right away */
+		int valid = *value && *ipv6_address(value);
+		int valid2 = *value2 && *ipv6_address(value2);
+		if (valid || valid2) {
 #if defined(RTCONFIG_IPV6) && (defined(RTAX82_XD6) || defined(RTAX82_XD6S) || defined(XD6_V2) || defined(ET12))
 			if (!strncmp(nvram_safe_get("territory_code"), "CH", 2))
 				nvram_unset("ipv6_dns");
 #endif
 		fprintf(fp, "dhcp-option=lan,option6:23,%s%s%s\n",
-				(*value && *p ? value : "0.0.0.0"),
-				(*value && *p && *value2 && *p2 ? "," : ""),
-				(*value2 && *p2 ? value2 : ""));
+				(valid ? value : ""),
+				(valid && valid2 ? "," : ""),
+				(valid2 ? value2 : ""));
 		} else
 			fprintf(fp, "dhcp-option=lan,option6:23,[::]\n");
 
@@ -2443,10 +2445,12 @@ void add_ip6_lanaddr(void)
 {
 	char ip[INET6_ADDRSTRLEN + 4];
 	const char *p;
+	int prefix_len;
 
 	p = ipv6_router_address(NULL);
 	if (*p) {
-		snprintf(ip, sizeof(ip), "%s/%d", p, nvram_get_int(ipv6_nvname("ipv6_prefix_length")) ? : 64);
+		prefix_len = nvram_get_int(ipv6_nvname("ipv6_prefix_length"));
+		snprintf(ip, sizeof(ip), "%s/%d", p, (prefix_len > 64 ? prefix_len : 64));
 		eval("ip", "-6", "addr", "add", ip, "dev", nvram_safe_get("lan_ifname"));
 		if (!nvram_match(ipv6_nvname("ipv6_rtr_addr"), (char*)p))
 			nvram_set(ipv6_nvname("ipv6_rtr_addr"), (char*)p);
@@ -4789,6 +4793,10 @@ start_ddns(char *caller, int isAidisk)
 		service = "default@freedns.afraid.org";
 	else if (strcmp(server, "FREEMYIP.COM") == 0)
 		service = "default@freemyip.com";
+	else if (strcmp(server, "PUBYUN.COM") == 0)
+		service = "dyndns@3322.org";
+	else if (strcmp(server, "DNSPOD.CN") == 0)
+		service = "dnspod.cn";
 	else if (strcmp(server, "WWW.TUNNELBROKER.NET") == 0) {
 		service = "default@tunnelbroker.net";
 		eval("iptables", "-t", "filter", "-D", "INPUT", "-p", "icmp", "-s", "66.220.2.74", "-j", "ACCEPT");
@@ -4833,6 +4841,8 @@ start_ddns(char *caller, int isAidisk)
 	}
 	else if (strcmp(server, "DOMAINS.GOOGLE.COM") == 0)
 		service = "default@domains.google.com";
+	else if (strcmp(server, "CLOUDFLARE.COM") == 0)
+		service = "cloudflare.com";
 #endif
 	else if (strcmp(server, "WWW.ORAY.COM") == 0) {
 		service = "peanuthull", asus_ddns = 2;
@@ -5366,16 +5376,6 @@ start_syslogd(void)
 			syslogd_argv[argc++] = "1024";
 		else
 #endif
-#ifdef RTCONFIG_HND_ROUTER
-#ifdef RTCONFIG_DBLOG
-		if(nvram_match("dblog_adj_syslog", "1"))
-		{
-			syslogd_argv[argc++] = "1024";
-			nvram_set("dblog_adj_syslog", "0");
-		}
-		else
-#endif /* RTCONFIG_DBLOG */
-#endif /* RTCONFIG_HND_ROUTER */
 		syslogd_argv[argc++] = nvram_safe_get("log_size");
 	}
 	if (nvram_invmatch("log_level", "")) {
@@ -6926,8 +6926,7 @@ void start_upnp(void)
 					"serial=%s\n"
 					"uuid=%s\n"
 #ifdef RTCONFIG_IGD2
-					"ipv6_disable=%s\n"
-					"lease_file6=/tmp/upnp.leases6\n"
+					"%s\n"
 #endif
 					"lease_file=%s\n",
 					get_wan_ifname(unit),
@@ -6950,7 +6949,7 @@ void start_upnp(void)
 					get_productid(),
 					nvram_get("serial_no") ? : serial, uuid,
 #ifdef RTCONFIG_IGD2
-					nvram_get_int("upnp_pinhole_enable") ? "no" : "yes",
+					nvram_get_int("upnp_pinhole_enable") ? "lease_file6=/tmp/upnp.leases6" : "",
 #endif
 					"/tmp/upnp.leases");
 
@@ -7126,8 +7125,8 @@ void start_upnp(void)
 				use_custom_config("upnp", "/etc/upnp/config");
 				run_postconf("upnp", "/etc/upnp/config");
 #ifdef RTCONFIG_IGD2
-				if (!nvram_get_int("upnp_pinhole_enable"))
-					xstart("miniupnpd", "-f", "/etc/upnp/config", "-1");
+				if (nvram_get_int("upnp_pinhole_enable"))
+					xstart("miniupnpd-igdv2", "-f", "/etc/upnp/config");
 				else
 #endif
 					xstart("miniupnpd", "-f", "/etc/upnp/config");
@@ -7148,6 +7147,10 @@ void stop_upnp(void)
 	}
 
 	killall_tk("miniupnpd");
+#ifdef RTCONFIG_IGD2
+	killall_tk("miniupnpd-igdv2");
+#endif
+
 #ifdef RTCONFIG_AUPNPC
 	stop_aupnpc();
 #endif
@@ -19965,8 +19968,8 @@ int start_nat_rules(void)
 	if (nat_state == NAT_STATE_NORMAL) {
 #if defined(RTCONFIG_QCA) || defined(RTCONFIG_RALINK)
 		setup_ct_timeout(TRUE);
-		setup_udp_timeout(TRUE);
 #endif
+		setup_udp_timeout(TRUE);
 		return nat_state;
 }
 
@@ -20665,6 +20668,20 @@ void start_Tor_proxy(void)
 	fprintf(fp, "AutomapHostsOnResolve 1\n");
 	fprintf(fp, "TransPort %s:%s\n", nvram_safe_get( "lan_ipaddr" ), Transport);
 	fprintf(fp, "DNSPort %s:%s\n", nvram_safe_get( "lan_ipaddr" ), Dnsport);
+#ifdef RTCONFIG_IPV6
+	if (ipv6_enabled()) {
+		/* Bind the same TransPort/DNSPort to the LAN's IPv6 address so that
+		 * the ip6tables PREROUTING REDIRECT rules (see write_tor_nat_rules6()
+		 * in rc/firewall.c) have somewhere local to land. Tor accepts both
+		 * IPv4 and IPv6 traffic on these ports by default (IPv6Traffic is on
+		 * unless explicitly disabled), so no extra flags are needed here. */
+		const char *lan6_ip = ipv6_router_address(NULL);
+		if (lan6_ip && *lan6_ip) {
+			fprintf(fp, "TransPort [%s]:%s\n", lan6_ip, Transport);
+			fprintf(fp, "DNSPort [%s]:%s\n", lan6_ip, Dnsport);
+		}
+	}
+#endif
 	fprintf(fp, "RunAsDaemon 1\n");
 	fprintf(fp, "DataDirectory /tmp/.tordb\n");
 	fprintf(fp, "AvoidDiskWrites 1\n");
@@ -21026,6 +21043,10 @@ ddns_custom_updated_main(int argc, char *argv[])
 	if ((argc == 2 && !strcmp(argv[1], "1")) || (argc == 1)) {
 		nvram_set("ddns_status", "1");
 		nvram_set("ddns_updated", "1");
+#ifdef RTCONFIG_IPV6
+		if (nvram_get_int("ddns_ipv6_update"))
+			nvram_set("ddns_ipv6_updated", "1");
+#endif
 		nvram_set("ddns_return_code", "200");
 		nvram_set("ddns_return_code_chk", "200");
 		nvram_set("ddns_server_x_old", nvram_safe_get("ddns_server_x"));

@@ -70,6 +70,10 @@
 #include "vpn_utils.h"
 #endif
 
+#if defined(RTCONFIG_OOKLA) || defined(RTCONFIG_OOKLA_LITE)
+#include "ookla_common.h"
+#endif
+
 #if defined(RTCONFIG_PTHSAFE_POPEN)
 #if defined(RTCONFIG_QCA)
 #define	popen	PS_popen
@@ -2998,6 +3002,7 @@ extern const char *find_word(const char *buffer, const char *word);
 extern int remove_word(char *buffer, const char *word);
 extern void trim_space(char *str);
 extern void replace_char(char *str, char find, char replace);
+extern void replace_chars(char *str, const char *chars, char replace);
 extern int str_escape_quotes(const char *output, const char *input, int outsize);
 extern void toLowerCase(char *str);
 extern void toUpperCase(char *str);
@@ -4974,19 +4979,22 @@ enum{
 };
 
 enum{
-	ASUS_PP_AUTOUPGRADE,
-	ASUS_PP_ASD,
-	ASUS_PP_AHS,
-	ASUS_PP_ACCOUNT_BINDING,
-	ASUS_PP_CONFIG_TRANSFER,
-	ASUS_PP_DDNS,
-	ASUS_PP_MAX,
+	ASUS_PP_AUTOUPGRADE = 1,
+	ASUS_PP_ASD = 2,
+	ASUS_PP_AHS = 3,
+	ASUS_PP_ACCOUNT_BINDING = 4,
+	ASUS_PP_CONFIG_TRANSFER = 5,
+	ASUS_PP_DDNS = 6,
+	ASUS_PP_AFC = 7,
+	ASUS_PP_LICENSE_UPDATE_V5 = 8,
+	ASUS_PP_MAX
 };
 
 struct ASUS_PP_table {
 	char *name;
 	char *version;
 	int id;
+	int force_sign;
 };
 extern struct ASUS_PP_table ASUS_PP_t[];
 
@@ -4994,6 +5002,7 @@ extern int webapi_get_b(const int id, char *buf, size_t len);
 extern int get_ASUS_privacy_policy_state(const int id);
 extern int get_ASUS_privacy_policy(void);
 extern int get_ASUS_privacy_policy_ver(const int id);
+extern void init_asus_pp_eula(void);
 extern char *rfctime(const time_t *timep, char *ts_string, int len);
 extern void update_ntp_ts(time_t bf_time, int ntp_diff_ts);
 extern int validate_rc_service(const char *value);
@@ -5048,5 +5057,7 @@ enum {
 	GU_REASON_BLOCK       = 3   // gu is blocked
 };
 #endif
+
+extern int is_safe_app_name(const char *app_name);
 
 #endif	/* !__SHARED_H__ */

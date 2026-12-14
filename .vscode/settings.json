@@ -1,0 +1,12 @@
+{
+    "files.watcherExclude": {
+        "**/release/*/kernel/**": true,
+        "**/release/*/bcmdrivers/**": true
+    },
+    "C_Cpp.files.exclude": {
+        "**/release/*/kernel/**": true,
+        "**/release/*/bcmdrivers/**": true,
+        "**/release/src-rt*/router/**": true
+    },
+    "C_Cpp.default.compilerPath": "",
+}
