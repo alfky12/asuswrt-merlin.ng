@@ -1,0 +1,640 @@
+/* webui-modern-pages.css
+ * Page-specific fixes where the legacy cascade breaks in modern mode: System
+ * (theme row), Network Map/AiMesh/QoS device-map surfaces, AiProtection
+ * cards, System Status panels, Parental Controls cards, IPv6/VPN status
+ * tables. Base shell rules live in webui-modern.css.
+ *
+ * Intentionally legacy: QoS band artwork, topology canvases, device-map
+ * sprite icons, login/QIS/error pages and popups.
+ *
+ * Consumes --wm-* aliases and the semantic --green-50/--red-50 tokens, with
+ * plain fallbacks on page-specific surfaces. No @import, external URLs or
+ * second palette. !important is reserved for inline styles and legacy
+ * high-specificity or !important rules.
+ */
+
+/* device-map bands */
+/* device-map.css paints opaque pastel banners; shared by Network Map, AiMesh and QoS. */
+html[data-webui-theme="modern"] .top-messgae,
+html[data-webui-theme="modern"] .top-messgaea,
+html[data-webui-theme="modern"] .top-messgae3 {
+	background-color: var(--wm-surface-alt, #181818);
+	color: var(--wm-text, #fff);
+}
+
+/* Plain dark-on-light helper text without a background of its own. */
+html[data-webui-theme="modern"] .top-messgae1,
+html[data-webui-theme="modern"] .top-messgae2 {
+	color: var(--wm-text-muted, #b3b3b3);
+}
+
+/* device-map statuses */
+
+/* .status is the light "current state" strip in the device list. */
+html[data-webui-theme="modern"] .status {
+	background-color: var(--wm-surface-raised, #262626);
+	border: 1px solid var(--wm-border, rgba(255, 255, 255, 0.14));
+	color: var(--wm-text, #fff);
+}
+
+/* Table header rows. */
+html[data-webui-theme="modern"] .tbg {
+	background-color: var(--wm-surface-raised, #262626);
+	color: var(--wm-text, #fff);
+}
+
+/* Body rows. */
+html[data-webui-theme="modern"] .tbg1,
+html[data-webui-theme="modern"] .tbg1a,
+html[data-webui-theme="modern"] .tbg2,
+html[data-webui-theme="modern"] .tbg2a,
+html[data-webui-theme="modern"] .tbg3 {
+	background-color: var(--wm-surface-alt, #181818);
+	color: var(--wm-text, #fff);
+}
+
+/* Semantic status text: green = online/OK, red = blocked/offline. */
+html[data-webui-theme="modern"] .tbg2,
+html[data-webui-theme="modern"] .tbg2a {
+	color: var(--green-50, #6fc371);
+}
+
+html[data-webui-theme="modern"] .tbg3 {
+	color: var(--red-50, #e75b4b);
+}
+
+/* Centred bold label; it has no background in the legacy stylesheet. */
+html[data-webui-theme="modern"] .text {
+	color: var(--wm-text, #fff);
+}
+
+/* The legacy title strip paints title-bg.gif behind black text. */
+html[data-webui-theme="modern"] .title1 {
+	background-color: var(--wm-surface-raised, #262626);
+	background-image: none;
+	color: var(--wm-text, #fff);
+}
+
+/* device-map controls */
+
+/* Legacy .input is shared with radio/checkbox controls; repaint text inputs only. */
+html[data-webui-theme="modern"] .input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="submit"]):not([type="button"]) {
+	background-color: var(--wm-surface-alt, #181818);
+	border: 1px solid var(--wm-border-strong, rgba(255, 255, 255, 0.24));
+	border-radius: var(--wm-radius-sm, 0.25rem);
+	color: var(--wm-text, #fff);
+	font-family: inherit;
+	padding: 2px 6px;
+}
+
+html[data-webui-theme="modern"] .input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="submit"]):not([type="button"]):focus-visible {
+	border-color: var(--wm-accent, #248dff);
+	box-shadow: var(--wm-focus-ring, 0 0 0 2px rgba(36, 141, 255, 0.2));
+	outline: none;
+}
+
+/* .button is a light blue control or a wrapper around .button_gen. */
+html[data-webui-theme="modern"] .button {
+	background-color: var(--wm-surface-raised, #262626);
+	border: 1px solid var(--wm-border, rgba(255, 255, 255, 0.14));
+	border-radius: var(--wm-radius-sm, 0.25rem);
+	color: var(--wm-text, #fff);
+	cursor: pointer;
+	font-family: inherit;
+}
+
+html[data-webui-theme="modern"] .button:hover {
+	border-color: var(--wm-accent, #248dff);
+}
+
+/* Network Map/AiMesh badges: replace the bright #06CCDE chip with a dark
+ * surface and accent ring. Keep the 28x11 footprint; flex centring keeps the
+ * 9px label inside the 11px box. */
+html[data-webui-theme="modern"] .band_block {
+	align-items: center;
+	background-color: var(--wm-surface-raised, #262626);
+	box-shadow: inset 0 0 0 1px var(--wm-accent, #248dff);
+	color: var(--wm-text, #fff);
+	display: flex;
+	justify-content: center;
+	overflow: hidden;
+}
+
+/* client_function.js and device-map/amesh.asp write style="color:#000000" on
+ * the inner span and .band_txt/.band_txt_chrome force black; beat it inline. */
+html[data-webui-theme="modern"] .band_block span {
+	color: var(--wm-text, #fff) !important; /* JS sets an inline color:#000 */
+}
+
+/* device-map tables */
+
+/* Legacy .table1px/.line use saturated blue/grey borders. */
+html[data-webui-theme="modern"] .table1px,
+html[data-webui-theme="modern"] .table1px th,
+html[data-webui-theme="modern"] .table1px td {
+	border-color: var(--wm-border, rgba(255, 255, 255, 0.14));
+}
+
+html[data-webui-theme="modern"] .line {
+	border-bottom-color: var(--wm-border, rgba(255, 255, 255, 0.14));
+}
+
+/* network map icons */
+html[data-webui-theme="modern"] #iconInternet,
+html[data-webui-theme="modern"] #iconInternet_primary,
+html[data-webui-theme="modern"] #iconInternet_secondary,
+html[data-webui-theme="modern"] #iconRouter,
+html[data-webui-theme="modern"] #iconClient,
+html[data-webui-theme="modern"] .iconUSBdisk:not([id^="ring_USBdisk_"]),
+html[data-webui-theme="modern"] .iconM2:not([id^="ring_USBdisk_"]),
+html[data-webui-theme="modern"] .iconAMesh,
+html[data-webui-theme="modern"] .iconAMesh_dis,
+html[data-webui-theme="modern"] .iconPrinter,
+html[data-webui-theme="modern"] .iconmodem,
+html[data-webui-theme="modern"] #iconWebcam {
+	background-image: none !important; /* index.asp writes inline sprite backgrounds */
+	background-color: var(--wm-accent-hover, #61adff) !important; /* inline style.background */
+	-webkit-mask-image: var(--wm-page-icon);
+	mask-image: var(--wm-page-icon);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: var(--wm-page-icon-size, 64px);
+	mask-size: var(--wm-page-icon-size, 64px);
+}
+
+html[data-webui-theme="modern"] #iconInternet a,
+html[data-webui-theme="modern"] #iconInternet_primary a,
+html[data-webui-theme="modern"] #iconInternet_secondary a {
+	background-image: none;
+}
+
+html[data-webui-theme="modern"] #iconInternet,
+html[data-webui-theme="modern"] #iconInternet_primary,
+html[data-webui-theme="modern"] #iconInternet_secondary {
+	--wm-page-icon: url("/images/webui-modern/icons/wan.svg");
+	--wm-page-icon-size: 76px;
+}
+
+html[data-webui-theme="modern"] #iconRouter { --wm-page-icon: url("/images/webui-modern/icons/router.svg"); --wm-page-icon-size: 76px; }
+html[data-webui-theme="modern"] #iconClient { --wm-page-icon: url("/images/webui-modern/icons/users.svg"); --wm-page-icon-size: 68px; }
+/* The ring_USBdisk_* wrappers keep their inline white_04.gif and no mask. */
+html[data-webui-theme="modern"] .iconUSBdisk:not([id^="ring_USBdisk_"]),
+html[data-webui-theme="modern"] .iconM2:not([id^="ring_USBdisk_"]) { --wm-page-icon: url("/images/webui-modern/icons/usb.svg"); --wm-page-icon-size: 58px; }
+html[data-webui-theme="modern"] .iconAMesh { --wm-page-icon: url("/images/webui-modern/icons/aimesh.svg"); --wm-page-icon-size: 64px; }
+html[data-webui-theme="modern"] .iconAMesh_dis { --wm-page-icon: url("/images/webui-modern/icons/aimesh.svg"); --wm-page-icon-size: 64px; background-color: var(--wm-text-muted, #b3b3b3) !important; /* disabled node stays grey */ }
+html[data-webui-theme="modern"] .iconPrinter { --wm-page-icon: url("/images/webui-modern/icons/printer.svg"); --wm-page-icon-size: 60px; }
+html[data-webui-theme="modern"] .iconmodem { --wm-page-icon: url("/images/webui-modern/icons/modem.svg"); --wm-page-icon-size: 64px; }
+html[data-webui-theme="modern"] #iconWebcam { --wm-page-icon: url("/images/webui-modern/icons/webcam.svg"); --wm-page-icon-size: 60px; }
+
+/* USB app icons */
+
+/* APP_Installation.asp paints app glyphs from one sprite
+ * (USBExt/app_list_active.svg) with per-ID background-position; modern uses
+ * accent line icons. The mask is on ::after, never .app_list: the element is
+ * 45x42 and ::before is an 80x80 status circle that extends outside it. */
+html[data-webui-theme="modern"] .app_list {
+	background-image: none;
+	/* Explicit fallback for installed-app IDs without a dedicated icon. */
+	--wm-app-icon: url("/images/webui-modern/icons/usb.svg");
+}
+
+html[data-webui-theme="modern"] .app_list::after {
+	background-color: var(--wm-accent, #248dff);
+	content: "";
+	inset: 0;
+	-webkit-mask: var(--wm-app-icon) center / contain no-repeat;
+	mask: var(--wm-app-icon) center / contain no-repeat;
+	pointer-events: none;
+	position: absolute;
+	z-index: 0;
+}
+
+/* Keep the status circle above the glyph; ::after otherwise paints over it. */
+html[data-webui-theme="modern"] .app_list::before {
+	z-index: 1;
+}
+
+/* IDs come from default_apps_array[i][3] and apps_array[i][0] + "_png";
+ * case is significant (Aidisk_png, PrinterServer_png, TimeMachine_png). */
+html[data-webui-theme="modern"] #Aidisk_png {
+	--wm-app-icon: url("/images/webui-modern/icons/usb.svg");
+}
+
+html[data-webui-theme="modern"] #server_png,
+html[data-webui-theme="modern"] #mediaserver_png,
+html[data-webui-theme="modern"] #mediaserver2_png {
+	--wm-app-icon: url("/images/webui-modern/icons/server.svg");
+}
+
+html[data-webui-theme="modern"] #PrinterServer_png {
+	--wm-app-icon: url("/images/webui-modern/icons/printer.svg");
+}
+
+html[data-webui-theme="modern"] #modem_png {
+	--wm-app-icon: url("/images/webui-modern/icons/modem.svg");
+}
+
+html[data-webui-theme="modern"] #downloadmaster_png,
+html[data-webui-theme="modern"] #DownloadAcceleration_png {
+	--wm-app-icon: url("/images/webui-modern/icons/download.svg");
+}
+
+html[data-webui-theme="modern"] #aicloud_png {
+	--wm-app-icon: url("/images/webui-modern/icons/cloud.svg");
+}
+
+html[data-webui-theme="modern"] #TimeMachine_png {
+	--wm-app-icon: url("/images/webui-modern/icons/clock.svg");
+}
+
+html[data-webui-theme="modern"] #fileflex_png {
+	--wm-app-icon: url("/images/webui-modern/icons/document.svg");
+}
+
+/* AiProtection */
+
+/* Home cards still use the legacy PNG hero art; use the modern line set. */
+html[data-webui-theme="modern"] .AiProtection_01,
+html[data-webui-theme="modern"] .AiProtection_02 {
+	background-image: none;
+	background-color: var(--wm-accent-hover, #61adff);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 88px 88px;
+	mask-size: 88px 88px;
+}
+
+html[data-webui-theme="modern"] .AiProtection_01 {
+	-webkit-mask-image: url("/images/webui-modern/icons/router.svg");
+	mask-image: url("/images/webui-modern/icons/router.svg");
+}
+
+html[data-webui-theme="modern"] .AiProtection_02 {
+	-webkit-mask-image: url("/images/webui-modern/icons/shield.svg");
+	mask-image: url("/images/webui-modern/icons/shield.svg");
+}
+
+/* The weakness scan popup is a light-grey table inside a dark overlay. */
+html[data-webui-theme="modern"] .weakness_status {
+	background-color: var(--wm-surface-raised, #262626);
+	color: var(--wm-text, #fff);
+}
+
+html[data-webui-theme="modern"] .weakness_status th,
+html[data-webui-theme="modern"] .weakness_status td {
+	border-bottom-color: var(--wm-border, rgba(255, 255, 255, 0.14));
+}
+
+/* The pastel pills keep light fills, so their text/links stay dark. */
+html[data-webui-theme="modern"] .weakness_status .status_no,
+html[data-webui-theme="modern"] .weakness_status .status_no_risk,
+html[data-webui-theme="modern"] .weakness_status .status_yes,
+html[data-webui-theme="modern"] .weakness_status .status_no a,
+html[data-webui-theme="modern"] .weakness_status .status_no_risk a,
+html[data-webui-theme="modern"] .weakness_status .status_yes a {
+	color: var(--neutral-120, #0b0b0b);
+}
+
+/* System */
+
+/* The theme row's select and its description share one FormTable cell. */
+html[data-webui-theme="modern"] #webui_theme_mode_tr #webui_theme_mode {
+	min-width: 12em;
+}
+
+html[data-webui-theme="modern"] #webui_theme_mode_tr .formfontdesc {
+	margin: 6px 0 2px;
+	max-width: 44em;
+}
+
+/* System Status */
+/* NM_style.css paints a grey gradient and Times New Roman heading; flatten it. */
+html[data-webui-theme="modern"] .statusTitle {
+	background: var(--wm-surface-raised, #262626);
+	border: 1px solid var(--wm-border, rgba(255, 255, 255, 0.14));
+	border-bottom: 0;
+	border-radius: var(--wm-radius, 0.625rem) var(--wm-radius, 0.625rem) 0 0;
+	box-shadow: none;
+	color: var(--wm-text, #fff);
+	font-family: inherit;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+html[data-webui-theme="modern"] .statusTitle #helpname {
+	text-shadow: none;
+	font-family: inherit;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"] .NM_radius_bottom_container {
+	background-color: var(--wm-surface, #1c1c1e);
+	border: 1px solid var(--wm-border, rgba(255, 255, 255, 0.14));
+	border-top: 0;
+	border-radius: 0 0 var(--wm-radius, 0.625rem) var(--wm-radius, 0.625rem);
+	box-shadow: none;
+}
+
+/* router_status.asp draws black bar tracks and 8px labels; keep data colours. */
+html[data-webui-theme="modern"] .bar-container {
+	background-color: var(--wm-surface-raised, #262626);
+	box-shadow: inset 0 0 0 1px var(--wm-border, rgba(255, 255, 255, 0.14));
+}
+
+html[data-webui-theme="modern"] .svg-block {
+	background-color: var(--wm-surface-alt, #181818);
+	border-radius: var(--wm-radius-sm, 0.25rem);
+}
+
+html[data-webui-theme="modern"] .svg-block text {
+	fill: var(--wm-text-muted, #b3b3b3);
+	font-family: inherit;
+	font-size: 10px;
+}
+
+/* Status tabs/info blocks: remaining legacy surfaces on device-map panels. */
+html[data-webui-theme="modern"] .unit-block,
+html[data-webui-theme="modern"] .info-content,
+html[data-webui-theme="modern"] .tab-block {
+	background-color: var(--wm-surface-raised, #262626);
+	color: var(--wm-text, #fff);
+}
+
+html[data-webui-theme="modern"] .info-title {
+	color: var(--wm-text-muted, #b3b3b3);
+}
+
+html[data-webui-theme="modern"] .tab-click,
+html[data-webui-theme="modern"] .tab-block:hover {
+	background-color: var(--wm-accent-strong, #006ce1);
+}
+
+/* Widen port labels only on status/AiMesh strips; the VLAN page keeps its grid. */
+html[data-webui-theme="modern"] #phy_ports .port_status_bg .label_W_bg > div,
+html[data-webui-theme="modern"] #phy_ports .port_status_bg .label_L_bg > div,
+html[data-webui-theme="modern"] .port_status_bg.aimesh_page .label_W_bg > div,
+html[data-webui-theme="modern"] .port_status_bg.aimesh_page .label_L_bg > div {
+	flex: 1 1 64px;
+}
+
+html[data-webui-theme="modern"] #phy_ports .port_status_bg .port_text,
+html[data-webui-theme="modern"] .port_status_bg.aimesh_page .port_text {
+	font-size: 12px;
+	line-height: 1.2;
+	width: 100%;
+}
+
+/* Parental Controls category descriptions are informational; keep the
+ * global .hint-color warning colour for real warnings elsewhere. */
+html[data-webui-theme="modern"] #mainTable_table .hint-color {
+	color: var(--wm-text-muted, #b3b3b3);
+}
+
+/* Inline no-data rows use color:#FFCC00; match start/semicolon so
+ * background-color:#FFCC00 is not caught. */
+html[data-webui-theme="modern"] .FormTable td:is([style^="color:#FFCC00"], [style^="color: #FFCC00"], [style*=";color:#FFCC00"], [style*="; color:#FFCC00"], [style*="; color: #FFCC00"]),
+html[data-webui-theme="modern"] .FormTable_table td:is([style^="color:#FFCC00"], [style^="color: #FFCC00"], [style*=";color:#FFCC00"], [style*="; color:#FFCC00"], [style*="; color: #FFCC00"]),
+html[data-webui-theme="modern"] .list_table td:is([style^="color:#FFCC00"], [style^="color: #FFCC00"], [style*=";color:#FFCC00"], [style*="; color:#FFCC00"], [style*="; color: #FFCC00"]) {
+	color: var(--wm-text-muted, #b3b3b3) !important; /* inline no-data/placeholder */
+}
+
+/* AiProtection_WebProtector.asp writes color:#FFCC00 inline. */
+html[data-webui-theme="modern"] .tableNoRule {
+	color: var(--wm-text-muted, #b3b3b3) !important; /* inline #FFCC00 */
+}
+
+/* Main_IPV6Status_Content.asp writes the "No IPv6 clients." span with an
+ * inline color:#FFCC00; only !important can mute it on the dark surface. */
+html[data-webui-theme="modern"] #ipv6clientsblock span[style*="color:#FFCC00"] {
+	color: var(--wm-text-muted, #b3b3b3) !important; /* inline #FFCC00 */
+}
+
+/* Advanced_IPv6_Content.asp and Advanced_IPv61_Content.asp: inputCtrl()
+ * writes inline grey backgrounds (#CCCCCC disabled, #596E74 enabled); keep
+ * the dark table surfaces, including the dual-WAN unit-1 containers. */
+html[data-webui-theme="modern"] :is(#basic_config, #ipv6_wan_setting, #ipv6_lan_setting, #ipv6_dns_setting, #auto_config, #ipv61_wan_setting, #ipv61_lan_setting, #ipv61_dns_setting) :is(input[type="text"], select)[style*="background-color"] {
+	background-color: var(--wm-surface-alt, #181818) !important; /* inputCtrl inline grey */
+}
+
+/* AiProtection home cards use the legacy #444f53 surface. */
+html[data-webui-theme="modern"] .block_bg {
+	background: var(--wm-surface-raised, #262626);
+}
+
+/* AiProtection_HomeProtection.asp writes the descriptive copy inline as
+ * font-size:14px;color:#FC0; keep the data counters yellow. */
+html[data-webui-theme="modern"] .block_bg div[style*="font-size: 14px;color:#FC0"] {
+	color: var(--wm-text-muted, #b3b3b3) !important; /* inline #FC0 description */
+}
+
+/* Legacy card titles and counters carry an inline black text shadow. */
+html[data-webui-theme="modern"] .block_bg div[style*="text-shadow"] {
+	text-shadow: none !important; /* inline legacy text shadow */
+}
+
+/* The client list table writes #000 borders. */
+html[data-webui-theme="modern"] #mainTable_table td {
+	border-color: var(--wm-border, rgba(255, 255, 255, 0.14)) !important; /* inline #000 */
+}
+
+/* Parental Controls table */
+/* Modern-only */
+
+html[data-webui-theme="modern"] .parental_table {
+	background: transparent;
+	border: 0;
+	display: block;
+}
+
+html[data-webui-theme="modern"] .parental_table > thead,
+html[data-webui-theme="modern"] .parental_table > tbody {
+	display: block;
+}
+
+html[data-webui-theme="modern"] .parental_table > thead > tr,
+html[data-webui-theme="modern"] .parental_table > tbody > tr {
+	align-items: center;
+	background: var(--wm-surface, #1c1c1e);
+	border: 1px solid var(--wm-border, rgba(255, 255, 255, 0.14));
+	border-radius: var(--wm-radius, 0.625rem);
+	display: grid;
+	gap: 10px;
+	grid-template-columns: 110px minmax(0, 1fr) 52px 52px;
+	margin: 8px 0;
+	padding: 10px 12px;
+}
+
+html[data-webui-theme="modern"] .parental_table > thead > tr {
+	background: var(--wm-surface-raised, #262626);
+}
+
+html[data-webui-theme="modern"] .parental_table > thead > tr > td {
+	border: 0 !important; /* reset .FormTable_table thead td border */
+	color: var(--wm-text, #fff);
+	display: block;
+	font-weight: 600;
+	grid-column: 1 / -1;
+	padding: 0;
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr:first-child {
+	background: transparent;
+	border: 0;
+	margin: 0;
+	padding: 0 12px 2px;
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr > th {
+	border: 0;
+	color: var(--wm-text-muted, #b3b3b3);
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	height: auto;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+	padding: 0;
+	text-align: left;
+	width: auto;
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr > th:nth-child(3),
+html[data-webui-theme="modern"] .parental_table > tbody > tr > th:nth-child(4) {
+	font-size: 9px;
+	line-height: 1.3;
+	overflow-wrap: normal;
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr:nth-child(2) {
+	background: var(--wm-surface-alt, #181818);
+	border-style: dashed;
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr > td {
+	background: transparent;
+	border: 0 !important; /* reset .FormTable_table td/#mainTable_table border */
+	display: block;
+	padding: 0;
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr > td[colspan] {
+	grid-column: 1 / -1;
+}
+
+html[data-webui-theme="modern"] .parental_table select {
+	min-width: 0;
+	width: 100%;
+}
+
+html[data-webui-theme="modern"] .parental_table input[name="PC_mac"] {
+	box-sizing: border-box;
+	min-width: 0;
+	padding-right: 22px;
+	width: 100% !important; /* legacy inline width:255px */
+}
+
+/* Invert the #666 arrow for dark. */
+html[data-webui-theme="modern"] .parental_table #pull_arrow {
+	background: transparent !important; /* legacy grey box */
+	border: 0 !important; /* legacy outset border */
+	cursor: pointer;
+	filter: invert(1) opacity(0.85);
+	height: 18px;
+	padding: 0 !important; /* legacy 3px/4px padding */
+	position: absolute;
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 18px;
+	z-index: 1;
+}
+
+/* Add-rule cell: input/arrow/dropdown. */
+html[data-webui-theme="modern"] .parental_table > tbody > tr:nth-child(2) > td:nth-child(2) {
+	background: transparent !important; /* legacy cell surface */
+	border: 0 !important; /* inline border-bottom:2px solid #000 */
+	display: block;
+	padding: 0 !important; /* legacy cell padding */
+	position: relative;
+}
+
+/* Dark suggestion menu under the input. */
+html[data-webui-theme="modern"] .parental_table .clientlist_dropdown {
+	background: var(--wm-surface-raised, #262626);
+	border: 1px solid var(--wm-border-strong, rgba(255, 255, 255, 0.24));
+	box-sizing: border-box;
+	border-radius: var(--wm-radius-sm, 0.25rem);
+	left: 0;
+	margin: 0 !important; /* inline margin-left:32px */
+	max-height: min(240px, 40vh);
+	overflow-y: auto;
+	padding: 4px;
+	position: absolute;
+	top:100%;
+	width: 100%;
+	z-index: 220;
+}
+
+html[data-webui-theme="modern"] .parental_table .clientlist_dropdown div,
+html[data-webui-theme="modern"] .parental_table .clientlist_dropdown a {
+	background: transparent;
+	color: var(--wm-text, #fff);
+	font-family: inherit;
+}
+
+html[data-webui-theme="modern"] .parental_table .clientlist_dropdown div:hover,
+html[data-webui-theme="modern"] .parental_table .clientlist_dropdown a:hover {
+	background: var(--wm-accent-soft, rgba(36, 141, 255, 0.16));
+	color: var(--wm-text, #fff);
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr > td:nth-child(2) {
+	align-items: center;
+	display: grid;
+	gap: 10px;
+	grid-template-columns: 50px minmax(0, 1fr);
+	min-width: 0;
+}
+
+html[data-webui-theme="modern"] .parental_table td > table,
+html[data-webui-theme="modern"] .parental_table td > table > tbody,
+html[data-webui-theme="modern"] .parental_table td > table > tbody > tr {
+	display: contents;
+}
+
+html[data-webui-theme="modern"] .parental_table td > table td {
+	background: transparent;
+	border: 0 !important; /* reset nested .FormTable_table td border */
+	display: block;
+	float: none !important; /* legacy identity cell floats the icon */
+	padding: 0 !important; /* legacy 30px right padding */
+	width: auto !important; /* legacy 35%/65% widths */
+}
+
+html[data-webui-theme="modern"] .parental_table .add_btn,
+html[data-webui-theme="modern"] .parental_table .edit_btn,
+html[data-webui-theme="modern"] .parental_table .remove_btn {
+	display: block;
+	height: 32px;
+	margin: 0 auto;
+	width: 32px;
+}
+
+/* .remove_btn has no modern base rule; match add/edit. */
+html[data-webui-theme="modern"] .parental_table .remove_btn {
+	background-color: var(--wm-surface-raised, #262626);
+	background-image: url("../../images/New_ui/accountdelete.png");
+	background-position: center;
+	background-repeat: no-repeat;
+	border: 1px solid var(--wm-border, rgba(255, 255, 255, 0.14));
+	border-radius: var(--wm-radius-sm, 0.25rem);
+}
+
+html[data-webui-theme="modern"] .parental_table > tbody > tr:nth-child(2) > td:nth-child(3) {
+	color: var(--wm-text-muted, #b3b3b3);
+	text-align: center;
+}

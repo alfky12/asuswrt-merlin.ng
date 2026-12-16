@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsusWrt-Merlin.ng Web UI page fixture</title>
+<script>
+(function () {
+	/* Same legacy/modern CSS order as shell.html, plus the light
+	 * device-map.css that Network Map, AiMesh and QoS load. ?variant=light
+	 * adds the light palette after the pages layer. */
+	var modern = window.location.search.indexOf("theme=modern") !== -1;
+	var light = modern && window.location.search.indexOf("variant=light") !== -1;
+
+	if (modern) {
+		document.documentElement.setAttribute("data-webui-theme", "modern");
+		document.documentElement.setAttribute("data-webui-variant", light ? "light" : "dark");
+	}
+
+	document.write('<link rel="stylesheet" href="/www/index_style.css">');
+	document.write('<link rel="stylesheet" href="/www/form_style.css">');
+	document.write('<link rel="stylesheet" href="/www/NM_style.css">');
+	document.write('<link rel="stylesheet" href="/www/css/icon.css">');
+	document.write('<link rel="stylesheet" href="/www/device-map/device-map.css">');
+
+	if (modern) {
+		document.write('<link rel="stylesheet" href="/www/css/color-table.css">');
+		document.write('<link rel="stylesheet" href="/www/css/webui-modern/webui-modern.css">');
+		document.write('<link rel="stylesheet" href="/www/css/webui-modern/webui-modern-icons.css">');
+		document.write('<link rel="stylesheet" href="/www/css/webui-modern/webui-modern-pages.css">');
+		if (light) {
+			document.write('<link rel="stylesheet" href="/www/css/webui-modern/webui-modern-light.css">');
+		}
+	}
+})();
+</script>
+<style>
+/* Copied from AiProtection_HomeProtection.asp:45-88 so the fixture reproduces
+ * the page-level cascade: this block comes after state.js injects the modern
+ * layer, exactly like the real page's inline <style>. */
+.weakness_status{
+	width:90%;
+	background-color:#BEBEBE;
+	color:#000;border-collapse:separate !important;
+	border-radius:10px;
+}
+.weakness_status th{
+	text-align:left;
+	border-bottom:1px solid #4D595D;
+	padding-left:15px;
+	font-size:14px;
+}
+.weakness_status td{
+	border-bottom:1px solid #4D595D;
+	width:100px;
+}
+.weakness_status td>div{
+	/*background-color:#FF7575;*/ /*#1CFE16 for Yes button*/
+	border-radius:10px;
+	text-align:center;
+	padding:3px 0px;
+	width:100px;
+}
+.status_no{
+	background-color:#FF7575;
+}
+.status_no a{
+	text-decoration:underline;
+}
+.status_no_risk{
+	background-color:#EF9800;
+}
+.status_no_risk a{
+	text-decoration:underline;
+}
+.status_yes{
+	background-color:#1CFE16;
+}
+</style>
+</head>
+<body>
+
+<table class="content" align="center" cellpadding="0" cellspacing="0">
+<tbody>
+<tr>
+<td valign="top" align="left">
+
+	<div class="formfonttitle">Network Map</div>
+	<div class="top-messgae">2 clients connected &middot; AiMesh node online</div>
+
+	<table width="100%" border="1" cellpadding="4" cellspacing="0" class="table1px">
+	<tbody>
+		<tr>
+			<td class="tbg1"><div class="title1">Network Map</div></td>
+		</tr>
+		<tr>
+			<td><div class="status">WAN status: Connected</div></td>
+		</tr>
+		<tr>
+			<td>
+				<table width="100%" border="1" cellpadding="4" cellspacing="0" class="table1px">
+				<tbody>
+					<tr>
+						<td class="tbg">Device</td>
+						<td class="tbg">Address</td>
+						<td class="tbg">State</td>
+					</tr>
+					<tr>
+						<td class="tbg1">RT-AX82U</td>
+						<td class="tbg1">192.168.1.1</td>
+						<td class="tbg2">Online</td>
+					</tr>
+					<tr>
+						<td class="tbg1">Laptop</td>
+						<td class="tbg1">192.168.1.24</td>
+						<td class="tbg3">Blocked</td>
+					</tr>
+					<tr>
+						<td class="text" colspan="3">All devices are using the same network name.</td>
+					</tr>
+				</tbody>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td><div class="line">Last refresh: just now</div></td>
+		</tr>
+	</tbody>
+	</table>
+
+	<div style="margin:12px 0 24px;display:flex;flex-wrap:wrap;gap:8px;">
+		<input type="text" class="input" value="Search by name or IP" style="width:240px;">
+		<input type="button" class="button" value="Search">
+	</div>
+
+	<div class="band_block"><span class="band_txt" style="color:#000000;">5G</span></div>
+
+	<table cellpadding="0" cellspacing="0" style="margin:12px 0;">
+		<tr>
+			<td id="nmCard" bgcolor="#444f53" style="padding:12px;border-radius:10px;">
+				<div id="nmCardTitle">Network Map</div>
+				<span id="nmCardText" class="index_status">Connected</span>
+			</td>
+		</tr>
+	</table>
+
+	<div class="network-map-icons" style="display:flex;gap:12px;align-items:flex-start;">
+		<div id="iconInternet" style="background:url('/images/New_ui/networkmap/map-iconInternet.png') no-repeat 0% 0%;"></div>
+		<div id="ring_USBdisk_1" class="iconUSBdisk" style="background-image:url('/images/New_ui/networkmap/white_04.gif');z-index:1;">
+			<div id="iconUSBdisk_1" class="iconUSBdisk" style="background-image:url('/images/New_ui/networkmap/USB_2.png');background-position:1px -4px;background-size:100%;"></div>
+		</div>
+		<div id="ring_USBdisk_3" class="iconM2" style="background-image:url('/images/New_ui/networkmap/white_04.gif');z-index:1;">
+			<div id="iconUSBdisk_3" class="iconM2" style="background-image:url('/images/New_ui/networkmap/M2.png');background-position:1px -4px;background-size:100%;"></div>
+		</div>
+		<div class="iconAMesh_dis"></div>
+	</div>
+
+	<div id="clientlistPopup" class="clientlist_content" style="display:none;">
+		<table class="card_table">
+		<tbody>
+			<tr><td id="popupCardTd"><span id="popupCardText" style="color:#FFFFFF;">Client card text</span></td></tr>
+		</tbody>
+		</table>
+		<div id="popupState" class="clientState">
+			<span id="popupStateText" style="color:#FFFFFF;">Online</span>
+			<span id="popupMethodTag" class="ipMethodTag" style="color:#FFFFFF;margin-right:5px;">DHCP</span>
+		</div>
+		<div id="popupChangeIcon" class="changeClientIcon" style="clear:both;">Change icon</div>
+		<div id="popupPreviewIcon" class="client_preview_icon">
+			<div class="client_canvasUserIcon" style="width:50px;height:50px;"></div>
+		</div>
+	</div>
+
+	<div id="usericonsPopup" class="usericons_content" style="display:none;">
+		<table class="FormTable_table"><tbody><tr><td>Upload icons</td></tr></tbody></table>
+	</div>
+
+	<div id="viewListPopup" class="clientlist_viewlist" style="display:none;">
+		<span id="viewListMethodTag" class="ipMethodTag">Static</span>
+		<div id="clientDropdown" class="clientlist_dropdown">
+			<div id="clientDropdownRow">Offline client</div>
+			<a id="clientDropdownLink" href="#">Show offline</a>
+			<div id="clientDropdownExpand" class="clientlist_dropdown_expand">Show offline clients</div>
+		</div>
+	</div>
+
+	<div class="formfonttitle">AiProtection &ndash; System Log</div>
+
+	<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable">
+	<thead>
+		<tr><td colspan="2">Protection and log status</td></tr>
+	</thead>
+	<tbody>
+		<tr class="block_bg">
+			<td>Protection status</td>
+			<td>Enabled</td>
+		</tr>
+		<tr class="block_bg">
+			<td>Last log entry</td>
+			<td>Firewall: packet dropped from 192.168.1.24</td>
+		</tr>
+		<tr id="webui_theme_mode_tr">
+			<th align="right">Interface theme</th>
+			<td>
+				<select name="webui_theme_mode" id="webui_theme_mode" class="input_option">
+					<option value="legacy">Legacy</option>
+					<option value="wrt6" selected>Asuswrt 6</option>
+					<option value="wrt6-dark">Asuswrt 6 Black</option>
+				</select>
+				<div class="formfontdesc">The selected theme is applied on the next page
+					load. Switch back to Legacy to restore the original appearance.</div>
+			</td>
+		</tr>
+	</tbody>
+	</table>
+
+	<div class="formfonttitle">AiProtection &ndash; Weakness Scan</div>
+
+	<table class="weakness_status">
+	<tbody>
+		<tr>
+			<th>Security check</th>
+			<th>Status</th>
+		</tr>
+		<tr>
+			<td>Router login password</td>
+			<td><div class="status_no">Vulnerable</div></td>
+		</tr>
+		<tr>
+			<td>WPS</td>
+			<td><div class="status_no_risk">Check</div></td>
+		</tr>
+		<tr>
+			<td>Firewall</td>
+			<td><div class="status_yes">Secure</div></td>
+		</tr>
+	</tbody>
+	</table>
+
+	<div class="apply_gen">
+		<input class="button_gen" type="button" value="Apply">
+	</div>
+
+</td>
+</tr>
+</tbody>
+</table>
+
+<div class="bottom-image"></div>
+<div class="copyright">Copyright (C) 2019-2026 AsusWrt-Merlin.ng</div>
+
+<pre id="result" style="display:none;"></pre>
+<script>
+(function () {
+	var modern = document.documentElement.getAttribute("data-webui-theme") === "modern";
+	var light = document.documentElement.getAttribute("data-webui-variant") === "light";
+
+	function parseColor(value) {
+		var match = /rgba?\(([^)]+)\)/.exec(value || "");
+		if (!match) return null;
+		var parts = match[1].split(",").map(function (part) { return parseFloat(part); });
+		return {
+			r: parts[0], g: parts[1], b: parts[2],
+			a: parts.length > 3 ? parts[3] : 1
+		};
+	}
+
+	function luminance(color) {
+		var channels = [color.r / 255, color.g / 255, color.b / 255].map(function (channel) {
+			return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+		});
+		return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+	}
+
+	function contrastRatio(foreground, background) {
+		var fg = parseColor(foreground);
+		var bg = parseColor(background);
+		if (!fg || !bg) return null;
+		var light = Math.max(luminance(fg), luminance(bg));
+		var dark = Math.min(luminance(fg), luminance(bg));
+		return (light + 0.05) / (dark + 0.05);
+	}
+
+	/* Walk up until an opaque background is found, so text that sits on a
+	 * transparent cell is compared against the surface it really paints on. */
+	function effectiveBackground(element) {
+		var node = element;
+		while (node && node.nodeType === 1) {
+			var color = parseColor(window.getComputedStyle(node).backgroundColor);
+			if (color && color.a > 0) {
+				return "rgb(" + color.r + ", " + color.g + ", " + color.b + ")";
+			}
+			node = node.parentElement;
+		}
+		return "rgb(255, 255, 255)";
+	}
+
+	function styleOf(selector) {
+		var element = document.querySelector(selector);
+		if (!element) return null;
+		var computed = window.getComputedStyle(element);
+		var rect = element.getBoundingClientRect();
+		var bg = effectiveBackground(element);
+		return {
+			backgroundColor: computed.backgroundColor,
+			backgroundImage: computed.backgroundImage,
+			borderColor: computed.borderTopColor,
+			borderRadius: computed.borderTopLeftRadius,
+			boxShadow: computed.boxShadow,
+			color: computed.color,
+			fontFamily: computed.fontFamily,
+			maskImage: computed.maskImage,
+			webkitMaskImage: computed.webkitMaskImage,
+			bg: bg,
+			contrast: contrastRatio(computed.color, bg),
+			width: rect.width,
+			height: rect.height
+		};
+	}
+
+	document.fonts.ready.then(function () {
+		var themeSelect = document.getElementById("webui_theme_mode");
+		if (themeSelect) {
+			/* Mirror init_webui_theme_mode(): the retired modern/modern-light
+			 * values resolve to wrt6-dark/wrt6. */
+			themeSelect.value = light ? "wrt6" : (modern ? "wrt6-dark" : "legacy");
+		}
+		var data = {
+			theme: document.documentElement.getAttribute("data-webui-theme"),
+			variant: document.documentElement.getAttribute("data-webui-variant"),
+			themeSelectValue: themeSelect ? themeSelect.value : null,
+			topMessage: styleOf(".top-messgae"),
+			title1: styleOf(".title1"),
+			status: styleOf(".status"),
+			tbg: styleOf(".tbg"),
+			tbg1: styleOf(".tbg1"),
+			tbg2: styleOf(".tbg2"),
+			tbg3: styleOf(".tbg3"),
+			text: styleOf(".text"),
+			input: styleOf(".input"),
+			button: styleOf(".button"),
+			table1px: styleOf(".table1px"),
+			line: styleOf(".line"),
+			bandBlock: styleOf(".band_block"),
+			bandBlockText: styleOf(".band_block span"),
+			networkInternet: styleOf("#iconInternet"),
+			networkUsb: styleOf("#iconUSBdisk_1"),
+			networkUsbRing: styleOf("#ring_USBdisk_1"),
+			networkM2: styleOf("#iconUSBdisk_3"),
+			networkM2Ring: styleOf("#ring_USBdisk_3"),
+			networkAmeshDis: styleOf(".iconAMesh_dis"),
+			nmCard: styleOf("#nmCard"),
+			nmCardText: styleOf("#nmCardText"),
+			popup: styleOf("#clientlistPopup"),
+			popupCardTd: styleOf("#popupCardTd"),
+			popupCardText: styleOf("#popupCardText"),
+			popupStateText: styleOf("#popupStateText"),
+			popupMethodTag: styleOf("#popupMethodTag"),
+			viewListMethodTag: styleOf("#viewListMethodTag"),
+			clientDropdown: styleOf("#clientDropdown"),
+			clientDropdownRow: styleOf("#clientDropdownRow"),
+			clientDropdownLink: styleOf("#clientDropdownLink"),
+			clientDropdownExpand: styleOf("#clientDropdownExpand"),
+			popupChangeIcon: styleOf("#popupChangeIcon"),
+			popupPreviewIcon: styleOf("#popupPreviewIcon"),
+			usericonsPopup: styleOf("#usericonsPopup"),
+			content: styleOf(".content"),
+			blockBg: styleOf("tr.block_bg"),
+			formTable: styleOf(".FormTable"),
+			formTitle: styleOf(".formfonttitle"),
+			buttonGen: styleOf(".button_gen"),
+			weakness: styleOf(".weakness_status"),
+			weaknessTh: styleOf(".weakness_status th"),
+			weaknessTd: styleOf(".weakness_status td"),
+			statusNo: styleOf(".status_no"),
+			statusNoRisk: styleOf(".status_no_risk"),
+			statusYes: styleOf(".status_yes"),
+			themeRow: styleOf("#webui_theme_mode_tr"),
+			themeSelect: styleOf("#webui_theme_mode"),
+			formfontdesc: styleOf("#webui_theme_mode_tr .formfontdesc"),
+			scrollWidth: document.documentElement.scrollWidth,
+			innerWidth: window.innerWidth
+		};
+
+		document.getElementById("result").textContent = JSON.stringify(data);
+	});
+})();
+</script>
+</body>
+</html>

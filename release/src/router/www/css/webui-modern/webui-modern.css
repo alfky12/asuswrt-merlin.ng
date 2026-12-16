@@ -1,0 +1,748 @@
+/* webui-modern.css: modern dark base layer for
+ * html[data-webui-theme="modern"]. Page layouts are in webui-modern-pages.css,
+ * icons in webui-modern-icons.css; login/QIS/popups stay legacy. Colors come
+ * from color-table.css via --wm-* aliases with plain fallbacks; no color-mix(). */
+
+html[data-webui-theme="modern"] {
+	--wm-bg: var(--neutral-120, #0B0B0B);
+	--wm-surface: var(--neutral-110, #1C1C1E);
+	--wm-surface-alt: var(--neutral-100, #181818);
+	--wm-surface-raised: var(--neutral-90, #262626);
+	--wm-border: rgba(255, 255, 255, 0.14);
+	--wm-border-strong: rgba(255, 255, 255, 0.24);
+	--wm-text: #fff;
+	--wm-text-muted: var(--neutral-40, #B3B3B3);
+	--wm-accent: var(--primary-50, #248DFF);
+	--wm-accent-hover: var(--primary-40, #61ADFF);
+	--wm-accent-strong: var(--primary-60, #006CE1);
+	--wm-accent-pressed: var(--primary-70, #0051A8);
+	--wm-on-accent: #FFFFFF;
+	--wm-accent-soft: var(--primary-50-alpha-20, rgba(36, 141, 255, 0.2));
+	--wm-warning: var(--yellow-30, #FAE57D);
+	--wm-radius: var(--radius-sm, 0.625rem);
+	--wm-radius-sm: var(--radius-xs, 0.25rem);
+	--wm-focus-ring: 0 0 0 2px var(--primary-50-alpha-20, rgba(36, 141, 255, 0.2));
+	scrollbar-color: var(--neutral-80, #4D4D4D) var(--wm-bg);
+}
+
+/* canvas */
+
+html[data-webui-theme="modern"] body {
+	background-color: var(--wm-bg);
+	color: var(--wm-text);
+	font-family: var(--global-font-style, Roboto), "Helvetica Neue", Arial, sans-serif;
+	font-size: 13px;
+	text-shadow: none;
+}
+
+/* state.js show_menu() emits the banner. Legacy uses align/float and an
+ * absolute language menu; modern uses one flex row in the 54px bar, which must
+ * not clip so the dropdown can escape it. */
+html[data-webui-theme="modern"] .banner1 {
+	background: var(--wm-surface);
+	border-bottom: 1px solid var(--wm-border);
+	border-radius: var(--wm-radius) var(--wm-radius) 0 0;
+	color: var(--wm-text);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 54px;
+	padding: 0 14px;
+	box-sizing: border-box;
+}
+
+html[data-webui-theme="modern"] .banner1 > img[align="left"] {
+	float: none !important; /* legacy align/float */
+	flex: 0 0 auto;
+	width: auto;
+	height: 36px;
+}
+
+/* Let the wrapper shrink; #modelName_top inherits float:left and would escape
+ * the centering and be clipped behind the language menu. */
+html[data-webui-theme="modern"] .banner1 > div[align="center"] {
+	display: flex;
+	align-items: center;
+	flex: 0 1 auto;
+	margin: 0 !important; /* legacy -90px model-name offset */
+	min-width: 0;
+}
+
+html[data-webui-theme="modern"] .banner1 > div[style*="float:left"] {
+	float: none !important; /* legacy Merlin logo float */
+	flex: 0 0 auto;
+	margin: 0 !important; /* inline 25px left margin */
+	width: auto !important; /* inline 160px box */
+	height: auto !important; /* inline 52px box */
+}
+
+html[data-webui-theme="modern"] .banner1 > div[style*="float:left"] img {
+	display: block;
+	width: auto;
+	height: 40px;
+}
+
+html[data-webui-theme="modern"] .banner1 > a {
+	display: flex;
+	align-items: center;
+	flex: 0 0 auto;
+}
+
+html[data-webui-theme="modern"] .banner1 > a:first-of-type {
+	margin-left: auto !important; /* push logout/reboot/language right */
+}
+
+html[data-webui-theme="modern"] .banner1 > a .titlebtn {
+	margin: 0 !important; /* inline 13px top / 25px left margin */
+}
+
+/* Legacy position:absolute + 790px margin painted the language list over the
+ * logo. As a flex item anchored to the top it grows downward when open.
+ * position:relative keeps the legacy z-index:80 stacking context so the
+ * dropdown paints above the status bar. */
+html[data-webui-theme="modern"] .banner1 > .navigation {
+	align-self: flex-start;
+	flex: 0 0 auto;
+	margin: 13px 0 0 8px !important; /* legacy 790px absolute offset */
+	padding: 0;
+	position: relative;
+	width: auto;
+	z-index: 80;
+}
+
+html[data-webui-theme="modern"] #modelName_top {
+	float: none !important; /* inherited from .modelName_top */
+	line-height: 1.2;
+	margin: 0 !important; /* legacy -95px model-name offset */
+	max-width: 200px;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+html[data-webui-theme="modern"] .content {
+	background: var(--wm-surface);
+	border: 1px solid var(--wm-border);
+	border-radius: var(--wm-radius);
+	box-sizing: border-box;
+	color: var(--wm-text);
+	padding: 14px 0 24px;
+}
+
+html[data-webui-theme="modern"] .bottom-image {
+	background: none;
+	height: 24px;
+}
+
+html[data-webui-theme="modern"] .minup_bg,
+html[data-webui-theme="modern"] .mindown_bg {
+	background-color: var(--wm-surface);
+	background-image: none;
+}
+
+html[data-webui-theme="modern"] .splitLine {
+	background: var(--wm-border);
+	height: 1px;
+}
+
+html[data-webui-theme="modern"] .copyright {
+	color: var(--wm-text-muted);
+}
+
+/* state.js pulls #mainMenu above .content; cover the frame edge. */
+html[data-webui-theme="modern"] #mainMenu > div[style*="margin-top"] {
+	background: var(--wm-surface);
+	margin-left: -18px;
+	padding-left: 18px;
+}
+
+html[data-webui-theme="modern"] td[width="23"] + td #mainMenu > div[style*="margin-top"] {
+	margin-left: -24px;
+	padding-left: 24px;
+}
+
+/* menu */
+
+html[data-webui-theme="modern"] :is(.menu, .menu_blocked, .menuClicked, .menu_clicked) {
+	background: var(--wm-surface);
+	border: 1px solid var(--wm-border);
+	border-radius: var(--wm-radius);
+	color: var(--wm-text);
+	text-shadow: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html[data-webui-theme="modern"] :is(.menu, .menu_blocked, .menu_clicked) {
+	margin-top: 0;
+}
+
+html[data-webui-theme="modern"] :is(.menu, .menu_blocked, .menu_clicked)
+	+ :is(.menu, .menu_blocked, .menu_clicked) {
+	margin-top: 6px;
+}
+
+html[data-webui-theme="modern"] .menu:hover,
+html[data-webui-theme="modern"] .menu:active {
+	background-image: linear-gradient(var(--wm-accent-soft), var(--wm-accent-soft));
+	border-color: var(--wm-accent);
+	cursor: pointer;
+}
+
+html[data-webui-theme="modern"] :is(.menuClicked, .menu_clicked) {
+	background-color: var(--wm-accent-strong);
+	border-color: var(--wm-accent-strong);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"] :is(.menuClicked, .menu_clicked):hover {
+	/* Keep the active fill; show hover with a lighter ring, not lower contrast. */
+	background-color: var(--wm-accent-strong);
+	background-image: none;
+	border-color: var(--wm-accent-hover);
+	box-shadow: inset 0 0 0 1px var(--wm-accent-hover);
+}
+
+html[data-webui-theme="modern"] .menu a,
+html[data-webui-theme="modern"] .menu a:link,
+html[data-webui-theme="modern"] .menu a:visited {
+	color: var(--wm-text);
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"] .menu a:hover,
+html[data-webui-theme="modern"] .menu a:active {
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"] .menu_blocked,
+html[data-webui-theme="modern"] .menu_blocked a {
+	color: var(--wm-text-muted);
+	cursor: not-allowed;
+}
+
+/* Section labels stay visually quiet; they are not clickable menu cards. */
+html[data-webui-theme="modern"] .menu_Split {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-sizing: border-box;
+	color: var(--wm-text-muted);
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	line-height: 1.2;
+	min-height: 0;
+	padding: 12px 8px 4px;
+	text-align: left;
+	text-shadow: none;
+	text-transform: uppercase;
+}
+
+html[data-webui-theme="modern"] .menu_Split table {
+	width: 100%;
+	height: auto;
+}
+
+html[data-webui-theme="modern"] .menu_Split td {
+	padding: 0;
+}
+
+/* form containers */
+
+html[data-webui-theme="modern"] .FormTitle {
+	background: var(--wm-surface);
+	border: 1px solid var(--wm-border);
+	border-radius: var(--wm-radius);
+	box-sizing: border-box;
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"] .FormTitle > tbody > tr > td {
+	background-color: var(--wm-surface);
+}
+
+html[data-webui-theme="modern"] .FormTitle thead {
+	background-color: var(--wm-surface-raised);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"] .FormTitle tbody {
+	color: var(--wm-text);
+	line-height: 1.55;
+}
+
+/* Tabbed forms: the first tab covers the top-left corner. */
+html[data-webui-theme="modern"] #tabMenu:not(:empty)+table .FormTitle{border-top-left-radius:0}
+
+html[data-webui-theme="modern"] .FormTable,
+html[data-webui-theme="modern"] .FormTable_table {
+	background-color: var(--wm-surface);
+	border: 1px solid var(--wm-border);
+	color: var(--wm-text);
+	font-family: inherit;
+}
+
+/* Keep the firewall input grids inside the 760px form. */
+html[data-webui-theme="modern"] .FormTable_table.fw_input_grid{table-layout:fixed}
+
+html[data-webui-theme="modern"] .FormTable th,
+html[data-webui-theme="modern"] .FormTable_table th {
+	background-color: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border);
+	color: var(--wm-text-muted);
+	font-weight: 600;
+	padding: 8px 6px;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"] .FormTable td,
+html[data-webui-theme="modern"] .FormTable_table td {
+	background-color: var(--wm-surface);
+	border: 1px solid var(--wm-border);
+	color: var(--wm-text);
+	padding: 8px 6px;
+}
+
+html[data-webui-theme="modern"] .FormTable thead td,
+html[data-webui-theme="modern"] .FormTable thead th,
+html[data-webui-theme="modern"] .FormTable_table thead td,
+html[data-webui-theme="modern"] .FormTable_table thead th {
+	background: var(--wm-surface-raised);
+	border: 1px solid var(--wm-border);
+	color: var(--wm-text);
+	font-weight: 700;
+	padding: 10px 12px;
+}
+
+html[data-webui-theme="modern"] .list_table{background-color:var(--wm-surface);border-color:var(--wm-border);color:var(--wm-text)}
+html[data-webui-theme="modern"] .list_table td,
+html[data-webui-theme="modern"] .list_table th{border-color:var(--wm-border);color:var(--wm-text);font-family:inherit}
+html[data-webui-theme="modern"] .list_table th{background-color:var(--wm-surface-raised)}
+html[data-webui-theme="modern"] .list_table .whenClick{background-color:var(--wm-accent-soft);color:var(--wm-text)}
+
+/* Legacy form_style.css paints unclassed FormTable spans with a blue-grey
+ * chip; keep text spans transparent (icons keep their mask from the icon CSS). */
+html[data-webui-theme="modern"] .FormTable td span:not([class]),
+html[data-webui-theme="modern"] .FormTable_table td span:not([class]) {
+	background-color: transparent;
+	color: inherit;
+}
+
+html[data-webui-theme="modern"] .FormTable td span.hint-color,
+html[data-webui-theme="modern"] .FormTable_table td span.hint-color {
+	background-color: transparent;
+}
+
+/* Classed text spans inherit the same chip; icon spans are excluded. */
+html[data-webui-theme="modern"] .FormTable td span:is(.formfontdesc, .formfonttitle, .devicepin, .hint, .ipsec_inactive, .memlabel, .memvalue, .ratelabel),
+html[data-webui-theme="modern"] .FormTable_table td span:is(.formfontdesc, .formfonttitle, .devicepin, .hint, .ipsec_inactive, .memlabel, .memvalue, .ratelabel) {
+	background-color: transparent;
+}
+
+/* The reset above removes the legacy yellow from unclassed warning spans;
+ * keep these known warning IDs readable. #update_states is mixed
+ * success/checking/error text, so it keeps the body colour. */
+html[data-webui-theme="modern"] :is(#client_bridge_warn_text, #client_nat_warn_text, #client_ca_warn_text, #wl_nmode_x_hint, #ftpPortConflict, #pptpd_conflict) {
+	color: var(--wm-warning, #FAE57D);
+}
+
+/* Repeater/AP mode-mismatch rows use inline color:#FFCC00, not no-data text. */
+html[data-webui-theme="modern"] #repeaterModeHint_desc,
+html[data-webui-theme="modern"] #repeaterModeHint td {
+	color: var(--wm-warning, #FAE57D) !important; /* inline mode-mismatch warning */
+}
+
+/* typography */
+
+html[data-webui-theme="modern"] .formfonttitle {
+	color: var(--wm-text);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"] .formfontcontent {
+	color: var(--wm-text);
+	font-family: inherit;
+	font-size: 12px;
+}
+
+html[data-webui-theme="modern"] .formfontdesc {
+	color: var(--wm-text-muted);
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+html[data-webui-theme="modern"] .formfontdesc a,
+html[data-webui-theme="modern"] .formlinkfont {
+	color: var(--wm-accent-hover);
+	text-decoration: underline;
+}
+
+html[data-webui-theme="modern"] .formfontdesc a:hover,
+html[data-webui-theme="modern"] .formlinkfont:hover {
+	color: var(--wm-accent);
+}
+
+html[data-webui-theme="modern"] .hintstyle,
+html[data-webui-theme="modern"] .hintstyle:link,
+html[data-webui-theme="modern"] .hintstyle:visited {
+	color: var(--wm-accent-hover);
+	cursor: help;
+	text-decoration: none;
+}
+
+html[data-webui-theme="modern"] .hintstyle:hover {
+	color: var(--wm-accent);
+	text-decoration: underline;
+}
+
+html[data-webui-theme="modern"] #overDiv_table1 {
+	text-shadow: none;
+}
+
+/* inputs */
+
+html[data-webui-theme="modern"] .input_option,
+html[data-webui-theme="modern"] .input_option_lang,
+html[data-webui-theme="modern"] .input_option_left {
+	background-color: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border-strong);
+	border-radius: var(--wm-radius-sm);
+	color: var(--wm-text);
+	font-family: inherit;
+	font-size: 13px;
+	height: 30px;
+	padding: 2px 8px;
+}
+
+html[data-webui-theme="modern"] .input_option optgroup,
+html[data-webui-theme="modern"] .input_option option {
+	background-color: var(--wm-surface-raised);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"] .input_32_table,
+html[data-webui-theme="modern"] .input_30_table,
+html[data-webui-theme="modern"] .input_25_table,
+html[data-webui-theme="modern"] .input_22_table,
+html[data-webui-theme="modern"] .input_20_table,
+html[data-webui-theme="modern"] .input_18_table,
+html[data-webui-theme="modern"] .input_15_table,
+html[data-webui-theme="modern"] .input_12_table,
+html[data-webui-theme="modern"] .input_6_table,
+html[data-webui-theme="modern"] .input_3_table,
+html[data-webui-theme="modern"] .input_macaddr_table {
+	background-color: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border-strong);
+	border-radius: var(--wm-radius-sm);
+	color: var(--wm-text);
+	font-family: inherit;
+	font-size: 12px;
+	height: 26px;
+	padding: 0 6px;
+}
+
+html[data-webui-theme="modern"] textarea,
+html[data-webui-theme="modern"] .textarea_ssh_table,
+html[data-webui-theme="modern"] .textarea_log_table {
+	background-color: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border-strong);
+	border-radius: var(--wm-radius-sm);
+	color: var(--wm-text);
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.5;
+	min-height: 88px;
+	padding: 8px 10px;
+	resize: vertical;
+}
+
+html[data-webui-theme="modern"] #ruleForm input[type="text"],
+html[data-webui-theme="modern"] #ruleForm input[type="password"],
+html[data-webui-theme="modern"] #ruleForm input[type="number"],
+html[data-webui-theme="modern"] #ruleForm input[type="search"] {
+	background-color: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border-strong);
+	border-radius: var(--wm-radius-sm);
+	color: var(--wm-text);
+	font-family: inherit;
+	font-size: 13px;
+	height: 26px;
+	padding: 2px 8px;
+}
+
+html[data-webui-theme="modern"] .input_option:focus,
+html[data-webui-theme="modern"] .input_option_lang:focus,
+html[data-webui-theme="modern"] .input_option_left:focus,
+html[data-webui-theme="modern"] .input_3_table:focus,
+html[data-webui-theme="modern"] .input_macaddr_table:focus,
+html[data-webui-theme="modern"] textarea:focus,
+html[data-webui-theme="modern"] #ruleForm input[type="text"]:focus,
+html[data-webui-theme="modern"] #ruleForm input[type="password"]:focus,
+html[data-webui-theme="modern"] #ruleForm input[type="number"]:focus,
+html[data-webui-theme="modern"] #ruleForm input[type="search"]:focus {
+	border-color: var(--wm-accent);
+	box-shadow: var(--wm-focus-ring);
+	outline: none;
+}
+
+html[data-webui-theme="modern"] input[type="checkbox"],
+html[data-webui-theme="modern"] input[type="radio"] {
+	accent-color: var(--wm-accent);
+}
+
+/* switches */
+
+/* jquery.iphone-switch.js renders this instead of the legacy PNG sprite. */
+html[data-webui-theme="modern"] .modern_switch{display:inline-flex;align-items:center;width:52px;height:28px;padding:3px;box-sizing:border-box;border:1px solid var(--wm-border-strong);border-radius:999px;background-color:var(--wm-surface-raised);cursor:pointer;transition:background-color .15s ease,border-color .15s ease;vertical-align:middle}
+html[data-webui-theme="modern"] .modern_switch.is-on{background-color:var(--wm-accent-strong);border-color:var(--wm-accent-strong)}
+html[data-webui-theme="modern"] .modern_switch:focus-visible{box-shadow:var(--wm-focus-ring);outline:none}
+html[data-webui-theme="modern"] .modern_switch_knob{width:22px;height:22px;border-radius:50%;background-color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transform:translateX(0);transition:transform .15s ease}
+html[data-webui-theme="modern"] .modern_switch.is-on .modern_switch_knob{transform:translateX(24px)}
+
+/* buttons */
+
+html[data-webui-theme="modern"] .button_gen,
+html[data-webui-theme="modern"] .button_gen_dis {
+	border: 1px solid transparent;
+	border-radius: var(--wm-radius-sm);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 34px;
+	min-width: 120px;
+	padding: 0 18px;
+	text-shadow: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html[data-webui-theme="modern"] .button_gen {
+	background: var(--wm-accent-strong);
+	color: var(--wm-text);
+	cursor: pointer;
+}
+
+html[data-webui-theme="modern"] .button_gen:hover {
+	background: var(--wm-accent-pressed);
+}
+
+html[data-webui-theme="modern"] .button_gen:focus-visible {
+	box-shadow: var(--wm-focus-ring);
+	outline: none;
+}
+
+html[data-webui-theme="modern"] .button_gen_dis {
+	background: var(--wm-surface-raised);
+	border-color: var(--wm-border);
+	color: var(--wm-text-muted);
+	cursor: not-allowed;
+}
+
+html[data-webui-theme="modern"] .button_gen_dis:hover {
+	background: var(--wm-surface-raised);
+}
+
+html[data-webui-theme="modern"] .buttonok a,
+html[data-webui-theme="modern"] .buttonok a:link,
+html[data-webui-theme="modern"] .buttonok a:visited {
+	background: var(--wm-accent-strong);
+	border-radius: var(--wm-radius-sm);
+	color: var(--wm-text);
+	height: auto;
+	line-height: 26px;
+	text-align: center;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"] .buttonok a:hover,
+html[data-webui-theme="modern"] .buttonok a:active {
+	background: var(--wm-accent-pressed);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"] .apply_gen {
+	background: transparent;
+	border-top: 1px solid var(--wm-border);
+	margin-top: 16px;
+	padding: 14px 0 2px;
+}
+
+html[data-webui-theme="modern"] .titlebtn {
+	background: var(--wm-surface-raised);
+	border: 0;
+	box-shadow: inset 0 0 0 1px var(--wm-border);
+	color: var(--wm-text);
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"] .titlebtn:hover,
+html[data-webui-theme="modern"] .titlebtn:active {
+	background: var(--wm-accent-soft);
+	box-shadow: inset 0 0 0 1px var(--wm-accent);
+}
+
+html[data-webui-theme="modern"] .titlebtn span {
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"] .add_btn,
+html[data-webui-theme="modern"] .edit_btn {
+	background-color: var(--wm-surface-raised);
+	border: 1px solid var(--wm-border);
+	border-radius: var(--wm-radius-sm);
+	height: 32px;
+	width: 32px;
+}
+
+html[data-webui-theme="modern"] .add_btn {
+	background-image: url("../../images/New_ui/accountadd.png");
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+html[data-webui-theme="modern"] .edit_btn {
+	background-image: url("../../images/New_ui/accountedit.png");
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+html[data-webui-theme="modern"] .add_btn:hover,
+html[data-webui-theme="modern"] .edit_btn:hover {
+	background-color: var(--wm-accent-soft);
+	border-color: var(--wm-accent);
+}
+
+/* tabs */
+
+html[data-webui-theme="modern"] .tab,
+html[data-webui-theme="modern"] .tabClicked,
+html[data-webui-theme="modern"] .tab_NW,
+html[data-webui-theme="modern"] .tabclick_NW,
+html[data-webui-theme="modern"] .tab_item,
+html[data-webui-theme="modern"] .tab_item_click {
+	background-color: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border);
+	border-radius: var(--wm-radius) var(--wm-radius) 0 0;
+	color: var(--wm-text);
+	text-shadow: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+html[data-webui-theme="modern"] .tabClicked,
+html[data-webui-theme="modern"] .tabclick_NW,
+html[data-webui-theme="modern"] .tab_item_click {
+	background-color: var(--wm-accent-strong);
+	border-color: var(--wm-accent-strong);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"] .tab:hover,
+html[data-webui-theme="modern"] .tab_NW:hover,
+html[data-webui-theme="modern"] .tab_item:hover {
+	background-color: var(--wm-surface-raised);
+	border-color: var(--wm-border-strong);
+}
+
+html[data-webui-theme="modern"] .tab_NW span,
+html[data-webui-theme="modern"] .tabclick_NW span {
+	background-color: transparent;
+	border-radius: inherit;
+	color: inherit;
+}
+
+html[data-webui-theme="modern"] .tab_item_text {
+	color: inherit;
+}
+
+/* scrollbars */
+
+html[data-webui-theme="modern"] ::-webkit-scrollbar {
+	height: 10px;
+	width: 10px;
+}
+
+/* Legacy form_style.css marks both track and thumb !important. */
+html[data-webui-theme="modern"] ::-webkit-scrollbar-track {
+	background-color: var(--wm-bg) !important; /* legacy track is !important */
+}
+
+/* Legacy form_style.css marks both track and thumb !important. */
+html[data-webui-theme="modern"] ::-webkit-scrollbar-thumb {
+	background-color: var(--neutral-80, #4D4D4D) !important; /* legacy thumb is !important */
+	border: 2px solid var(--wm-bg);
+	border-radius: 999px;
+}
+
+/* Keep the thumb visible on hover. */
+html[data-webui-theme="modern"] ::-webkit-scrollbar-thumb:hover {
+	background-color: var(--neutral-60, #818181) !important; /* beat legacy thumb */
+}
+
+/* footer */
+html[data-webui-theme="modern"] #footer > div[style] {
+	margin-top: 16px !important; /* legacy -75px overlap */
+	margin-left: auto !important; /* legacy 205px offset */
+}
+html[data-webui-theme="modern"] #bottom_help_title,
+html[data-webui-theme="modern"] #bottom_help_link a,
+html[data-webui-theme="modern"] #registration_link,
+html[data-webui-theme="modern"] #fb_link,
+html[data-webui-theme="modern"] #app_icon,
+html[data-webui-theme="modern"] #faq_bottom {
+	color: var(--wm-accent-hover);
+	font-weight: 600 !important; /* inline bolder */
+	text-decoration: none !important; /* inline underline */
+}
+html[data-webui-theme="modern"] #bottom_help_link a:hover,
+html[data-webui-theme="modern"] #registration_link:hover,
+html[data-webui-theme="modern"] #fb_link:hover,
+html[data-webui-theme="modern"] #app_icon:hover,
+html[data-webui-theme="modern"] #faq_bottom:hover {
+	color: var(--wm-accent);
+	text-decoration: underline !important; /* hover feedback */
+}
+html[data-webui-theme="modern"] .input_FAQ_table {
+	background: var(--wm-surface-alt);
+	border-color: var(--wm-border-strong);
+	border-radius: var(--wm-radius-sm);
+	color: var(--wm-text);
+	font-family: inherit;
+}
+html[data-webui-theme="modern"] #bottom_help_icon,
+html[data-webui-theme="modern"] .bottom_help_FAQ_icon {
+	filter: grayscale(1) brightness(1.7);
+}
+
+/* small viewports */
+
+@media screen and (max-width: 1024px) {
+	html[data-webui-theme="modern"] .apply_gen {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		justify-content: center;
+	}
+
+	html[data-webui-theme="modern"] .button_gen {
+		min-width: 0;
+	}
+
+	html[data-webui-theme="modern"] .FormTable th,
+	html[data-webui-theme="modern"] .FormTable_table th {
+		width: auto;
+	}
+
+	html[data-webui-theme="modern"] .formfonttitle,
+	html[data-webui-theme="modern"] .formfontdesc {
+		margin-left: 0;
+		overflow-wrap: break-word;
+	}
+}

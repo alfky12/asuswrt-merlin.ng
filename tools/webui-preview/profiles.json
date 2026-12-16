@@ -1,0 +1,166 @@
+{
+  "_comment": [
+    "Profiles for tools/webui-preview/preview.py.",
+    "Each profile mirrors one 3004 build in .github/workflows/github-actions.yml",
+    "plus the file overlays that release/src/router/www/Makefile applies for that",
+    "build.  Overlay entries are applied in build order (later entries win).",
+    "An entry may be an object with 'path' and 'map': files under 'path' are",
+    "served under 'map' instead (the build's cp of images/new into images and",
+    "the TUF/LIGHT_EFFECT additions).",
+    "'menuTree' names the 3004 require/menuTrees/ file moved over",
+    "require/modules/menuTree.js by the build: menuTree_TUF.js for the TUF UI",
+    "and menuTree_bwdpi_traffic_analyzer.js for the default UI.",
+    "'bands' drives the generated wl*_* nvram values and wl_nband_info().",
+    "'features' is merged into the get_ui_support() object (isSupport()).",
+    "'nvram' overrides the shared mock nvram values.",
+    "Overlays model additive copies only; per-model Makefile removals are not",
+    "applied (see README Limitations)."
+  ],
+  "default": "rt-ax82u",
+  "profiles": {
+    "rt-ax82u": {
+      "label": "RT-AX82U (default UI)",
+      "model": "RT-AX82U",
+      "ui": "default",
+      "menuTree": "menuTree_bwdpi_traffic_analyzer.js",
+      "bands": [
+        "2g1",
+        "5g1"
+      ],
+      "overlays": [
+        "sysdep/FUNCTION/QIS_V3",
+        "sysdep/RT-AX82U/www",
+        {
+          "path": "images/new",
+          "map": "images"
+        },
+        "sysdep/FUNCTION/SITE_SURVEY",
+        "sysdep/FUNCTION/WL_SCHED_V2",
+        "sysdep/FUNCTION/PC_SCHED_V3",
+        {
+          "path": "sysdep/FUNCTION/LIGHT_EFFECT/LEDG",
+          "map": "light_effect"
+        },
+        "sysdep/FUNCTION/VPNC_V2",
+        "sysdep/FUNCTION/VPNS_V2"
+      ],
+      "nvram": {
+        "productid": "RT-AX82U",
+        "odmpid": ""
+      },
+      "features": {
+        "dualband": 1,
+        "open_nat": 1,
+        "gameMode": 1
+      }
+    },
+    "tuf-ax5400": {
+      "label": "TUF-AX5400 (TUF UI)",
+      "model": "TUF-AX5400",
+      "ui": "tuf",
+      "menuTree": "menuTree_TUF.js",
+      "bands": [
+        "2g1",
+        "5g1"
+      ],
+      "overlays": [
+        "sysdep/FUNCTION/QIS_V3",
+        "sysdep/TUF-AX5400/www",
+        {
+          "path": "images/new",
+          "map": "images"
+        },
+        "sysdep/FUNCTION/TUF_UI",
+        "sysdep/FUNCTION/SITE_SURVEY",
+        "sysdep/FUNCTION/WL_SCHED_V2",
+        "sysdep/FUNCTION/PC_SCHED_V3",
+        {
+          "path": "sysdep/FUNCTION/LIGHT_EFFECT/LEDG",
+          "map": "light_effect"
+        },
+        "sysdep/FUNCTION/VPNC_V2",
+        "sysdep/FUNCTION/VPNS_V2",
+        {
+          "path": "css/TUF",
+          "map": "css"
+        }
+      ],
+      "nvram": {
+        "productid": "TUF-AX5400",
+        "odmpid": ""
+      },
+      "features": {
+        "dualband": 1,
+        "open_nat": 1,
+        "gameMode": 1,
+        "tuf": 1,
+        "TUF_UI": 1
+      }
+    },
+    "rt-ax92u": {
+      "label": "RT-AX92U (default UI)",
+      "model": "RT-AX92U",
+      "ui": "default",
+      "menuTree": "menuTree_bwdpi_traffic_analyzer.js",
+      "bands": [
+        "2g1",
+        "5g1",
+        "5g2"
+      ],
+      "overlays": [
+        "sysdep/FUNCTION/QIS_V3",
+        "sysdep/RT-AX92U/www",
+        {
+          "path": "images/new",
+          "map": "images"
+        },
+        "sysdep/FUNCTION/SITE_SURVEY",
+        "sysdep/FUNCTION/WL_SCHED_V2",
+        "sysdep/FUNCTION/PC_SCHED_V3",
+        "sysdep/FUNCTION/VPNC_V2",
+        "sysdep/FUNCTION/VPNS_V2"
+      ],
+      "nvram": {
+        "productid": "RT-AX92U",
+        "odmpid": ""
+      },
+      "features": {
+        "5G-2": 1,
+        "triband": 1,
+        "open_nat": 1,
+        "gameMode": 1
+      }
+    },
+    "rt-ax58u_v2": {
+      "label": "RT-AX58U_V2 (default UI)",
+      "model": "RT-AX58U_V2",
+      "ui": "default",
+      "menuTree": "menuTree_bwdpi_traffic_analyzer.js",
+      "bands": [
+        "2g1",
+        "5g1"
+      ],
+      "overlays": [
+        "sysdep/FUNCTION/QIS_V3",
+        "sysdep/RT-AX58U_V2/www",
+        {
+          "path": "images/new",
+          "map": "images"
+        },
+        "sysdep/FUNCTION/SITE_SURVEY",
+        "sysdep/FUNCTION/WL_SCHED_V2",
+        "sysdep/FUNCTION/PC_SCHED_V3",
+        "sysdep/FUNCTION/VPNC_V2",
+        "sysdep/FUNCTION/VPNS_V2"
+      ],
+      "nvram": {
+        "productid": "RT-AX58U_V2",
+        "odmpid": ""
+      },
+      "features": {
+        "dualband": 1,
+        "usb_bk": 1
+      }
+    }
+  }
+}

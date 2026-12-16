@@ -1,0 +1,122 @@
+/* webui-modern-light.css */
+
+html[data-webui-theme="modern"][data-webui-variant="light"] {
+	--wm-bg: #F5F7FA;
+	--wm-surface: #FFFFFF;
+	--wm-surface-alt: #F0F2F5;
+	--wm-surface-raised: #E8EBEF;
+	--wm-border: rgba(0, 0, 0, 0.14);
+	--wm-border-strong: rgba(0, 0, 0, 0.24);
+	--wm-text: #1A1A1A;
+	--wm-text-muted: #5C5C5C;
+	--wm-accent: #0060C8;
+	--wm-accent-hover: #0051A8;
+	--wm-accent-strong: #0051A8;
+	--wm-accent-pressed: #003F86;
+	--wm-on-accent: #FFFFFF;
+	--wm-accent-soft: rgba(0, 96, 200, 0.12);
+	--wm-warning: #7A5B00;
+	--wm-focus-ring: 0 0 0 2px rgba(0, 96, 200, 0.25);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] .button_gen,
+html[data-webui-theme="modern"][data-webui-variant="light"] .buttonok a,
+html[data-webui-theme="modern"][data-webui-variant="light"] .tabClicked,
+html[data-webui-theme="modern"][data-webui-variant="light"] .tabclick_NW,
+html[data-webui-theme="modern"][data-webui-variant="light"] .tab_item_click,
+html[data-webui-theme="modern"][data-webui-variant="light"] .menuClicked,
+html[data-webui-theme="modern"][data-webui-variant="light"] .menu_clicked,
+html[data-webui-theme="modern"][data-webui-variant="light"] .tab-click,
+html[data-webui-theme="modern"][data-webui-variant="light"] .tab-block:hover {
+	color: var(--wm-on-accent);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] .menuClicked .menu_Icon,
+html[data-webui-theme="modern"][data-webui-variant="light"] .menu_clicked .menu_Icon {
+	background-color: var(--wm-on-accent);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] .table1px { background-color: var(--wm-surface); }
+html[data-webui-theme="modern"][data-webui-variant="light"] .banner1 > img[align="left"] { filter: brightness(0); }
+
+html[data-webui-theme="modern"][data-webui-variant="light"] td[bgcolor="#444f53"] {
+	background-color: var(--wm-surface-alt);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] td[bgcolor="#444f53"] a {
+	color: var(--wm-accent) !important; /* inline */
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] td[bgcolor="#444f53"] :is([style*="color: #FFCC00"], [style*="color:#FFCC00"]) {
+	color: var(--wm-warning) !important; /* inline */
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] td[bgcolor="#444f53"] .index_status,
+html[data-webui-theme="modern"][data-webui-variant="light"] td[bgcolor="#444f53"] .usb_text,
+html[data-webui-theme="modern"][data-webui-variant="light"] td[bgcolor="#444f53"] .usb_text.plugin {
+	color: var(--wm-text);
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] td[bgcolor="#444f53"] .clients span { color: var(--wm-accent); }
+
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.app_table, .NM_table) {
+	background-color: var(--wm-surface);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] .app_table a { color: var(--wm-accent); }
+html[data-webui-theme="modern"][data-webui-variant="light"] .app_table :is(.app_desc, .app_ver, .MethodDesc) { color: var(--wm-text-muted); }
+
+html[data-webui-theme="modern"][data-webui-variant="light"] #app_table table tr:hover,
+html[data-webui-theme="modern"][data-webui-variant="light"] #partition_div table tr:hover {
+	background-color: var(--wm-accent-soft);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.hint-color, .hint-color a) { color: var(--wm-warning); }
+html[data-webui-theme="modern"][data-webui-variant="light"] .hint-color a { color: var(--wm-warning) !important; /* inline */ }
+
+html[data-webui-theme="modern"][data-webui-variant="light"] .block_bg .shadow {
+	background-color: var(--wm-surface);
+	opacity: 0.25;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.clientlist_content, .clientlist_viewlist, .usericons_content, .clientlist_dropdown, .clientlist_dropdown div, .clientlist_dropdown a, .card_table td, .client_input_text_disabled) {
+	background-color: var(--wm-surface);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.client_tag, .client_canvasUserIcon, .imgUserIcon_viewlist, .client_preview_icon, .ipMethodTag) {
+	background-color: var(--wm-surface-raised);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.card_table td span, .changeClientIcon, .clientState span) {
+	color: var(--wm-text) !important; /* inline */
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] .client_upload_div {
+	background-color: var(--wm-surface-alt) !important; /* legacy */
+	border-color: var(--wm-border-strong) !important; /* legacy */
+	color: var(--wm-text-muted);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] input.devicepin {
+	background-color: var(--wm-surface-alt);
+	color: var(--wm-text);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] .clientlist_dropdown_expand,
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.FormTable_table, #ipv6config) [style*="color: cyan"] {
+	color: var(--wm-text-muted) !important; /* inline */
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.tbg2, .tbg2a) { color: var(--green-60, #1A821C); }
+html[data-webui-theme="modern"][data-webui-variant="light"] .tbg3 { color: var(--red-60, #B42D18); }
+
+html[data-webui-theme="modern"][data-webui-variant="light"] [id^="ring_USBdisk_"] {
+	background-image: none !important; /* inline */
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 2px var(--wm-accent);
+}

@@ -1,0 +1,115 @@
+/* webui-modern-wrt6-dark.css
+ * Asuswrt 6 Black palette for the shared Asuswrt 6 skin. Loaded after
+ * webui-modern-wrt6.css only when webui_theme_mode=wrt6-dark.
+ *
+ * The structural skin is palette-neutral; this file supplies the dark
+ * palette and the few overrides that are genuinely light-specific (legacy
+ * logo/filter artwork and the GameBoost light header).
+ *
+ * Scope: html[data-webui-theme="modern"][data-webui-variant="dark"]
+ *        [data-webui-skin="wrt6"]
+ */
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] {
+	--wm-bg: #0B0B0F;
+	--wm-surface: #151519;
+	--wm-surface-alt: #1C1C22;
+	--wm-surface-raised: #26262E;
+	--wm-border: #2B2B33;
+	--wm-border-strong: #3A3A44;
+	--wm-text: #F5F5F7;
+	--wm-text-muted: #B3B3BA;
+	--wm-accent: #006CE1;
+	--wm-accent-hover: #4C9FFF;
+	--wm-accent-strong: #006CE1;
+	--wm-accent-pressed: #00448F;
+	--wm-on-accent: #FFFFFF;
+	--wm-accent-soft: rgba(76, 159, 255, 0.16);
+	--wm-warning: #F5C451;
+	--wrt-badge-warning-color: var(--wm-warning); /* master's alias token for inline warnings */
+	--wm-radius: 0.75rem;
+	--wm-radius-sm: 0.5rem;
+	--wm-focus-ring: 0 0 0 3px rgba(76, 159, 255, 0.28);
+	--wrt6-link: #4C9FFF;
+	--wrt6-link-hover: #69B0FF;
+	--wrt6-action: #006CE1;
+	--wrt6-action-hover: #1A6FD0;
+	--wrt6-warning-bg: #2A2108;
+	--wrt6-warning-border: #5A4612;
+	--wrt6-warning-text: #F5C451;
+	--wrt-text-color: var(--wrt6-text-body); /* master aliases used by inline page styles */
+	--wrt-text-muted-color: var(--wrt6-text-subtle);
+	--wrt6-row-hover: #1E1E25;
+	--wrt6-text-disabled: #6E6E78;
+	--wrt6-border-soft: #24242B;
+	--wrt6-border-strong: #34343D;
+	--wrt6-text-strong: #FFFFFF;
+	--wrt6-text-body: #D8D8DE;
+	--wrt6-text-subtle: #A0A0AA;
+	--wrt6-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.35);
+	--wrt6-shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.50), 0 16px 40px rgba(0, 0, 0, 0.45);
+	--wrt6-shadow-accent: 0 8px 18px rgba(0, 108, 225, 0.28);
+	--wrt6-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35);
+	--wrt6-shadow-control: 0 1px 3px rgba(0, 0, 0, 0.60);
+	--wrt6-shadow-button: 0 2px 6px rgba(0, 108, 225, 0.22);
+	--wrt6-shadow-button-hover: 0 4px 10px rgba(0, 108, 225, 0.28);
+	--wrt6-shadow-add: 0 1px 2px rgba(0, 0, 0, 0.40);
+	--wrt6-shadow-map: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.50)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.40));
+	--wrt6-band-ring: rgba(76, 159, 255, 0.36);
+	--wrt6-scrollbar: #4D4D4D;
+	--wrt6-gradient-canvas: radial-gradient(900px 420px at 8% -12%, rgba(0, 108, 225, 0.24), transparent 62%),
+		radial-gradient(700px 360px at 94% 0%, rgba(0, 160, 255, 0.16), transparent 58%),
+		linear-gradient(180deg, #0E0E14 0%, #0B0B0F 48%, #0B0B0F 100%);
+	scrollbar-color: var(--wrt6-scrollbar) var(--wm-bg);
+}
+
+/* The Merlin wizard mark is a black PNG; the light skin shows it as-is. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .banner1 > div[style*="float:left"] img {
+	filter: brightness(0) invert(1);
+	opacity: 0.95;
+}
+
+/* YandexDNS ships a white mark; the light skin darkens it. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #yadns_desc img {
+	filter: none;
+	opacity: 1;
+}
+
+/* The AiProtection scenario is a black line drawing with blue badges. The
+ * hue-rotate keeps the badges blue while lifting the line work off the card. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #scenario_img {
+	filter: invert(1) hue-rotate(180deg);
+}
+
+/* Footer help glyph is a dark bitmap sprite. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #bottom_help_icon {
+	filter: invert(1) hue-rotate(180deg);
+	opacity: 0.9;
+}
+
+/* The RT GameBoost header uses a light artwork overlay. Keep the dark card
+ * readable by replacing the artwork wash with the normal surface. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #FormTitle.GB_background_rt {
+	background: var(--wm-surface);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #FormTitle.GB_background_rt .formfonttitle,
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #FormTitle.GB_background_rt .formfonttitle div {
+	color: var(--wrt6-text-strong) !important; /* inline legacy white */
+}
+
+/* Keep the connection line visible without turning it into a white slab. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #line3_img {
+	filter: grayscale(1) brightness(2);
+	opacity: 0.35;
+}
+
+/* The dark base leaves disabled controls with the legacy blue-grey. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .button_gen_dis {
+	color: var(--wrt6-text-disabled);
+}
+
+/* Inline white status text on the dark Network Map card. */
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] td[bgcolor="#444f53"] :is(.index_status, .usb_text, .usb_text.plugin) {
+	color: var(--wrt6-text-body);
+}

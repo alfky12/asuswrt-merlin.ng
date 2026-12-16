@@ -1,0 +1,6 @@
+# Headless-Chrome screenshots from `preview.py --shot`.
+.artifacts/
+
+# Python bytecode.
+__pycache__/
+*.pyc

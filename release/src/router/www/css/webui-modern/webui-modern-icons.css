@@ -1,0 +1,111 @@
+/* webui-modern-icons.css
+ * Modern icon layer, scoped to html[data-webui-theme="modern"]; legacy/ROG/
+ * TUF/UI4 keep the shipped sprites. Each class sets --wm-icon (and optional
+ * --wm-icon-size); the shared mask rule paints it with the text colour.
+ * Legacy background images are set to none; SVGs live in
+ * images/webui-modern/icons/. Mapping (icon -> selectors):
+ *   dashboard.svg        -> .menu_NewDashboard .menu_Dashboard (GS alias)
+ *   qis.svg              -> .menu_QIS
+ *   network-map.svg      -> .menu_Index
+ *   usb.svg              -> .menu_APP
+ *   system-info.svg      -> .menu_Sysinfo
+ *   aimesh.svg           -> .menu_AiMesh
+ *   wifi.svg             -> .menu_Wireless
+ *   users.svg            -> .menu_GuestNetwork
+ *   shield.svg           -> .menu_AiProtection .menu_AccessControl
+ *   parental.svg         -> .menu_ParentalControl
+ *   firewall.svg         -> .menu_Firewall
+ *   gauge.svg            -> .menu_QoS .menu_UU
+ *   activity.svg         -> .menu_BandwidthMonitor
+ *   traffic-analyzer.svg -> .menu_TrafficAnalyzer
+ *   wan.svg              -> .menu_WAN
+ *   ipv6.svg             -> .menu_IPv6
+ *   network-tools.svg    -> .menu_NekworkTool
+ *   globe.svg            -> .menu_OpenNAT
+ *   network.svg          -> .menu_LAN .menu_VLAN
+ *   key.svg              -> .menu_VPN .menu_PermissionManagement
+ *   gear.svg             -> .menu_Setting
+ *   document.svg         -> .menu_Log .menu_Report .menu_SMS
+ *   cloud.svg            -> .menu_AiCloud
+ *   gamepad.svg          -> .menu_GameBoost .menu_GameProfile (GS alias)
+ *   plug.svg             -> .menu_Alexa_IFTTT
+ *   check.svg            -> .icon_check
+ *   cancel.svg           -> .icon_cancel
+ *   plus.svg             -> .add_enable
+ *   minus.svg            -> .add_disable
+ *   trash.svg            -> .remove
+ *   eye.svg              -> .icon_eye_open
+ *   eye-off.svg          -> .icon_eye_close
+ *
+ * Vendor logos are not replaced:
+ * webui-icon-exempt: .menu_TencentAcceleration .menu_GUBooster (vendor logos)
+ */
+
+/* Shared mask surface; .menu_Icon excludes the exempt vendor sprites. */
+html[data-webui-theme="modern"] .menu_Icon:not(.menu_TencentAcceleration):not(.menu_GUBooster),
+html[data-webui-theme="modern"] .icon_check,
+html[data-webui-theme="modern"] .icon_cancel,
+html[data-webui-theme="modern"] .add_enable,
+html[data-webui-theme="modern"] .add_disable,
+html[data-webui-theme="modern"] .remove,
+html[data-webui-theme="modern"] .icon_eye_open,
+html[data-webui-theme="modern"] .icon_eye_close {
+	background-image: none;
+	background-color: var(--wm-text, #fff);
+	background-repeat: no-repeat;
+	background-position: center;
+	-webkit-mask-image: var(--wm-icon);
+	mask-image: var(--wm-icon);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: var(--wm-icon-size, 22px);
+	mask-size: var(--wm-icon-size, 22px);
+}
+
+/* menu map */
+
+html[data-webui-theme="modern"] .menu_QIS { --wm-icon: url("/images/webui-modern/icons/qis.svg"); }
+html[data-webui-theme="modern"] .menu_Index { --wm-icon: url("/images/webui-modern/icons/network-map.svg"); }
+html[data-webui-theme="modern"] .menu_NewDashboard,
+html[data-webui-theme="modern"] .menu_Dashboard { --wm-icon: url("/images/webui-modern/icons/dashboard.svg"); }
+html[data-webui-theme="modern"] .menu_APP { --wm-icon: url("/images/webui-modern/icons/usb.svg"); --wm-icon-size: 24px; }
+html[data-webui-theme="modern"] .menu_Sysinfo { --wm-icon: url("/images/webui-modern/icons/system-info.svg"); }
+html[data-webui-theme="modern"] .menu_AiMesh { --wm-icon: url("/images/webui-modern/icons/aimesh.svg"); }
+html[data-webui-theme="modern"] .menu_GuestNetwork { --wm-icon: url("/images/webui-modern/icons/users.svg"); }
+html[data-webui-theme="modern"] .menu_Wireless { --wm-icon: url("/images/webui-modern/icons/wifi.svg"); --wm-icon-size: 24px; }
+html[data-webui-theme="modern"] .menu_AiProtection,
+html[data-webui-theme="modern"] .menu_AccessControl { --wm-icon: url("/images/webui-modern/icons/shield.svg"); }
+html[data-webui-theme="modern"] .menu_ParentalControl { --wm-icon: url("/images/webui-modern/icons/parental.svg"); }
+html[data-webui-theme="modern"] .menu_Firewall { --wm-icon: url("/images/webui-modern/icons/firewall.svg"); }
+html[data-webui-theme="modern"] .menu_QoS,
+html[data-webui-theme="modern"] .menu_UU { --wm-icon: url("/images/webui-modern/icons/gauge.svg"); }
+html[data-webui-theme="modern"] .menu_BandwidthMonitor { --wm-icon: url("/images/webui-modern/icons/activity.svg"); }
+html[data-webui-theme="modern"] .menu_TrafficAnalyzer { --wm-icon: url("/images/webui-modern/icons/traffic-analyzer.svg"); }
+html[data-webui-theme="modern"] .menu_WAN { --wm-icon: url("/images/webui-modern/icons/wan.svg"); }
+html[data-webui-theme="modern"] .menu_IPv6 { --wm-icon: url("/images/webui-modern/icons/ipv6.svg"); }
+html[data-webui-theme="modern"] .menu_NekworkTool { --wm-icon: url("/images/webui-modern/icons/network-tools.svg"); }
+html[data-webui-theme="modern"] .menu_OpenNAT { --wm-icon: url("/images/webui-modern/icons/globe.svg"); }
+html[data-webui-theme="modern"] .menu_LAN,
+html[data-webui-theme="modern"] .menu_VLAN { --wm-icon: url("/images/webui-modern/icons/network.svg"); }
+html[data-webui-theme="modern"] .menu_VPN,
+html[data-webui-theme="modern"] .menu_PermissionManagement { --wm-icon: url("/images/webui-modern/icons/key.svg"); }
+html[data-webui-theme="modern"] .menu_Setting { --wm-icon: url("/images/webui-modern/icons/gear.svg"); }
+html[data-webui-theme="modern"] .menu_Log,
+html[data-webui-theme="modern"] .menu_Report,
+html[data-webui-theme="modern"] .menu_SMS { --wm-icon: url("/images/webui-modern/icons/document.svg"); }
+html[data-webui-theme="modern"] .menu_AiCloud { --wm-icon: url("/images/webui-modern/icons/cloud.svg"); }
+html[data-webui-theme="modern"] .menu_GameBoost,
+html[data-webui-theme="modern"] .menu_GameProfile { --wm-icon: url("/images/webui-modern/icons/gamepad.svg"); }
+html[data-webui-theme="modern"] .menu_Alexa_IFTTT { --wm-icon: url("/images/webui-modern/icons/plug.svg"); }
+
+/* state map */
+
+html[data-webui-theme="modern"] .icon_check { --wm-icon: url("/images/webui-modern/icons/check.svg"); --wm-icon-size: 16px; }
+html[data-webui-theme="modern"] .icon_cancel { --wm-icon: url("/images/webui-modern/icons/cancel.svg"); --wm-icon-size: 16px; }
+html[data-webui-theme="modern"] .add_enable { --wm-icon: url("/images/webui-modern/icons/plus.svg"); --wm-icon-size: 18px; }
+html[data-webui-theme="modern"] .add_disable { --wm-icon: url("/images/webui-modern/icons/minus.svg"); --wm-icon-size: 18px; }
+html[data-webui-theme="modern"] .remove { --wm-icon: url("/images/webui-modern/icons/trash.svg"); --wm-icon-size: 18px; }
+html[data-webui-theme="modern"] .icon_eye_open { --wm-icon: url("/images/webui-modern/icons/eye.svg"); --wm-icon-size: 20px; }
+html[data-webui-theme="modern"] .icon_eye_close { --wm-icon: url("/images/webui-modern/icons/eye-off.svg"); --wm-icon-size: 20px; }

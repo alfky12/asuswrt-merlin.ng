@@ -489,7 +489,7 @@ function show_apps(){
 			apps_array.push(["aicloud", "", "", "no", "no", "", "", "AiCloud 2.0 utilities", "aicloud_png", "", "", ""]);
 
 		if(fileflex_support)
-			apps_array.push(["fileflex", "", "", "no", "no", "", "", fileflex_text, "downloadmaster_png", "", "", ""]);
+			apps_array.push(["fileflex", "", "", "no", "no", "", "", fileflex_text, "fileflex_png", "", "", ""]);
 	}
 
 	if(!aicloudipk_support){

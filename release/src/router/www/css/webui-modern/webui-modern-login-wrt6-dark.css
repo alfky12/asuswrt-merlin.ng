@@ -1,0 +1,148 @@
+/* webui-modern-login-wrt6-dark.css
+ * Asuswrt 6 Black login card. Loaded after webui-modern-login.css only when
+ * webui_theme_mode=wrt6-dark. The light WRT6 login skin stays untouched.
+ */
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] {
+	--wrt6-login-card: #151519;
+	--wrt6-login-card-alt: #1C1C22;
+	--wrt6-login-border: #34343D;
+	--wrt6-login-text: var(--wm-text, #F5F5F7);
+	--wrt6-login-muted: var(--wm-text-muted, #B3B3BA);
+	--wrt6-login-link: #4C9FFF;
+	--wrt6-login-action: #006CE1;
+	--wrt6-login-action-hover: #1A6FD0;
+	--wrt6-login-focus: 0 0 0 3px rgba(76, 159, 255, 0.28);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body.wrapper {
+	background:
+		radial-gradient(700px 360px at 12% 0%, rgba(0, 108, 225, 0.24), transparent 62%),
+		radial-gradient(620px 320px at 92% 8%, rgba(0, 160, 255, 0.16), transparent 58%),
+		linear-gradient(180deg, #0E0E14 0%, #0B0B0F 55%, #0B0B0F 100%);
+	font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] :is(
+	.title_name,
+	.signin_hint,
+	.form_input,
+	#captcha_text,
+	input.button,
+	.p1,
+	.nologin
+) {
+	font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .div_table.main_field_gap {
+	background: var(--wrt6-login-card);
+	border: 1px solid var(--wrt6-login-border);
+	border-radius: 20px;
+	border-top: 4px solid var(--wrt6-login-action);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 60px rgba(0, 0, 0, 0.55);
+	padding: 38px 40px 40px;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .title_name {
+	align-items: flex-start;
+	flex-direction: column;
+	gap: 6px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .login_img {
+	height: 40px;
+	margin: 0;
+	width: 40px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .prod_madelName {
+	margin: 2px 0 18px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] :is(.title_name, .signin_hint) {
+	color: var(--wrt6-login-text);
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .prod_madelName {
+	color: var(--wrt6-login-muted);
+	font-size: 13px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .form_input,
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #captcha_text {
+	background: var(--wrt6-login-card-alt);
+	border: 1px solid var(--wrt6-login-border);
+	border-radius: 10px;
+	color: var(--wrt6-login-text);
+	height: 46px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .form_input:focus,
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #captcha_text:focus {
+	background: var(--wrt6-login-card-alt);
+	border-color: var(--wrt6-login-link);
+	box-shadow: var(--wrt6-login-focus);
+	outline: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] input.button {
+	background: var(--wrt6-login-action);
+	background-image: none;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 4px 10px rgba(0, 108, 225, 0.28);
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: 600;
+	height: 46px;
+	line-height: 46px;
+	transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] input.button:hover {
+	background: var(--wrt6-login-action-hover);
+	box-shadow: 0 6px 14px rgba(0, 108, 225, 0.34);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] :is(.p1, .nologin) {
+	color: var(--wrt6-login-text);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .nologin {
+	background: var(--wrt6-login-card-alt);
+	border: 1px solid var(--wrt6-login-border);
+	border-radius: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] :is(.nologin, .error_hint) a {
+	color: var(--wrt6-login-link) !important; /* inline legacy link colours */
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] #captcha_img_div {
+	border: 1px solid var(--wrt6-login-border);
+	border-radius: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] :is(.login_img, #reCaptcha) {
+	filter: none;
+	opacity: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body.wrapper::after {
+	color: var(--wrt6-login-muted);
+	content: "ASUSWRT 6";
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+
+@media screen and (max-width: 600px) {
+	html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] .div_table.main_field_gap {
+		padding: 26px 22px;
+	}
+}

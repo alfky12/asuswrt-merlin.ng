@@ -688,7 +688,7 @@ if(val < min || val > max) {		//is_in_range
 											</td>
 										</tr>
 							      	</table>
-									<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table">
+									<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table fw_input_grid">
 										<thead>
 											<tr>
 							              		<td colspan="7"><#FirewallIPv6_list#>&nbsp;(<#List_limit#>&nbsp;128)</td>
@@ -752,7 +752,7 @@ if(val < min || val > max) {		//is_in_range
 										</tr>
 							      	</table>			
 							      	
-									<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table">
+									<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table fw_input_grid">
 										<thead>
 											<tr>
 							              		<td colspan="7"><#FirewallIPv6_list#>&nbsp;(<#List_limit#>&nbsp;128)</td>

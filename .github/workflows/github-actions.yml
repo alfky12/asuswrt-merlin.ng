@@ -32,6 +32,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+    # Dependency-free theme gate: no Docker container, no toolchain, no pip.
+    # Runs on pull requests and branch pushes that change non-ignored paths,
+    # but not on tag pushes (a tag has already passed the PR gate and the
+    # build jobs are the release path).  The workflow's paths-ignore skips
+    # updates/** and **/*.md for branch pushes.
+    theme-checks:
+      name: Theme checks
+      runs-on: ubuntu-24.04
+      if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/')
+      steps:
+        - uses: actions/checkout@v7
+        - name: Run static, matrix, contract and docs checks
+          run: bash tests/webui-theme/run.sh --only static,matrix,contract,docs
+    # Real ASP pages and the light contrast fixtures in GitHub's preinstalled
+    # Chrome. PR-only so tag builds and release runs never depend on browser
+    # availability.
+    theme-preview:
+      name: Theme preview
+      runs-on: ubuntu-24.04
+      if: github.event_name == 'pull_request'
+      steps:
+        - uses: actions/checkout@v7
+        - name: Render the real pages and light fixtures in headless Chrome
+          run: bash tests/webui-theme/run.sh --only visual --only preview
+
     prepare-job:
       name: Prepare matrix
       runs-on: ubuntu-24.04

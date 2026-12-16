@@ -360,6 +360,85 @@ else if(isEva){
 	document.write('<link rel="stylesheet" type="text/css" href="/css/eva.css"></link>');
 }
 
+/* nvram_match() writes only "1" or "" (never user data); String() keeps both expansions valid JS.
+ * "modern" and "modern-light" are retired selectable values. They are still read so existing
+ * installs keep a theme, then resolve to Asuswrt 6 Black / Asuswrt 6 below. */
+var _webuiThemeRequestedModern = String(<% nvram_match("webui_theme_mode", "modern", "1"); %>) === "1";
+var _webuiThemeRequestedLight = String(<% nvram_match("webui_theme_mode", "modern-light", "1"); %>) === "1";
+var _webuiThemeRequestedWrt6 = String(<% nvram_match("webui_theme_mode", "wrt6", "1"); %>) === "1";
+var _webuiThemeRequestedWrt6Dark = String(<% nvram_match("webui_theme_mode", "wrt6-dark", "1"); %>) === "1";
+/* WEBUI_THEME_START */
+var webuiTheme = (function(){
+	var supported = !isSupport("rog") && !isSupport("tuf") && !isSupport("TS_UI") &&
+	                !isSupport("UI4") && !isSupport("business") && !isSupport("proart") &&
+	                !isGundam && !isKimetsu && !isEva;
+	try {
+		if(parent.webWrapper)
+			supported = false;
+	} catch(e) {
+		supported = false;
+	}
+	var requestedMode = _webuiThemeRequestedWrt6 ? "wrt6" :
+	                    _webuiThemeRequestedWrt6Dark ? "wrt6-dark" :
+	                    _webuiThemeRequestedModern ? "wrt6-dark" :
+	                    _webuiThemeRequestedLight ? "wrt6" : null;
+	var mode = (supported && requestedMode) ? "modern" : "legacy";
+	var variant = (requestedMode === "wrt6-dark") ? "dark" : "light";
+	var skin = (mode === "modern" && requestedMode) ? "wrt6" : null;
+
+	document.documentElement.setAttribute("data-webui-theme", mode);
+
+	if(mode === "modern"){
+		document.documentElement.setAttribute("data-webui-variant", variant);
+		if(skin){
+			document.documentElement.setAttribute("data-webui-skin", skin);
+		}
+		try {
+			if(window.frameElement && window.frameElement.id === "statusframe")
+				document.documentElement.setAttribute("data-webui-embedded", "status");
+		} catch(e) {}
+		webuiThemeAddCss("/css/color-table.css");
+		webuiThemeAddCss("/css/webui-modern/webui-modern.css");
+		webuiThemeAddCss("/css/webui-modern/webui-modern-icons.css");
+		webuiThemeAddCss("/css/webui-modern/webui-modern-pages.css");
+		if(variant === "light"){
+			webuiThemeAddCss("/css/webui-modern/webui-modern-light.css");
+		}
+		if(skin){
+			webuiThemeAddCss("/css/webui-modern/webui-modern-wrt6.css");
+		}
+		if(skin && variant === "dark"){
+			webuiThemeAddCss("/css/webui-modern/webui-modern-wrt6-dark.css");
+		}
+	}
+
+	return {
+		mode: mode,
+		variant: variant,
+		skin: skin,
+		supported: supported,
+		requested: _webuiThemeRequestedModern || _webuiThemeRequestedLight ||
+		           _webuiThemeRequestedWrt6 || _webuiThemeRequestedWrt6Dark,
+		requestedMode: requestedMode
+	};
+})();
+
+function webuiThemeAddCss(href){
+	if(document.readyState === "loading"){
+		document.write('<link rel="stylesheet" type="text/css" href="' + href + '">');
+	}
+	else{
+		var link = document.createElement("link");
+		link.rel = "stylesheet";
+		link.type = "text/css";
+		link.href = href;
+		document.head.appendChild(link);
+	}
+}
+
+window.webuiTheme = webuiTheme;
+/* WEBUI_THEME_END */
+
 var is_RU_sku = (function(){
 	var location_code = '<% nvram_get("location_code"); %>';
 	if(location_code != ''){
@@ -1484,8 +1563,11 @@ function create_wireless_notice(){
 }
 
 var goToPage = function(menu, tab, obj){
+	/* data-url keeps the target out of the browser tooltip. The title
+	 * fallback keeps older cached markup working during an upgrade. */
+	var target = obj.getAttribute("data-url") || obj.title;
 	cookie.set("clickedItem_tab", tab);
-	location.href = obj.title;
+	location.href = target;
 }
 
 var orig_NM_table_height;
@@ -1542,7 +1624,7 @@ function showMenuTree(menuList, menuExclude){
 						menu_code += i; 
 						menu_code += ', '
 						menu_code += firstEntry;
-						menu_code += ', this);" title="';
+						menu_code += ', this);" data-url="';
 						menu_code += curMenu.tab[firstEntry].url;
 						menu_code += '" id="';
 						menu_code += curMenu.tab[firstEntry].url.split(".")[0];
@@ -1600,7 +1682,7 @@ function showMenuTree(menuList, menuExclude){
 				tab_code += clickedItem.menu; 
 				tab_code += ', ';
 				tab_code += j;
-				tab_code += ', this);" title="';
+				tab_code += ', this);" data-url="';
 				tab_code += curTab.url;
 				tab_code += '" id="';
 				tab_code += curTab.url.split(".")[0];

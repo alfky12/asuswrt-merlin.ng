@@ -1,5 +1,6 @@
 jQuery.fn.iphoneSwitch = function(start_state, switched_on_callback, switched_off_callback, options) {
 	var state = start_state == '1' ? start_state : '0';
+	var modern = !!(window.webuiTheme && window.webuiTheme.mode === "modern");
 
 	// define default settings
 	var settings = {
@@ -20,12 +21,20 @@ jQuery.fn.iphoneSwitch = function(start_state, switched_on_callback, switched_of
 
 		var container;
 		var image;
-		
-		// make the container
-		container = '<div class="iphone_switch_container" style="height:'+settings.switch_height+'px; width:'+settings.switch_width+'px; position: relative; overflow: hidden">';
-		
-		// make the switch image based on starting state
-		image = '<img id="iphone_switch" class="iphone_switch" src="'+settings.switch_container_path+'" style="border-radius:7px;height:'+settings.switch_height+'px; width:'+settings.switch_width+'px; background-image:url('+settings.switch_path+'); background-repeat:no-repeat; background-position:'+(state == '1' ? 0 : -37)+'px" /></div>';
+
+		if(modern){
+			/* CSS-only switch for the modern theme; the legacy sprite paths
+			 * and background-position animation stay untouched. */
+			container = '<div class="modern_switch' + (state == '1' ? ' is-on' : '') + '" role="switch" aria-checked="' + (state == '1' ? 'true' : 'false') + '" tabindex="0"><span class="modern_switch_knob"></span></div>';
+			image = '';
+		}
+		else{
+			// make the container
+			container = '<div class="iphone_switch_container" style="height:'+settings.switch_height+'px; width:'+settings.switch_width+'px; position: relative; overflow: hidden">';
+
+			// make the switch image based on starting state
+			image = '<img id="iphone_switch" class="iphone_switch" src="'+settings.switch_container_path+'" style="border-radius:7px;height:'+settings.switch_height+'px; width:'+settings.switch_width+'px; background-image:url('+settings.switch_path+'); background-repeat:no-repeat; background-position:'+(state == '1' ? 0 : -37)+'px" /></div>';
+		}
 
 		// insert into placeholder
 		jQuery(this).html(container + image);
@@ -34,9 +43,20 @@ jQuery.fn.iphoneSwitch = function(start_state, switched_on_callback, switched_of
 			jQuery(this).css("cursor", settings.mouse_over);
 		});
 
-		jQuery(this).mouseout(function(){
-			jQuery(this).css("background", settings.mouse_out);
-		});
+		if(!modern){
+			jQuery(this).mouseout(function(){
+				jQuery(this).css("background", settings.mouse_out);
+			});
+		}
+
+		if(modern){
+			jQuery(this).on("keydown", function(e){
+				if(e.key === "Enter" || e.key === " " || e.keyCode === 13 || e.keyCode === 32){
+					e.preventDefault();
+					jQuery(this).trigger("click");
+				}
+			});
+		}
 
 		// click handling
 		jQuery(this).unbind("click"); // initial click event
@@ -73,7 +93,26 @@ jQuery.fn.iphoneSwitch = function(start_state, switched_on_callback, switched_of
 			if((this.id == "wandhcp_switch") && typeof(curWandhcpState))
 				state = curWandhcpState;
 
-			if(state == '1') {
+			if(modern){
+				var nextState = (state == '1') ? '0' : '1';
+				jQuery(this).find('.modern_switch')
+					.toggleClass('is-on', nextState == '1')
+					.attr('aria-checked', nextState == '1' ? 'true' : 'false');
+				state = nextState;
+				if(nextState == '1'){
+					if(typeof(index) != "undefined")
+						switched_on_callback(index);
+					else
+						switched_on_callback();
+				}
+				else{
+					if(typeof(index) != "undefined")
+						switched_off_callback(index);
+					else
+						switched_off_callback();
+				}
+			}
+			else if(state == '1') {
 				jQuery(this).find('.iphone_switch').animate({backgroundPosition: -37}, "slow", function() {
 					jQuery(this).attr('src', settings.switch_container_path);
 					if(typeof(index))

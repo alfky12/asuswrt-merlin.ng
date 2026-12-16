@@ -1,0 +1,42 @@
+/* login: local --wm-* tokens */
+html[data-webui-theme="modern"] {
+	--wm-bg: var(--neutral-120, #0B0B0B);
+	--wm-surface: var(--neutral-110, #1C1C1E);
+	--wm-surface-alt: var(--neutral-100, #181818);
+	--wm-border: rgba(255, 255, 255, 0.14);
+	--wm-text: #fff;
+	--wm-text-muted: var(--neutral-40, #B3B3B3);
+	--wm-accent: var(--primary-50, #248DFF);
+	--wm-warning: var(--yellow-30, #FAE57D);
+	--wm-radius-sm: var(--radius-xs, 0.25rem);
+}
+
+html[data-webui-theme="modern"]::-webkit-scrollbar-track{background-color:var(--wm-bg)!important}/* inline rules use !important */
+html[data-webui-theme="modern"]::-webkit-scrollbar-thumb{background-color:var(--wm-accent)!important}
+
+html[data-webui-theme="modern"] body.wrapper{background:var(--wm-bg);color:var(--wm-text);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;box-sizing:border-box}
+html[data-webui-theme="modern"] body.wrapper>form{width:100%;max-width:520px}
+html[data-webui-theme="modern"] .div_table.main_field_gap{display:block;width:auto;margin:0;padding:32px;background:var(--wm-surface);border:1px solid var(--wm-border);border-radius:0.625rem}
+html[data-webui-theme="modern"] .div_tr{display:block}
+
+html[data-webui-theme="modern"] .title_name{display:flex;align-items:center;font-size:22px;font-weight:600}
+html[data-webui-theme="modern"] .prod_madelName{color:var(--wm-text-muted);font-size:13px;margin:0 0 18px}
+html[data-webui-theme="modern"] .p1{width:auto}
+html[data-webui-theme="modern"] .nologin{width:auto;margin:0;box-sizing:border-box}
+html[data-webui-theme="modern"] .title_gap,html[data-webui-theme="modern"] .password_gap{margin:12px 0 0}
+html[data-webui-theme="modern"] .form_input{display:block;width:100%;height:44px;margin:0;padding:0 12px;box-sizing:border-box;background:var(--wm-surface-alt);border:1px solid var(--wm-border);border-radius:var(--wm-radius-sm);color:var(--wm-text);font-size:15px}
+html[data-webui-theme="modern"] input.button{float:none;width:100%;height:44px;margin:22px 0 0;background:var(--wm-accent);border:0;border-radius:var(--wm-radius-sm);color:#fff;font-size:15px;font-weight:600;line-height:44px;cursor:pointer}
+
+html[data-webui-theme="modern"] .error_hint,html[data-webui-theme="modern"] .warming_desc{color:var(--wm-warning,#FAE57D);font-size:13px;line-height:1.5;margin:12px 0 0;width:auto}
+html[data-webui-theme="modern"] #captcha_field{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+html[data-webui-theme="modern"] #captcha_img_div{float:none;width:120px;height:44px;margin:0;background:#fff;border-radius:var(--wm-radius-sm)}
+html[data-webui-theme="modern"] #captcha_input_div{flex:1 1 160px;float:none;width:auto;margin:0}
+html[data-webui-theme="modern"] #captcha_text{width:100%;height:44px;padding:0 12px;box-sizing:border-box;background:var(--wm-surface-alt);border:1px solid var(--wm-border);border-radius:var(--wm-radius-sm);color:var(--wm-text);font-size:20px}
+
+/* no footer markup */
+html[data-webui-theme="modern"] body.wrapper::after{position:fixed;inset:auto 0 16px;color:var(--wm-text-muted);content:"ASUS";font-size:11px;text-align:center}
+
+@media screen and (max-width:600px){html[data-webui-theme="modern"] body.wrapper{padding:12px}html[data-webui-theme="modern"] .div_table.main_field_gap{padding:20px}}
+
+/* Short viewports: the fixed pseudo-footer would paint over the card. */
+@media screen and (max-height:600px){html[data-webui-theme="modern"] body.wrapper{align-items:flex-start;padding-top:12px}html[data-webui-theme="modern"] body.wrapper::after{display:none}}

@@ -1,0 +1,136 @@
+/* webui-modern-login-wrt6.css
+ * Asuswrt 6 login card. Loaded after webui-modern-login.css and
+ * webui-modern-login-light.css only when webui_theme_mode=wrt6.
+ */
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] body.wrapper {
+	background:
+		radial-gradient(700px 360px at 12% 0%, rgba(0, 108, 225, 0.12), transparent 62%),
+		radial-gradient(620px 320px at 92% 8%, rgba(0, 160, 255, 0.10), transparent 58%),
+		linear-gradient(180deg, #F7FAFE 0%, #F2F5F9 55%, #F5F5F5 100%);
+	font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] :is(
+	.title_name,
+	.signin_hint,
+	.form_input,
+	#captcha_text,
+	input.button,
+	.p1,
+	.nologin
+) {
+	font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .div_table.main_field_gap {
+	background: #FFFFFF;
+	border: 1px solid #E4E8EF;
+	border-radius: 20px;
+	border-top: 4px solid #006CE1;
+	box-shadow: 0 2px 4px rgba(16, 24, 40, 0.04), 0 24px 60px rgba(16, 24, 40, 0.12);
+	padding: 38px 40px 40px;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .title_name {
+	align-items: flex-start;
+	flex-direction: column;
+	gap: 6px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .login_img {
+	height: 40px;
+	margin: 0;
+	width: 40px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .prod_madelName {
+	margin: 2px 0 18px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] :is(.title_name, .signin_hint) {
+	color: #101828;
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .prod_madelName {
+	color: #667085;
+	font-size: 13px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .form_input,
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] #captcha_text {
+	background: #FFFFFF;
+	border: 1px solid #D0D5DD;
+	border-radius: 10px;
+	color: #101828;
+	height: 46px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .form_input:focus,
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] #captcha_text:focus {
+	background: #FFFFFF;
+	border-color: #006CE1;
+	box-shadow: 0 0 0 3px rgba(0, 108, 225, 0.20);
+	outline: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] input.button {
+	background: #006CE1;
+	background-image: none;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 4px 10px rgba(0, 108, 225, 0.18);
+	color: #FFFFFF;
+	font-size: 15px;
+	font-weight: 600;
+	height: 46px;
+	line-height: 46px;
+	transition: box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] input.button:hover {
+	background: #0051A8;
+	box-shadow: 0 6px 14px rgba(0, 108, 225, 0.22);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] :is(.p1, .nologin) {
+	color: #344054;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .nologin {
+	background: #F9FAFB;
+	border: 1px solid #EDF0F4;
+	border-radius: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] :is(.nologin, .error_hint) a {
+	color: #006CE1 !important; /* inline legacy link colours */
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] #captcha_img_div {
+	border: 1px solid #E4E8EF;
+	border-radius: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] :is(.login_img, #reCaptcha) {
+	filter: brightness(0);
+	opacity: 0.82;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] body.wrapper::after {
+	color: #667085;
+	content: "ASUSWRT 6";
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+
+@media screen and (max-width: 600px) {
+	html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] .div_table.main_field_gap {
+		padding: 26px 22px;
+	}
+}

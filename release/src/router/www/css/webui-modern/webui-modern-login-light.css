@@ -1,0 +1,19 @@
+/* Modern Light login overlays; loaded after webui-modern-login.css. */
+html[data-webui-theme="modern"][data-webui-variant="light"] {
+	--wm-bg:#F5F7FA;
+	--wm-surface:#FFFFFF;
+	--wm-surface-alt:#F0F2F5;
+	--wm-border:rgba(0,0,0,.14);
+	--wm-text:#1A1A1A;
+	--wm-text-muted:#5C5C5C;
+	--wm-accent:#0060C8;
+	--wm-warning:#7A5B00;
+}
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.title_name,.signin_hint){color:var(--wm-accent)}
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.p1,.nologin){color:var(--wm-text)}
+html[data-webui-theme="modern"][data-webui-variant="light"] .nologin{background:var(--wm-surface-alt)}
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.login_img,#reCaptcha){filter:brightness(0);opacity:.8}
+/* inline #FFF/#FC0 links are unreadable on the light card */
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.nologin,.error_hint) a{color:var(--wm-accent)!important}
+html[data-webui-theme="modern"][data-webui-variant="light"] :is(.error_hint,.warming_desc){color:var(--wm-warning)}
+html[data-webui-theme="modern"][data-webui-variant="light"] #captcha_img_div{background:#fff;border:1px solid var(--wm-border)}

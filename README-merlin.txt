@@ -127,6 +127,7 @@ Web interface:
    - Advanced wireless client list display, including automated refresh
    - Redesigned layout of the various System Log sections
    - Editable entries (on some pages)
+   - Optional Legacy/Asuswrt 6/Asuswrt 6 Black web UI appearance for standard non-branded builds (not ROG/TUF/TS/UI4/business/proart/CoBrand); switch under Administration - System
 
 
 Note that a number of features which first appeared in Asuswrt-Merlin
