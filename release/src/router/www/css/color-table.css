@@ -92,6 +92,18 @@
     --font-size-52: 3.25rem;
     --font-size-64: 4rem;
     --font-size-72: 4.5rem;
+
+    /* Form control sm · B0 from color-table.preview --form-size-sm-* */
+    --form-size-sm-padding-y: 0.3125rem;
+    --form-size-sm-padding-x: 0.5rem;
+    --form-size-sm-font-size: 0.75rem;
+    --form-size-sm-line-height: 1.25;
+    --form-size-sm-radius: 0.375rem;
+    --input-padding-y: 0.5625rem;
+    --input-padding-x: 0.75rem;
+    --input-font-size: 0.8125rem;
+    --input-line-height: 1.35;
+    --input-min-height: 2.5rem;
 }
 
 /* ==================== Palette (Base Colors) ==================== */
@@ -1273,16 +1285,17 @@
     --badge-primary-container-text: var(--brand-primary);
     --badge-primary-container-border: rgba(var(--brand-primary-rgb), 0.30);
     --badge-primary-outline-bg: transparent;
-    --badge-primary-outline-text: color-mix(in srgb, var(--brand-primary) 50%, var(--text-invert) 50%);
-    --badge-primary-outline-border: rgba(var(--brand-primary-rgb), 0.36);
+    /* light：勿混 text-invert（白）→ 字會洗成低對比；對齊 preview／cdui.badges */
+    --badge-primary-outline-text: var(--brand-primary);
+    --badge-primary-outline-border: rgba(var(--brand-primary-rgb), 0.55);
 
     /* Neutral */
     --badge-neutral-container-bg: rgba(var(--text-primary-rgb), 0.06);
     --badge-neutral-container-text: var(--text-primary);
     --badge-neutral-container-border: rgba(var(--border-default-rgb), 0.60);
     --badge-neutral-outline-bg: transparent;
-    --badge-neutral-outline-text: var(--text-secondary);
-    --badge-neutral-outline-border: rgba(var(--border-default-rgb), 0.60);
+    --badge-neutral-outline-text: var(--text-primary);
+    --badge-neutral-outline-border: rgba(var(--border-default-rgb), 0.72);
 
     /* Success (map to message: positive-strong) */
     --badge-success-solid-bg: var(--status-msg-positive-strong);
@@ -1293,7 +1306,7 @@
     --badge-success-container-border: rgba(var(--status-msg-positive-strong-rgb), 0.30);
     --badge-success-outline-bg: transparent;
     --badge-success-outline-text: var(--status-msg-positive-strong);
-    --badge-success-outline-border: rgba(var(--status-msg-positive-strong-rgb), 0.36);
+    --badge-success-outline-border: rgba(var(--status-msg-positive-strong-rgb), 0.55);
 
     /* Warning (map to message: negative on light for WCAG) */
     --badge-warning-solid-bg: var(--status-msg-negative);
@@ -1304,7 +1317,7 @@
     --badge-warning-container-border: rgba(var(--status-msg-negative-rgb), 0.36);
     --badge-warning-outline-bg: transparent;
     --badge-warning-outline-text: var(--status-msg-negative);
-    --badge-warning-outline-border: rgba(var(--status-msg-negative-rgb), 0.44);
+    --badge-warning-outline-border: rgba(var(--status-msg-negative-rgb), 0.60);
 
     /* Error (map to message: negative-strong) */
     --badge-error-solid-bg: var(--status-msg-negative-strong);
@@ -1315,7 +1328,7 @@
     --badge-error-container-border: rgba(var(--status-msg-negative-strong-rgb), 0.32);
     --badge-error-outline-bg: transparent;
     --badge-error-outline-text: var(--status-msg-negative-strong);
-    --badge-error-outline-border: rgba(var(--status-msg-negative-strong-rgb), 0.40);
+    --badge-error-outline-border: rgba(var(--status-msg-negative-strong-rgb), 0.55);
 
     /* Info (map to message: important) */
     --badge-info-solid-bg: var(--status-msg-important);
@@ -1325,8 +1338,8 @@
     --badge-info-container-text: var(--status-msg-important);
     --badge-info-container-border: rgba(var(--status-msg-important-rgb), 0.30);
     --badge-info-outline-bg: transparent;
-    --badge-info-outline-text: color-mix(in srgb, var(--status-msg-important) 50%, var(--text-invert) 50%);
-    --badge-info-outline-border: rgba(var(--status-msg-important-rgb), 0.36);
+    --badge-info-outline-text: var(--status-msg-important);
+    --badge-info-outline-border: rgba(var(--status-msg-important-rgb), 0.55);
 }
 
 
@@ -1342,6 +1355,10 @@
     --text-secondary: var(--neutral-50);
     --text-muted: var(--neutral-70);
     --text-invert: var(--black-alpha-100);
+    /* B0 · CDUI #/buttons Style2 idle dark */
+    --neutral-outline-btn-idle-fg: #ebebeb;
+    --neutral-outline-btn-idle-border: #73747b;
+    --neutral-outline-btn-idle-bg: transparent;
     --brand-primary: var(--primary-50);
     --accent: var(--secondary-50, var(--primary-50));
     --border-default: var(--neutral-90);
@@ -1529,7 +1546,8 @@
     --badge-primary-container-text: var(--brand-primary);
     --badge-primary-container-border: rgba(var(--brand-primary-rgb), 0.40);
     --badge-primary-outline-bg: transparent;
-    --badge-primary-outline-text: var(--brand-primary);
+    /* dark：outline 字色提亮（對齊卸 preview 後 WCAG；混色僅此檔） */
+    --badge-primary-outline-text: color-mix(in srgb, var(--brand-primary) 72%, #fff);
     --badge-primary-outline-border: rgba(var(--brand-primary-rgb), 0.50);
 
     /* Neutral */
@@ -1537,8 +1555,8 @@
     --badge-neutral-container-text: var(--text-primary);
     --badge-neutral-container-border: rgba(var(--border-strong-rgb), 0.60);
     --badge-neutral-outline-bg: transparent;
-    --badge-neutral-outline-text: var(--text-secondary);
-    --badge-neutral-outline-border: rgba(var(--border-strong-rgb), 0.70);
+    --badge-neutral-outline-text: color-mix(in srgb, var(--text-primary) 82%, transparent);
+    --badge-neutral-outline-border: color-mix(in srgb, var(--text-primary) 35%, transparent);
 
     /* Success (map to message: positive-strong) */
     --badge-success-solid-bg: var(--status-msg-positive-strong);
@@ -1548,7 +1566,7 @@
     --badge-success-container-text: var(--status-msg-positive-strong);
     --badge-success-container-border: rgba(var(--status-msg-positive-strong-rgb), 0.48);
     --badge-success-outline-bg: transparent;
-    --badge-success-outline-text: var(--status-msg-positive-strong);
+    --badge-success-outline-text: color-mix(in srgb, var(--status-msg-positive-strong) 70%, #fff);
     --badge-success-outline-border: rgba(var(--status-msg-positive-strong-rgb), 0.52);
 
     /* Warning (map to message: negative) */
@@ -1559,7 +1577,7 @@
     --badge-warning-container-text: var(--status-msg-negative);
     --badge-warning-container-border: rgba(var(--status-msg-negative-rgb), 0.50);
     --badge-warning-outline-bg: transparent;
-    --badge-warning-outline-text: var(--status-msg-negative);
+    --badge-warning-outline-text: color-mix(in srgb, var(--status-msg-negative) 75%, #fff);
     --badge-warning-outline-border: rgba(var(--status-msg-negative-rgb), 0.56);
 
     /* Error (map to message: negative-strong) */
@@ -1570,7 +1588,7 @@
     --badge-error-container-text: var(--status-msg-negative-strong);
     --badge-error-container-border: rgba(var(--status-msg-negative-strong-rgb), 0.50);
     --badge-error-outline-bg: transparent;
-    --badge-error-outline-text: var(--status-msg-negative-strong);
+    --badge-error-outline-text: color-mix(in srgb, var(--status-msg-negative-strong) 70%, #fff);
     --badge-error-outline-border: rgba(var(--status-msg-negative-strong-rgb), 0.56);
 
     /* Info (map to message: important) */
@@ -1581,7 +1599,7 @@
     --badge-info-container-text: var(--status-msg-important);
     --badge-info-container-border: rgba(var(--status-msg-important-rgb), 0.48);
     --badge-info-outline-bg: transparent;
-    --badge-info-outline-text: var(--status-msg-important);
+    --badge-info-outline-text: color-mix(in srgb, var(--status-msg-important) 70%, #fff);
     --badge-info-outline-border: rgba(var(--status-msg-important-rgb), 0.52);
 }
 
@@ -1635,7 +1653,7 @@
     --color-text-highlight: var(--text-primary-rgb); /* highlight */
     --color-text-menu-title: var(--text-secondary-rgb); /* #787878 */
     --color-text-title: var(--text-primary-rgb); /* #121212  */
-    /*--color-text-value: 120, 120, 120;  #787878 */
+    --color-text-value: var(--text-secondary-rgb);
     --color-text-time-day: var(--brand-primary-rgb); /* #006CE1 */
     --color-text-copyright: var(--text-secondary-rgb); /* #999999 */
     --color-text-hint: var(--red-50-rgb);
@@ -1908,15 +1926,20 @@
     --shadow-elevation20-primary-color: 0 1px 6px 4px rgba(var(--primary-50-rgb), 0.5);
     --shadow-elevation30-primary-color: 0 6px 8px 0px rgba(var(--primary-30-rgb), 0.4);
     --shadow-elevation40-primary-color: 0 6px 14px 0px rgba(var(--primary-30-rgb), 0.4);
+    --card-active-shadow: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 32%, transparent),
+        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
 
 
     /* textbox, input, form */
     --textbox-color: var(--text-primary);
     --textbox-bg-color: var(--surface-panel);
-    --textbox-normal-fill-color: var(--surface-hover);
-    --textbox-normal-stroke-color: var(--border-strong);
-    --textbox-focus-fill-color: var(--surface-hover);
-    --textbox-focus-stroke-color: var(--focus-ring);
+    --textbox-normal-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
+    --textbox-normal-stroke-color: color-mix(in srgb, #000 8%, transparent);
+    --textbox-hover-fill-color: color-mix(in srgb, #fff 55%, var(--black-alpha-5, rgba(0, 0, 0, 0.05)));
+    --textbox-hover-stroke-color: color-mix(in srgb, #000 20%, transparent);
+    --textbox-focus-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
+    --textbox-focus-stroke-color: var(--brand-color);
+    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-color) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-color) 28%, transparent);
     --textbox-disable-fill-color: var(--surface-hover);
     --textbox-disable-stroke-color: var(--border-subtle);
     --textbox-error-fill-color: var(--status-warning-light);
@@ -1925,7 +1948,6 @@
     --textbox-EL10-normal-fill-color: var(--black-alpha-5);
     --textbox-EL10-normal-stroke-color: var(--black-alpha-10);
     --textbox-EL10-focus-fill-color: var(--white-alpha-80);
-    --textbox-focus-stroke-color: var(--focus-ring);
 
 
     --text-input-default-color: var(--text-primary);
@@ -2187,13 +2209,36 @@
     --shadow-elevation20-primary-color: 0 1px 6px 4px rgba(var(--primary-50-rgb), 0.5);
     --shadow-elevation30-primary-color: 0 6px 8px 0px rgba(var(--primary-60-rgb), 0.4);
     --shadow-elevation40-primary-color: 0 6px 14px 0px rgba(var(--primary-60-rgb), 0.4);
+    --card-active-shadow: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 32%, transparent),
+        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
 
     --loader-mask-bg: var(--black-alpha-60);
 }
 
+/* B0 · Style2 idle light：禁止寫進 :root（會蓋掉 dark）。ROG overlay 再覆寫。 */
+[data-asuswrt-color="light"] {
+    --neutral-outline-btn-idle-fg: #0f0f10;
+    --neutral-outline-btn-idle-border: #73747b;
+    --neutral-outline-btn-idle-bg: transparent;
+}
 
 /* ==================== Semantic Tokens - Color Mode: Light + Theme: ROG ==================== */
 [data-asuswrt-color="light"][data-asuswrt-theme="rog"] {
+    /* B0 · ROG Basic／outline-secondary idle（_rog-button-tokens light） */
+    --neutral-outline-btn-idle-fg: #1a1a1a;
+    --neutral-outline-btn-idle-border: #999999;
+    --neutral-outline-btn-idle-bg: rgba(255, 255, 255, 0.2);
+    --neutral-outline-btn-hover-fg: #f2f2f2;
+    --neutral-outline-btn-hover-fill: rgba(8, 54, 76, 0.2);
+    --neutral-outline-btn-hover-border: #106c99;
+    --neutral-outline-btn-active-fg: #f2f2f2;
+    --neutral-outline-btn-active-fill: rgba(77, 8, 12, 0.2);
+    --neutral-outline-btn-active-border: #991019;
+    /* B0 · ROG Importance／.btn-primary hover（_rog-button-tokens light） */
+    --primary-btn-hover-fill: linear-gradient(180deg, rgba(0, 161, 255, 0.5) 0%, #f2f2f2 100%);
+    --primary-btn-stroke-hover: #0089d9;
+    --primary-btn-text-color-hover: #1a1a1a;
+    --rog-btn-accent-glow-importance-hover: #0089d9;
 
     /* about containers*/
     --hint-bg-el10-warning: var(--pink-10);
@@ -2228,6 +2273,16 @@
 
 /* ==================== Semantic Tokens - Color Mode: Dark + Theme: ROG ==================== */
 [data-asuswrt-color="dark"][data-asuswrt-theme="rog"] {
+    /* B0 · ROG Basic／outline-secondary idle（_rog-button-tokens dark） */
+    --neutral-outline-btn-idle-fg: #ffffff;
+    --neutral-outline-btn-idle-border: var(--rog-btn-shell-border, #5e5e5e);
+    --neutral-outline-btn-idle-bg: rgba(0, 0, 0, 0.5);
+    --neutral-outline-btn-hover-fg: #ffffff;
+    --neutral-outline-btn-hover-fill: rgba(0, 128, 153, 0.2);
+    --neutral-outline-btn-hover-border: var(--rog-secondary-60, #008099);
+    --neutral-outline-btn-active-fg: #ffffff;
+    --neutral-outline-btn-active-fill: rgba(153, 0, 48, 0.2);
+    --neutral-outline-btn-active-border: var(--rog-primary-gradient-mid, #990030);
     /* about containers*/
     --hint-bg-el10-warning: var(--black-alpha-80);
     --border-custom: var(--secondary-40); /*customed page border color (qoe page)*/
@@ -2256,7 +2311,11 @@
     --primary-btn02-normal-stroke: var(--primary-50);
 
     --primary-btn-active-fill: var(--primary-50);
-    --primary-btn-hover-fill: var(--primary-40);
+    /* B0 · Importance hover：勿再用 primary-40（與 idle #FF3535 幾乎同色） */
+    --primary-btn-hover-fill: linear-gradient(180deg, #00404c 0%, rgba(0, 0, 0, 0.5) 100%);
+    --primary-btn-stroke-hover: var(--rog-secondary-60, #008099);
+    --primary-btn-text-color-hover: #ffffff;
+    --rog-btn-accent-glow-importance-hover: var(--rog-secondary-60, #008099);
     --primary-btn-disable-fill: var(--neutral-90);
 
     --primary-btn-text-color: var(--white-alpha-100);
@@ -2306,10 +2365,16 @@
 
 /* ==================== Brand Foundations - ROG sizing & typography ==================== */
 [data-asuswrt-theme="rog"] {
+    /* B0 · ROG btn glow 公式（color-table.preview --rog-btn-glow-*；--rog-glow-accent 在鈕上覆寫） */
+    --mix-a7e159076c: color-mix(in oklch, white 12%, transparent);
+    --rog-btn-glow-ring: color-mix(in oklch, var(--rog-glow-accent, #008099) 28%, transparent);
+    --rog-btn-glow-bloom: color-mix(in oklch, var(--rog-glow-accent, #008099) 32%, transparent);
     --global-radius: var(--radius-none);
     --radius-none: 0;
     --radius-xs: var(--radius-none);
     --radius-sm: var(--radius-none);
+    --form-size-sm-radius: 0;
+    --input-min-height: 2rem;
     --radius-md: var(--radius-none);
     --radius-lg: var(--radius-none);
     --radius-pill: var(--radius-none);
@@ -2328,7 +2393,8 @@
     --gradient-70: linear-gradient(88.88deg, #2cfbfb -5%, #568bff 25.8%, #d881ff 50%, #2cfbfb 65%); /*dark-mode-primary*/
     --gradient-80: linear-gradient(135.88deg, #f466c7 25%, #2cfbfb 50%, #1e73ff 80.8%); /*dark-mode-secondary*/
 
-    --gradient-90: linear-gradient(88.88deg, #d4202a -2.22%, #772cc4 10%, #0097ff 50.8%); /*dark-mode-tertiary*/
+    /* ROG 主漸層（紅→紫→藍）；站內 --gradient-color-primary 應指向此 */
+    --gradient-90: linear-gradient(135deg, #d4202a -2.22%, #772cc4 50%, #0097ff 90.8%); /*dark-mode-tertiary · primary brand gradient*/
     --gradient-100: linear-gradient(88.88deg, rgba(var(--surface-invert-rgb), 0.05) 10.22%, rgba(var(--surface-invert-rgb), 0.2) 85.8%); /*dark-mode-foreground*/
     /* status cores */
     --status-on: var(--teal-50);
@@ -2424,6 +2490,89 @@
 
 [data-asuswrt-color="dark"][data-asuswrt-theme="rog"][data-asuswrt-style~="tech"] {
     --global-bg-image: url('../images/rog-bg-T2-dark.webp');
+}
+
+/* ROG tech card glass（formal；mock 不掛 wrt-preview） */
+[data-asuswrt-theme="rog"][data-asuswrt-style~="tech"],
+[data-asuswrt-theme="rog"] [data-asuswrt-style~="tech"],
+[data-asuswrt-style~="tech"] [data-asuswrt-theme="rog"] {
+    --nm-map-cut-polygon: polygon(0 0, 12px 0, 0 12px, 0 100%, calc(100% - 12px) 100%, 100% calc(100% - 12px), 100% 0, 0 0);
+    --rog-tech-card-clip: var(--nm-map-cut-polygon);
+    --rog-tech-card-clip-ring: polygon(
+        evenodd,
+        0 0, 12px 0, 0 12px, 0 100%, calc(100% - 12px) 100%, 100% calc(100% - 12px), 100% 0, 0 0,
+        1px 1px, 13px 1px, 1px 13px, 1px calc(100% - 1px), calc(100% - 13px) calc(100% - 1px),
+        calc(100% - 1px) calc(100% - 13px), calc(100% - 1px) 1px, 1px 1px
+    );
+    --rog-tech-card-clip-ring-focus: polygon(
+        evenodd,
+        0 0, 12px 0, 0 12px, 0 100%, calc(100% - 12px) 100%, 100% calc(100% - 12px), 100% 0, 0 0,
+        2px 2px, 14px 2px, 2px 14px, 2px calc(100% - 2px), calc(100% - 14px) calc(100% - 2px),
+        calc(100% - 2px) calc(100% - 14px), calc(100% - 2px) 2px, 2px 2px
+    );
+    --rog-tech-card-glass-fill: rgb(255 255 255 / 31%);
+    --rog-tech-card-glass-sheen:
+        linear-gradient(180deg, rgb(255 255 255 / 20%) 0%, rgb(255 255 255 / 6%) 22%, transparent 42%),
+        linear-gradient(135deg, rgb(255 255 255 / 14%) 0%, transparent 26%);
+    --rog-tech-card-glass-border: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(90, 160, 255, 0.95) 28%, rgba(120, 180, 230, 0.55) 52%, rgba(30, 190, 240, 0.95) 100%);
+    --rog-tech-card-glass-backdrop: blur(24px) saturate(150%);
+    --rog-tech-card-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    --rog-tech-card-glass-fg: #0d0d12;
+    --rog-tech-card-glass-fg-muted: #2a2a32;
+    --rog-tech-card-glass-well: transparent;
+    --rog-tech-card-glass-stack: color-mix(in oklch, white 58%, rgb(120 175 220 / 34%));
+    --rog-tech-card-glass-stack-stroke: rgba(90, 160, 255, 0.55);
+    --rog-tech-card-glass-stack-border: 1px solid var(--rog-tech-card-glass-stack-stroke);
+    --rog-tech-card-glass-chip: rgb(255 255 255 / 90%);
+    --segment-fill-bg: color-mix(in oklch, black 8%, transparent);
+    --segment-fill-border: color-mix(in oklch, var(--border-subtle) 50%, transparent);
+    --segment-fill-hover-bg: color-mix(in oklch, black 12%, transparent);
+    --segment-fill-active-bg: color-mix(in oklch, white 78%, transparent);
+    --segment-fill-selected-bg: var(--segment-fill-active-bg);
+    --button-group-segmented-tonal-track-bg: transparent;
+    --button-group-segmented-tonal-track-border: color-mix(in oklch, black 10%, transparent);
+    --button-group-segmented-tonal-divider: color-mix(in oklch, black 8%, transparent);
+    --button-group-segmented-tonal-selected-bg: color-mix(in oklch, black 8%, transparent);
+    --button-group-segmented-tonal-selected-fg: var(--text-primary);
+    --button-group-segmented-track-bg: var(--segment-fill-bg);
+    --button-group-segmented-track-border: var(--segment-fill-border);
+    --button-group-segmented-item-bg: transparent;
+    --button-group-segmented-item-disabled-bg: transparent;
+    --button-group-segmented-item-disabled-border: var(--segment-fill-border);
+}
+[data-asuswrt-color="dark"][data-asuswrt-theme="rog"][data-asuswrt-style~="tech"],
+[data-asuswrt-theme="rog"][data-asuswrt-style~="tech"][data-asuswrt-color="dark"],
+[data-asuswrt-color="dark"][data-asuswrt-theme="rog"] [data-asuswrt-style~="tech"] {
+    --rog-tech-card-glass-fill: rgb(12 14 17 / 45%);
+    --rog-tech-card-glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 23%) 0%, rgba(255, 255, 255, 0.08) 45%, rgb(225 246 255 / 21%) 100%);
+    --rog-tech-card-glass-border: linear-gradient(135deg, rgba(69, 120, 232, 0.75) 0%, rgba(120, 180, 255, 0.28) 38%, rgba(80, 200, 255, 0.28) 62%, rgba(51, 187, 255, 0.75) 100%);
+    --rog-tech-card-glass-backdrop: blur(28px) saturate(180%);
+    --rog-tech-card-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --rog-tech-card-glass-fg: #f2f2f2;
+    --rog-tech-card-glass-fg-muted: rgba(242, 242, 242, 0.64);
+    --rog-tech-card-glass-well: rgba(255, 255, 255, 0.06);
+    --rog-tech-card-glass-stack: #7c828924;
+    --rog-tech-card-glass-stack-stroke: rgba(255, 255, 255, 0.18);
+    --rog-tech-card-glass-stack-border: 1px solid var(--rog-tech-card-glass-stack-stroke);
+    --rog-tech-card-glass-chip: rgb(255 255 255 / 16%);
+    --segment-fill-bg: color-mix(in oklch, white 10%, transparent);
+    --segment-fill-border: color-mix(in oklch, white 18%, transparent);
+    --divider-border: var(--segment-fill-border);
+    --progress-track-bg: var(--segment-fill-border);
+    --progress-track-shadow: none;
+    --segment-fill-hover-bg: color-mix(in oklch, white 14%, transparent);
+    --segment-fill-active-bg: color-mix(in oklch, white 22%, transparent);
+    --segment-fill-selected-bg: var(--segment-fill-active-bg);
+    --button-group-segmented-tonal-track-bg: transparent;
+    --button-group-segmented-tonal-track-border: color-mix(in oklch, white 12%, transparent);
+    --button-group-segmented-tonal-divider: color-mix(in oklch, white 10%, transparent);
+    --button-group-segmented-tonal-selected-bg: color-mix(in oklch, white 18%, transparent);
+    --button-group-segmented-tonal-selected-fg: var(--text-primary);
+    --button-group-segmented-track-bg: var(--segment-fill-bg);
+    --button-group-segmented-track-border: var(--segment-fill-border);
+    --button-group-segmented-item-bg: transparent;
+    --button-group-segmented-item-disabled-bg: transparent;
+    --button-group-segmented-item-disabled-border: var(--segment-fill-border);
 }
 /* ==================== Component Styles - animate-border (ROG) ==================== */
 /* animate-border for rog */
@@ -2619,6 +2768,7 @@
     --chart-donut-cutout: 80%;
     --chart-line-width: 2px;
     --chart-point-radius: 2px;
+    --chart-line-zone-fill-alpha: 0.12;
 
     /* Default palette sequence */
     --chart-seq-1: var(--primary-50);
@@ -2878,4 +3028,305 @@
     --modal-block-bg-color: #394a4f;
 
     --textbox-focus-stroke-color: var(--primary-60);
+}
+
+/*
+ * DEBT 2026-07-23 · release shim（明顯債務）
+ * 來源：preview soft／segmented／ROG focus L0；為 GT-BN98_PRO 正式路徑可交付而手寫。
+ * 規範：應走 scss → build:preview → 政策乙 formal；此窗刻意不遵循，之後必須回整刪除。
+ * 覆蓋：reload busy（btn-soft-primary）、新增卡片 segmented、ROG focus-visible 2px。
+ */
+:root,
+[data-asuswrt-color="light"] {
+    --tone-layer-1: color-mix(in srgb, var(--brand-color, var(--primary-60)) 8%, transparent);
+    --tone-layer-2: color-mix(in srgb, var(--brand-color, var(--primary-60)) 14%, transparent);
+
+    --btn-soft-primary-bg: color-mix(in srgb, var(--brand-color, var(--primary-60)) 16%, var(--surface-card));
+    --btn-soft-primary-border: color-mix(in srgb, var(--brand-color, var(--primary-60)) 32%, transparent);
+    --btn-soft-primary-bg-hover: color-mix(in srgb, var(--brand-color, var(--primary-60)) 22%, var(--surface-card));
+    --btn-soft-primary-border-hover: color-mix(in srgb, var(--brand-color, var(--primary-60)) 42%, transparent);
+    --btn-soft-primary-ink: var(--brand-color, var(--primary-60));
+    --btn-soft-primary-ink-hover: var(--primary-50, var(--btn-soft-primary-ink));
+
+    --btn-surface-hover-border: color-mix(in srgb, var(--border-strong, var(--border-subtle)) 80%, transparent);
+    --btn-surface-hover-shadow: color-mix(in srgb, var(--text-primary) 12%, transparent);
+    --btn-ghost-hover-bg: color-mix(in srgb, var(--text-muted) 12%, transparent);
+    --btn-ghost-active-bg: color-mix(in srgb, var(--brand-color, var(--primary-60)) 14%, var(--surface-card));
+
+    --button-group-segmented-track-bg: transparent;
+    --button-group-segmented-track-border: var(--border-subtle);
+    --button-group-segmented-item-fg: var(--text-primary);
+    --button-group-segmented-item-bg: transparent;
+    --button-group-segmented-item-hover-bg: var(--tone-layer-2);
+    --button-group-segmented-item-hover-fg: var(--text-primary);
+    --button-group-segmented-selected-bg: var(--brand-color, var(--primary-60));
+    --button-group-segmented-selected-hover-bg: var(--primary-50, var(--brand-color, var(--primary-60)));
+    --button-group-segmented-selected-fg: var(--primary-btn-text-color, #fff);
+    --button-group-segmented-selected-border: transparent;
+    --button-group-segmented-selected-shadow: none;
+    --button-group-segmented-item-disabled-fg: var(--text-muted);
+    --button-group-segmented-item-disabled-bg: var(--surface-card);
+    --button-group-segmented-item-disabled-border: var(--border-subtle);
+    --button-group-focus-ring: color-mix(in srgb, var(--brand-color, var(--primary-60)) 35%, transparent);
+
+    --text-on-brand: var(--primary-btn-text-color, #fff);
+    --rog-btn-focus-ring: #4545ff;
+
+    /* divider／control border（對齊 _extracted-wrt-colorish-l1；勿裸用 border-subtle＝neutral-90） */
+    --control-border-default: color-mix(in oklch, var(--border-strong) 72%, var(--surface-card));
+    --control-border-strong: color-mix(in oklch, var(--border-strong) 86%, var(--surface-card));
+    --control-border-subtle: color-mix(in oklch, var(--border-strong) 42%, var(--surface-card));
+    --divider-border: var(--control-border-subtle);
+}
+
+[data-asuswrt-color="dark"] {
+    --tone-layer-1: color-mix(in srgb, var(--brand-color, var(--primary-50)) 10%, transparent);
+    --tone-layer-2: color-mix(in srgb, var(--brand-color, var(--primary-50)) 16%, transparent);
+
+    --btn-soft-primary-bg: color-mix(in srgb, var(--brand-color, var(--primary-50)) 18%, var(--surface-card));
+    --btn-soft-primary-border: color-mix(in srgb, var(--brand-color, var(--primary-50)) 36%, transparent);
+    --btn-soft-primary-bg-hover: color-mix(in srgb, var(--brand-color, var(--primary-50)) 26%, var(--surface-card));
+    --btn-soft-primary-border-hover: color-mix(in srgb, var(--brand-color, var(--primary-50)) 48%, transparent);
+    --btn-soft-primary-ink: color-mix(in srgb, var(--brand-color, var(--primary-50)) 55%, #fff);
+    --btn-soft-primary-ink-hover: color-mix(in srgb, var(--btn-soft-primary-ink) 88%, #fff);
+
+    --button-group-segmented-track-border: var(--border-subtle);
+    --button-group-segmented-item-fg: color-mix(in srgb, var(--text-primary) 94%, #fff);
+    --button-group-segmented-selected-bg: var(--brand-color, var(--primary-50));
+    --button-group-segmented-selected-hover-bg: var(--primary-40, var(--brand-color, var(--primary-50)));
+    --button-group-segmented-selected-fg: var(--primary-btn-text-color, #fff);
+    --button-group-focus-ring: color-mix(in srgb, var(--brand-color, var(--primary-50)) 45%, transparent);
+
+    /* dark：border-default／subtle 皆 #272a31 → 分隔線不可見；用 control-border 混色提對比 */
+    --control-border-default: color-mix(in oklch, var(--border-strong) 62%, var(--surface-card));
+    --control-border-strong: color-mix(in oklch, var(--border-strong) 50%, var(--surface-card));
+    --control-border-subtle: color-mix(in oklch, var(--border-strong) 74%, var(--surface-card));
+    --divider-border: var(--control-border-subtle);
+}
+
+[data-asuswrt-color="light"][data-asuswrt-theme="rog"] {
+    --rog-btn-focus-ring: #4545ff;
+}
+
+[data-asuswrt-color="dark"][data-asuswrt-theme="rog"] {
+    --rog-btn-focus-ring: var(--secondary-50, #00d5ff);
+}
+
+/* B0 · 2026-08-18 · BWM KPI 對比：preview `_chart-tokens` 點／面分層
+   hex 只留在 `--rog-chart-*`；`--chart-series-*` 只 var()。dark wired-stroke 禁 mix white。 */
+:root:not([data-asuswrt-theme="rog"]),
+[data-asuswrt-color="light"]:not([data-asuswrt-theme="rog"]) {
+    /* 面＝primary-40；點／KPI／線＝primary-60（淺底加深彩度） */
+    --chart-series-wired: var(--primary-40, var(--primary-50, var(--primary-60, var(--brand-color))));
+    --chart-series-wired-stroke: var(--primary-60, var(--brand-base, var(--brand-color)));
+    --chart-series-wireless: var(--teal-50, var(--teal-60));
+    --chart-series-wireless-stroke: var(--teal-60, #0094cd);
+    --chart-series-online: var(--text-secondary);
+}
+[data-asuswrt-color="dark"]:not([data-asuswrt-theme="rog"]) {
+    --chart-series-wired: var(--primary-40, var(--primary-50, var(--brand-color)));
+    --chart-series-wired-stroke: var(--chart-series-wired);
+    --chart-series-wireless: var(--teal-50, var(--teal-60));
+    --chart-series-wireless-stroke: var(--chart-series-wireless);
+    --chart-series-online: var(--text-secondary);
+}
+html[data-asuswrt-theme="asus"][data-asuswrt-color="light"],
+html[data-asuswrt-theme="business"][data-asuswrt-color="light"] {
+    --chart-series-wired: #61adff;
+    --chart-series-wired-stroke: #006ce1;
+    --chart-series-wireless: #2ed3f1;
+    --chart-series-wireless-stroke: #0094cd;
+    --chart-series-online: #8a8c8f;
+}
+html[data-asuswrt-theme="tuf"][data-asuswrt-color="light"]:not([data-asuswrt-cobrand]) {
+    --chart-series-wired: #ffb84d;
+    --chart-series-wired-stroke: #ff9e1b;
+    --chart-series-wireless: #2ed3f1;
+    --chart-series-wireless-stroke: #0094cd;
+    --chart-series-online: #898a8d;
+}
+html[data-asuswrt-theme="proart"][data-asuswrt-color="light"] {
+    --chart-series-wired: #cdac83;
+    --chart-series-wired-stroke: #9a7a59;
+    --chart-series-wireless: #2ed3f1;
+    --chart-series-wireless-stroke: #0094cd;
+    --chart-series-online: #afb7c6;
+}
+[data-asuswrt-theme="rog"][data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-theme="rog"] [data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-color="light"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
+    --rog-chart-wired: #516bff;
+    --rog-chart-wired-stroke: #516bff;
+    --rog-chart-wireless: #00c3ea;
+    --rog-chart-wireless-stroke: #0094cd;
+    --rog-chart-online: #8a8c8f;
+    --chart-series-wired: var(--rog-chart-wired);
+    --chart-series-wired-stroke: var(--rog-chart-wired-stroke);
+    --chart-series-wireless: var(--rog-chart-wireless);
+    --chart-series-wireless-stroke: var(--rog-chart-wireless-stroke);
+    --chart-series-online: var(--rog-chart-online);
+    --chart-seq-1: var(--rog-chart-wired);
+    --chart-seq-1-rgb: 81, 107, 255;
+    --chart-color-1: var(--rog-chart-wired-stroke);
+}
+[data-asuswrt-theme="rog"][data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-theme="rog"] [data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-color="dark"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
+    --rog-chart-wired: #516bff;
+    --rog-chart-wired-stroke: oklch(from #516bff calc(l + 0.19) c h);
+    --rog-chart-wireless: #00d5ff;
+    --rog-chart-wireless-stroke: #00d5ff;
+    --rog-chart-online: #636466;
+    --chart-series-wired: var(--rog-chart-wired);
+    --chart-series-wired-stroke: var(--rog-chart-wired-stroke);
+    --chart-series-wireless: var(--rog-chart-wireless);
+    --chart-series-wireless-stroke: var(--rog-chart-wireless-stroke);
+    --chart-series-online: var(--rog-chart-online);
+    --chart-seq-1: var(--rog-chart-wired);
+    --chart-seq-1-rgb: 81, 107, 255;
+    --chart-color-1: var(--rog-chart-wired-stroke);
+}
+:root,
+[data-asuswrt-theme],
+[data-asuswrt-color] {
+    --progress-track-bg: var(--control-border-subtle);
+}
+
+/* B0 · 2026-08-19 · preview `_rog-form-tokens` · focus＝--brand-primary 邊＋浮起 shadow */
+[data-asuswrt-theme="rog"][data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-theme="rog"] [data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-color="light"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
+    --textbox-normal-fill-color: rgba(255, 255, 255, 0.2);
+    --textbox-normal-stroke-color: #999999;
+    --textbox-hover-fill-color: rgba(255, 255, 255, 0.2);
+    --textbox-focus-fill-color: rgba(255, 255, 255, 0.2);
+    --textbox-focus-stroke-color: var(--brand-primary, var(--brand-color));
+    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
+    --textbox-hover-stroke-color: #106c99;
+    --input-focus-ring: color-mix(in oklch, var(--brand-primary, var(--brand-color)) 38%, transparent);
+}
+[data-asuswrt-theme="rog"][data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-theme="rog"] [data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
+[data-asuswrt-color="dark"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
+    --textbox-normal-fill-color: rgba(0, 0, 0, 0.2);
+    --textbox-normal-stroke-color: #5e5e5e;
+    --textbox-hover-fill-color: rgba(0, 0, 0, 0.2);
+    --textbox-focus-fill-color: rgba(0, 0, 0, 0.2);
+    --textbox-focus-stroke-color: var(--brand-primary, var(--brand-color));
+    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
+    --textbox-hover-stroke-color: #106c99;
+    --input-focus-ring: color-mix(in oklch, var(--brand-primary, var(--brand-color)) 38%, transparent);
+}
+
+/* B0 · 2026-08-18 · form-control 四態 · preview `_baseline-form-tokens`（非 ROG overlay） */
+:root:not([data-asuswrt-theme="rog"]),
+[data-asuswrt-color="light"]:not([data-asuswrt-theme="rog"]) {
+    --textbox-normal-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
+    --textbox-normal-stroke-color: color-mix(in srgb, #000 8%, transparent);
+    --textbox-hover-fill-color: color-mix(in srgb, #fff 55%, var(--black-alpha-5, rgba(0, 0, 0, 0.05)));
+    --textbox-hover-stroke-color: color-mix(in srgb, #000 20%, transparent);
+    --textbox-focus-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
+    --textbox-focus-stroke-color: var(--brand-color);
+    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-color) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-color) 28%, transparent);
+    --input-focus-ring: color-mix(in oklch, var(--textbox-focus-stroke-color, var(--brand-color)) 38%, transparent);
+}
+[data-asuswrt-color="dark"]:not([data-asuswrt-theme="rog"]) {
+    --textbox-normal-fill-color: var(--white-alpha-8, rgba(255, 255, 255, 0.08));
+    --textbox-normal-stroke-color: color-mix(in srgb, #fff 13%, transparent);
+    --textbox-hover-fill-color: color-mix(in srgb, #fff 16%, transparent);
+    --textbox-hover-stroke-color: color-mix(in srgb, #fff 28%, transparent);
+    --textbox-focus-fill-color: var(--white-alpha-8, rgba(255, 255, 255, 0.08));
+    --textbox-focus-stroke-color: var(--brand-color);
+    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-color) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-color) 28%, transparent);
+    --input-focus-ring: color-mix(in oklch, var(--textbox-focus-stroke-color, var(--brand-color)) 38%, transparent);
+}
+
+/* B0 · 庫 shadow 階梯（preview `_shadow-tokens`；mock 引 --wrt-shadow-*） */
+:root {
+    --shadow-core-haze-xs: 0 1px 4px rgba(0, 0, 0, 0.05);
+    --shadow-core-haze-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-core-haze-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-core-haze-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-core-haze-xl: 0 16px 32px rgba(0, 0, 0, 0.25);
+    --shadow-core-haze-xs-rgb: 0, 0, 0;
+    --shadow-core-haze-sm-rgb: 0, 0, 0;
+    --shadow-core-haze-md-rgb: 0, 0, 0;
+    --shadow-core-haze-lg-rgb: 0, 0, 0;
+    --shadow-core-haze-xl-rgb: 0, 0, 0;
+    --shadow-core-rest: var(--shadow-core-haze-xs);
+    --shadow-core-float: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-core-lift: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-core-stack: 0 6px 14px rgba(0, 0, 0, 0.2);
+    --shadow-core-popup: var(--shadow-core-haze-xl);
+    --shadow-core-brand-rest: 0 1px 4px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
+    --shadow-core-brand-float: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
+    --shadow-core-brand-lift: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 32%, transparent),
+        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
+    --shadow-core-brand-stack: 0 8px 24px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 36%, transparent);
+    --card-active-shadow: var(--shadow-core-brand-lift);
+}
+[data-asuswrt-color="dark"] {
+    --shadow-core-haze-xs: 0 1px 4px rgba(0, 0, 0, 0.25);
+    --shadow-core-haze-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+    --shadow-core-haze-md: 0 4px 8px rgba(0, 0, 0, 0.5);
+    --shadow-core-haze-lg: 0 8px 16px rgba(0, 0, 0, 0.55);
+    --shadow-core-haze-xl: 0 16px 32px rgba(0, 0, 0, 0.6);
+    --shadow-core-rest: var(--shadow-core-haze-xs);
+    --shadow-core-float: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-core-lift: 0 4px 8px rgba(0, 0, 0, 0.5);
+    --shadow-core-stack: 0 6px 14px rgba(0, 0, 0, 0.55);
+    --shadow-core-popup: var(--shadow-core-haze-xl);
+    --shadow-core-brand-rest: 0 1px 4px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
+    --shadow-core-brand-float: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 36%, transparent);
+    --shadow-core-brand-lift: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 40%, transparent),
+        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 24%, transparent);
+    --shadow-core-brand-stack: 0 8px 24px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 44%, transparent);
+    --card-active-shadow: var(--shadow-core-brand-lift);
+}
+
+/* B0 · 2026-08-19 · form-switch L0（preview wrt-form-check-brand-tokens） */
+:root, [data-asuswrt-color="light"] {
+    --form-switch-width: 46px;
+    --form-switch-height: 22px;
+    --form-switch-radius: 11px;
+    --form-switch-inset: 2px;
+    --form-switch-track-off-bg: transparent;
+    --form-switch-track-off-border: var(--border-strong);
+    --form-switch-track-on: var(--brand-color);
+    --form-switch-track-on-border: var(--brand-color);
+    --form-switch-thumb-off: var(--border-strong, #73747b);
+    --form-switch-thumb-on: var(--text-on-brand, #fff);
+    --form-switch-caption-off: var(--text-primary);
+    --form-switch-caption-on: var(--text-on-brand, #fff);
+}
+/* ROG／TUF gaming · `_gaming-switch-tokens`（thumb 對比色，勿與軌道同色） */
+[data-asuswrt-theme="rog"],
+[data-asuswrt-theme="tuf"] {
+    --form-switch-width: 52px;
+    --form-switch-radius: 0;
+    --form-switch-track-off-bg: #ffffff;
+    --form-switch-track-off-border: #73747b;
+    --form-switch-track-on: var(--brand-color);
+    --form-switch-track-on-border: var(--brand-color);
+    --form-switch-thumb-off: #73747b;
+    --form-switch-thumb-on: var(--text-on-brand, #ffffff);
+    --form-switch-caption-off: #73747b;
+    --form-switch-caption-on: var(--text-on-brand, #ffffff);
+}
+
+[data-asuswrt-theme="rog"][data-asuswrt-color="dark"],
+[data-asuswrt-theme="tuf"][data-asuswrt-color="dark"] {
+    --form-switch-track-off-bg: #000000;
+    --form-switch-track-off-border: #ffffff;
+    --form-switch-track-on: var(--brand-color);
+    --form-switch-track-on-border: var(--brand-color);
+    --form-switch-thumb-off: #ffffff;
+    --form-switch-thumb-on: var(--text-on-brand, #ffffff);
+    --form-switch-caption-off: #ffffff;
+    --form-switch-caption-on: var(--text-on-brand, #ffffff);
+}
+
+/* Keep this sentinel at the end for the UI4 stylesheet loader. */
+:root {
+  --wrt-color-table-ready: 1;
 }
