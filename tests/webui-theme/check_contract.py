@@ -64,6 +64,14 @@ README_TERMS = (
     "standard non-branded builds (not ROG/TUF/TS/UI4/business/proart/CoBrand)",
 )
 CHECKS = ("contract", "docs")
+# Assets referenced only from UI4-gated state.js code.  The 3004 tree ships
+# no UI4 overlay, so these GPL files are absent here by design.
+UI4_ONLY_ASSETS = {
+    "/css/bootstrap-customize.css",
+    "/css/business-white.css",
+    "/css/difference.css",
+    "/css/svg-icon.css",
+}
 
 
 def rel(path):
@@ -110,6 +118,8 @@ def check_contract():
         | set(re.findall(r"/images/webui-modern/[A-Za-z0-9_./-]+", state_text))
     )
     for web_path in paths:
+        if web_path in UI4_ONLY_ASSETS:
+            continue
         if resolve_web_path(web_path) is None:
             problems.append(f"missing asset referenced by state.js: {web_path}")
 
