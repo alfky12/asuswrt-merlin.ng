@@ -26,9 +26,7 @@ permissions:
   contents: read
 
 concurrency:
-  # Key on the branch name so a pull_request run supersedes the push run of
-  # the same branch (github.head_ref is only set for pull_request events).
-  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -42,7 +40,9 @@ jobs:
       runs-on: ubuntu-24.04
       if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/')
       steps:
-        - uses: actions/checkout@v7
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+          with:
+            persist-credentials: false
         - name: Run static, matrix, contract and docs checks
           run: bash tests/webui-theme/run.sh --only static,matrix,contract,docs
     # Real ASP pages and the light contrast fixtures in GitHub's preinstalled
@@ -53,7 +53,9 @@ jobs:
       runs-on: ubuntu-24.04
       if: github.event_name == 'pull_request'
       steps:
-        - uses: actions/checkout@v7
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+          with:
+            persist-credentials: false
         - name: Render the real pages and light fixtures in headless Chrome
           run: bash tests/webui-theme/run.sh --only visual --only preview
 
@@ -125,7 +127,7 @@ jobs:
         fail-fast: false
         matrix: ${{ fromJSON(needs.prepare-job.outputs.matrix) }}
       container:
-        image: gnuton/asuswrt-merlin-toolchains-docker:latest
+        image: gnuton/asuswrt-merlin-toolchains-docker:latest@sha256:8c9681987352d6eb8a38708126c9c39edd8dd28a7bf6c0cedc0e9534387f9ab3
         env:
           MERLINUPDATE: "y"
           MODEL: ${{ matrix.cfg.model }}
@@ -133,7 +135,7 @@ jobs:
           UI: ${{ matrix.cfg.ui }}
           SKIP_BUILD: ${{ matrix.cfg.skip }}
           GIT_REPO: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.clone_url || format('{0}/{1}.git', github.server_url, github.repository) }}
-          GIT_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}
+          GIT_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.ref_name }}
           PROJECT_DIR: "/project/repo"
           ARTIFACTS_DIR: "/project/artifacts/${{ matrix.cfg.model }}-${{ matrix.cfg.ui }}"
           CHANGELOG_FILE: "/tmp/CHANGELOG"
@@ -181,7 +183,18 @@ jobs:
             cd /project
             echo "Fetching ${GIT_REF} from ${GIT_REPO}"
             rm -rf "${PROJECT_DIR}"
-            if git clone --depth 1 --branch "${GIT_REF}" "${GIT_REPO}" "${PROJECT_DIR}"; then
+            if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+                mkdir -p "${PROJECT_DIR}"
+                cd "${PROJECT_DIR}"
+                git init --quiet
+                git remote add origin "${GIT_REPO}"
+                if git fetch --depth 1 origin "${GIT_REF}" && git checkout --quiet -b pr-build FETCH_HEAD; then
+                    echo "Code fetched successfully."
+                else
+                    echo "Failed to fetch code. Check the repository and settings."
+                    exit 1
+                fi
+            elif git clone --depth 1 --branch "${GIT_REF}" "${GIT_REPO}" "${PROJECT_DIR}"; then
                 echo "Code fetched successfully."
             else
                 echo "Failed to fetch code. Check the repository and settings."
@@ -235,8 +248,6 @@ jobs:
             echo "----- Check envs dir ---------"
 
             ls -alh /home/docker/envs/
-            echo "----- Debugging env vars -----"
-            env
             echo "------ Setting UI as $UI ---------"
             if [[ ${UI} == "tuf" ]]; then
               echo "Enabling TUF UI"
@@ -280,7 +291,7 @@ jobs:
             fi
         - name: "Archive artifacts"
           if: matrix.cfg.skip == false
-          uses: actions/upload-artifact@v7
+          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
           with:
             name: release-${{ matrix.cfg.model }}-${{ matrix.cfg.ui }}
             path: "/project/artifacts/${{ matrix.cfg.model }}-${{ matrix.cfg.ui }}"
@@ -293,7 +304,7 @@ jobs:
         contents: write
       steps:
         - name: Download packages
-          uses: actions/download-artifact@v8
+          uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         - name: Get release version
           run: |
             echo "version=${GITHUB_REF#refs/*/}" >> "${GITHUB_ENV}"
@@ -406,12 +417,12 @@ jobs:
             echo "Generated ${sha256sums}:"
             cat "${sha256sums}"
         - name: Upload release metadata
-          uses: actions/upload-artifact@v7
+          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
           with:
             name: release-metadata
             path: firmware-meta/
         - name: Publish archives and packages
-          uses: softprops/action-gh-release@v3
+          uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
           with:
             tag_name: ${{ env.version }}
             body_path: ${{ github.workspace }}/release-dsl-ax82u-default/CHANGELOG
@@ -432,9 +443,10 @@ jobs:
       permissions:
         contents: write
       steps:
-        - uses: actions/checkout@v7
+        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
           with:
             ref: ${{ github.event.repository.default_branch }}
+            persist-credentials: false
         - name: Setup git config
           run: |
             # setup the username and email. I tend to use 'GitHub Actions Bot' with no email by default
@@ -442,11 +454,12 @@ jobs:
             git config --global user.name "Circle CI BOT"
             git config --global push.default simple
         - name: Download packages
-          uses: actions/download-artifact@v8
+          uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         - name: "Publish Manifest"
           env:
             UPDATE_DIR: "updates"
             DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+            GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           run: |
             set -euo pipefail
 
@@ -507,5 +520,5 @@ jobs:
               echo "No update feed changes to commit."
             else
               git commit -m "Updating Notes and manifest to version:${MAJOR_VER} ${MINOR_VER} [SKIP_CI]"
-              git push origin "HEAD:${DEFAULT_BRANCH}"
+              git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${DEFAULT_BRANCH}"
             fi

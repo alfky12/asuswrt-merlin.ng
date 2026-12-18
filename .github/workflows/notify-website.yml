@@ -34,10 +34,11 @@ jobs:
           APP_CLIENT_ID: ${{ vars.WEBSITE_APP_CLIENT_ID }}
           APP_KEY: ${{ secrets.WEBSITE_APP_PRIVATE_KEY }}
           PAT: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+          MODE: ${{ vars.WEBSITE_DISPATCH_MODE }}
         run: |
           set -euo pipefail
 
-          mode="${{ vars.WEBSITE_DISPATCH_MODE }}"
+          mode="${MODE}"
           if [ -z "${mode}" ]; then
             if [ -n "${APP_CLIENT_ID}" ]; then
               mode=app
@@ -74,7 +75,7 @@ jobs:
       - name: Create website token
         id: app
         if: steps.credentials.outputs.mode == 'app'
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ vars.WEBSITE_APP_CLIENT_ID }}
           private-key: ${{ secrets.WEBSITE_APP_PRIVATE_KEY }}
