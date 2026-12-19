@@ -1143,3 +1143,5 @@ width:122px;
 .radio_hint{
     background-color: #FA9100;
 }
+
+#divSwitchMenu a, #divSwitchMenu a div{text-decoration:none !important;}
