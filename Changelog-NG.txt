@@ -3,6 +3,10 @@ Asuswrt-Merlin GNUton's builds Changelog
 
 3004.388.14 (xx-xxx-xxxx)
   - UPDATED: Merged with GPL 388_25817.
+  - NEW: Asuswrt 6 and Asuswrt 6 Black WebUI themes (Gnuton),
+         selectable in Administration, System.
+  - NEW: 5 GHz 4T4R option for TUF-AX3000 (Tools, Other Settings).
+  - NEW: WAN Aggregation and Link Aggregation for TUF-AX3000.
 
 
 3004.388.13_2 (11-Dec-2026)
