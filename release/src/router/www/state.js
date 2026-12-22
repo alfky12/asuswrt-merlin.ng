@@ -1128,6 +1128,9 @@ function show_banner(L3){// L3 = The third Level of Menu
 	}
 	else if(spirit_logo_support){
 		banner_code +='<div class="banner1" align="center"><img src="images/New_ui/asus_spirit_title.png" width="214" height="31" align="left" style="margin-top:13px;margin-left:30px;">\n';
+		if(webuiTheme.mode === "modern"){
+			banner_code +='<div class="wrt6_fw_version"><span>Firmware</span><a href="/Advanced_FirmwareUpgrade_Content.asp"><span id="wrt6_firmver"></span></a></div>\n';
+		}
 	}
 	else if(based_modelid == "VZW-AC1300"){
 		banner_code +='<div class="banner1" align="center">\n';
@@ -1143,6 +1146,9 @@ function show_banner(L3){// L3 = The third Level of Menu
 		banner_code +='<div style="margin-left:25px;width:160px;height:52px;margin-top:0px;float:left;" align="left"><span><a href="https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-3004.gnuton" target="_blank" rel="noreferrer"><img src="images/merlin-logo.png" style="border: 0;"></a></span></div>';
 
 		// logout, reboot
+		if(webuiTheme.mode === "modern"){
+			banner_code +='<div class="wrt6_fw_version"><span>Firmware</span><a href="/Advanced_FirmwareUpgrade_Content.asp"><span id="wrt6_firmver"></span></a></div>\n';
+		}
 		banner_code +='<a href="javascript:logout();"><div style="margin-top:13px;margin-left:25px; *width:136px;" class="titlebtn" align="center"><span><#t1Logout#></span></div></a>\n';
 		banner_code +='<a href="javascript:reboot();"><div style="margin-top:13px;margin-left:0px;*width:136px;" class="titlebtn" align="center"><span><#BTN_REBOOT#></span></div></a>\n';
 	}
@@ -2133,7 +2139,9 @@ function browser_compatibility(){
 		$('<div>')
 			.css({"margin-top":"-140px"})
 			.append($container.children())
-			.appendTo($container)
+			.appendTo($container);
+		if(webuiTheme.mode === "modern")
+			$("#NM_shift").css("margin-top", "0");
 	}
 	}
 	catch(e){
@@ -2145,6 +2153,8 @@ function browser_compatibility(){
 		}
 		else{
 		newDiv.style.marginTop = "-140px";
+		if(webuiTheme.mode === "modern" && document.getElementById("NM_shift"))
+			document.getElementById("NM_shift").style.marginTop = "0";
 		}
 		
 		for(var i=0; i<container.children.length; i++){
@@ -2489,14 +2499,18 @@ function show_top_status(){
 	if ((extendno != "") && (extendno != "0"))
 		FWString += "_"+extendno;
 
+	var fwText;
 	if(swpjverno == ''){
 		if(swisscom_support)
 			FWString += '_swisscom';
-		showtext(document.getElementById("firmver"), FWString);
+		fwText = FWString;
 	}
 	else{
-		showtext(document.getElementById("firmver"), swpjverno + '_' + extendno);
+		fwText = swpjverno + '_' + extendno;
 	}
+	showtext(document.getElementById("firmver"), fwText);
+	if(document.getElementById("wrt6_firmver"))
+		showtext(document.getElementById("wrt6_firmver"), fwText);
 
 	// no_op_mode
 	if ((!dsl_support || support_site_modelid=="DSL-AX82U") && !lyra_hide_support){
