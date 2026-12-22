@@ -51,20 +51,34 @@ if (isSupport("UI4")){
 	var tableLabelColor = "#006CE1";
 	var tableValueColor = "#1C1C1E";
 } else {
-	if (rog_support) {
-		var chartBackgroundColor = "rgba(17, 17, 17)";
+	var trafficTheme = trafficChartTheme();
+	if (trafficTheme) {
+		var labelsColor = trafficTheme.labelsColor;
+		var gridColor = trafficTheme.gridColor;
+		var ticksColor = trafficTheme.ticksColor;
+		var txBorderColor = trafficTheme.txBorderColor;
+		var txBackgroundColor = trafficTheme.txBackgroundColor;
+		var rxBorderColor = trafficTheme.rxBorderColor;
+		var rxBackgroundColor = trafficTheme.rxBackgroundColor;
+		var chartBackgroundColor = trafficTheme.chartBackgroundColor;
+		var tableLabelColor = trafficTheme.tableLabelColor;
+		var tableValueColor = trafficTheme.tableValueColor;
 	} else {
-		var chartBackgroundColor = "#2f3e44";
+		if (rog_support) {
+			var chartBackgroundColor = "rgba(17, 17, 17)";
+		} else {
+			var chartBackgroundColor = "#2f3e44";
+		}
+		var labelsColor = "#CCC";
+		var gridColor = "#282828";
+		var ticksColor = "#CCC";
+		var rxBorderColor = "rgba(76, 143, 192, 1)";
+		var rxBackgroundColor = "rgba(76, 143, 192, 0.3)";
+		var txBorderColor = "rgba(76, 192, 143, 1)";
+		var txBackgroundColor = "rgba(76, 192, 143, 0.3)";
+		var tableLabelColor = "#FFCC00";
+		var tableValueColor = "white";
 	}
-	var labelsColor = "#CCC";
-	var gridColor = "#282828";
-	var ticksColor = "#CCC";
-	var rxBorderColor = "rgba(76, 143, 192, 1)";
-	var rxBackgroundColor = "rgba(76, 143, 192, 0.3)";
-	var txBorderColor = "rgba(76, 192, 143, 1)";
-	var txBackgroundColor = "rgba(76, 192, 143, 0.3)";
-	var tableLabelColor = "#FFCC00";
-	var tableValueColor = "white";
 }
 
 // disable auto log out

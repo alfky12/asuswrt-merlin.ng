@@ -152,6 +152,8 @@ badge, or start with `--no-toolbar`.
   at runtime. This lets the hover-only dropdown be forced open with `--style`.
 * `/appGet.cgi` hooks (nvram reads, UI support, client list/wifi placeholders)
   and the apply/login endpoints.
+* `/update.cgi` sample `netdev` and `bandwidth` series so the Traffic Monitor
+  pages draw live, daily and monthly charts.
 * Default LAN/DHCP/PPTP nvram values (`lan_ipaddr`, `dhcp_start`, `dhcp_end`,
   `pptpd_clients`) so the LAN and DHCP pages finish their initialisers instead
   of throwing while reading empty pool settings.

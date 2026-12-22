@@ -671,6 +671,22 @@ WRT6_INDEX_SELECTORS = {
         background_color=WRT6_SURFACE,
         border_radius="18px 18px 0px 0px",
     ),
+    ".wrt6_fw_version": selector(
+        count=1,
+        visible=True,
+        background_color=WRT6_SURFACE_ALT,
+        border_color=WRT6_BORDER,
+        color=WRT6_TEXT_BODY,
+        min_contrast=4.5,
+        contrast_background=WRT6_SURFACE_ALT,
+    ),
+    "#wrt6_firmver": selector(
+        count=1,
+        visible=True,
+        color=WRT6_ACCENT,
+        min_contrast=4.5,
+        contrast_background=WRT6_SURFACE_ALT,
+    ),
     # The rail and page column meet the square status band, so their top
     # corners are square; only the shell's bottom corners stay rounded.
     ".content > tbody > tr > td:nth-child(1)": selector(
@@ -1163,6 +1179,20 @@ SCENARIOS.append(
                         min_contrast=4.5,
                         contrast_background=WRT6_SURFACE,
                     ),
+                    ".function_name": selector(
+                        min_count=2,
+                        min_visible=2,
+                        color=WRT6_TEXT_STRONG,
+                        min_contrast=4.5,
+                        contrast_background=WRT6_SURFACE,
+                    ),
+                    ".function_desc": selector(
+                        min_count=2,
+                        min_visible=2,
+                        color=WRT6_TEXT_STRONG,
+                        min_contrast=4.5,
+                        contrast_background=WRT6_SURFACE,
+                    ),
                 },
             ),
             page(
@@ -1294,6 +1324,140 @@ SCENARIOS.append(
         dom_theme=MODERN,
     )
 )
+
+# Network Map without a top warning hint keeps its content below the status
+# bar instead of stacking both -140px pull-ups.
+WRT6_NO_HINT_EVAL = (
+    "(function(){"
+    "var nm=document.querySelector('#NM_table').getBoundingClientRect();"
+    "var title=document.querySelector('.statusTitle').getBoundingClientRect();"
+    "return nm.top >= 110 && title.top >= 110 && Math.abs(title.top - nm.top) < 20;"
+    "})()"
+)
+SCENARIOS.append(
+    scenario(
+        "wrt6-index-no-hint",
+        "wrt6",
+        "rt-ax82u",
+        WRT6,
+        [
+            page(
+                "/index.asp",
+                {
+                    ".radio_hint": selector(count=0),
+                    ".wrt6_fw_version": selector(
+                        count=1,
+                        visible=True,
+                        color=WRT6_TEXT_BODY,
+                    ),
+                },
+            ),
+        ],
+        args=[
+            "--nvram", "wl0_radio=1",
+            "--nvram", "wl1_radio=1",
+        ],
+        evals=[(WRT6_NO_HINT_EVAL, "true")],
+        dom_theme=MODERN,
+    )
+)
+
+GUEST_NETWORK_ARRAY = [[
+    "1", "Space Link", "psk2", "aes", "Viaggi0Vers0Marte!",
+    "0", "", "", "", "", "", "0", "on", "0", "disabled", "1",
+    "", "", "0", "", "", "1", "0", "0", "1",
+]]
+GUEST_NETWORK_ARGS = [
+    "--asp",
+    "wl_get_guestnetwork=" + json.dumps(
+        GUEST_NETWORK_ARRAY, separators=(",", ":")
+    ),
+]
+WRT6_GUEST_SELECTORS = {
+    ".gninfo_table": selector(
+        min_count=2,
+        min_visible=2,
+        background_color=WRT6_SURFACE_ALT,
+        border_color=WRT6_BORDER,
+        border_radius="12px",
+        color=WRT6_TEXT_BODY,
+        min_contrast=4.5,
+        contrast_background=WRT6_SURFACE_ALT,
+    ),
+    ".gninfo_th_table th": selector(
+        min_count=5,
+        min_visible=5,
+        color=WRT6_TEXT_BODY,
+        min_contrast=4.5,
+        contrast_background=WRT6_SURFACE,
+    ),
+    ".gninfo_table td[onclick]": selector(
+        min_count=2,
+        min_visible=2,
+        color=WRT6_TEXT_BODY,
+        min_contrast=4.5,
+        contrast_background=WRT6_SURFACE_ALT,
+    ),
+}
+SCENARIOS.append(
+    scenario(
+        "wrt6-guest-network",
+        "wrt6",
+        "rt-ax82u",
+        WRT6,
+        [page("/Guest_network.asp", WRT6_GUEST_SELECTORS)],
+        args=GUEST_NETWORK_ARGS,
+        dom_theme=MODERN,
+    )
+)
+
+# Traffic Monitor pages use the preview's /update.cgi sample series.
+WRT6_TRAFFIC_EVAL = (
+    "(()=>{"
+    "var c=document.getElementById('INTERNET_Chart')"
+    "?chartObj.INTERNET.obj:chartObj;"
+    "return !!(c&&c.data&&c.data.datasets&&c.data.datasets.length===2"
+    "&&document.documentElement.scrollWidth<=document.documentElement.clientWidth);"
+    "})()"
+)
+WRT6_TRAFFIC_SELECTORS = {
+    "#INTERNET_Chart": selector(
+        count=1,
+        visible=True,
+        background_color=WRT6_SURFACE_ALT,
+    ),
+    "#INTERNET_RX_current": selector(
+        count=1,
+        visible=True,
+        color=WRT6_TEXT_BODY,
+        min_contrast=4.5,
+        contrast_background=WRT6_SURFACE,
+    ),
+}
+WRT6_TRAFFIC_CHART_SELECTORS = {
+    "#chart": selector(
+        count=1,
+        visible=True,
+        background_color=WRT6_SURFACE_ALT,
+    ),
+}
+SCENARIOS.append(
+    scenario(
+        "wrt6-traffic",
+        "wrt6",
+        "rt-ax82u",
+        WRT6,
+        [
+            page("/Main_TrafficMonitor_realtime.asp", WRT6_TRAFFIC_SELECTORS),
+            page("/Main_TrafficMonitor_last24.asp", WRT6_TRAFFIC_SELECTORS),
+            page("/Main_TrafficMonitor_daily.asp", WRT6_TRAFFIC_CHART_SELECTORS),
+            page("/Main_TrafficMonitor_monthly.asp", WRT6_TRAFFIC_CHART_SELECTORS),
+        ],
+        args=["--nvram", "rstats_enable=1"],
+        evals=[(WRT6_TRAFFIC_EVAL, "true")],
+        dom_theme=MODERN,
+    )
+)
 SCENARIOS.append(
     scenario(
         "wrt6-yandex",
@@ -1387,6 +1551,7 @@ def dark_page_spec(page_spec):
         link_names = {
             ".checkFWCurrent",
             "span.csv_action",
+            "#wrt6_firmver",
         }
         selectors = {
             name: dark_selector(spec, link=name in link_names)
