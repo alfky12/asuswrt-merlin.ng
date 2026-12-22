@@ -23,6 +23,19 @@ function initial() {
 	show_menu();
 	initConntrackValues();
 	change_zram_enable();
+	init_tuf_4t4r();
+}
+
+function init_tuf_4t4r(){
+	if(based_modelid != "TUF-AX3000")
+		return;
+	$("#tuf_4t4r_field").show();
+	var current = "<% nvram_get("1:4t4r"); %>";
+	var radios = document.form.tuf_4t4r_enable;
+	radios[0].checked = (current != "" && current != "0");
+	radios[1].checked = !radios[0].checked;
+	if("<% nvram_get("territory_code"); %>".indexOf("CN") != -1)
+		radios[0].disabled = true;
 }
 
 function change_zram_enable(){
@@ -92,6 +105,18 @@ function applyRule(){
 	    document.form.zram_pct.value != "<% nvram_get("zram_pct"); %>" ||
 	    document.form.zram_comp.value != "<% nvram_get("zram_comp"); %>")
 		document.form.action_script.value += ";restart_zram";
+
+	if (based_modelid == "TUF-AX3000") {
+		var tuf_4t4r_current = "<% nvram_get("1:4t4r"); %>";
+		var tuf_4t4r_state = (tuf_4t4r_current != "" && tuf_4t4r_current != "0") ? "1" : "0";
+		if (getRadioValue(document.form.tuf_4t4r_enable) != tuf_4t4r_state) {
+			document.form.action_script.value += ";restart_tuf4t4r";
+			if (confirm("5 GHz 4T4R change takes effect after reboot. Reboot now? Cancel saves the change for the next reboot.")) {
+				document.form.action_script.value += ";reboot";
+				document.form.action_wait.value = "<% nvram_get("reboot_time"); %>";
+			}
+		}
+	}
 
 	document.form.submit();
 }
@@ -297,6 +322,13 @@ function applyRule(){
 								<option value="lzo" <% nvram_match("zram_comp", "lzo", "selected"); %>>lzo</option>
 								<option value="lz4" <% nvram_match("zram_comp", "lz4", "selected"); %>>lz4</option>
 							</select>
+						</td>
+					</tr>
+					<tr id="tuf_4t4r_field" style="display:none;">
+						<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(50,33);">Enable 5 GHz 4T4R</a></th>
+						<td>
+							<input type="radio" name="tuf_4t4r_enable" class="input" value="1"><#checkbox_Yes#>
+							<input type="radio" name="tuf_4t4r_enable" class="input" value="0"><#checkbox_No#>
 						</td>
 					</tr>
 				</table>
