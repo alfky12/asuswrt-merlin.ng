@@ -196,6 +196,9 @@ void stop_haveged(void);
 #endif
 int start_zram(void);
 int stop_zram(void);
+#ifdef TUFAX3000
+int apply_tuf_4t4r(void);
+#endif
 
 
 #ifndef MS_MOVE
@@ -12000,6 +12003,29 @@ int stop_zram(void)
 	return 0;
 }
 
+#ifdef TUFAX3000
+int apply_tuf_4t4r(void)
+{
+	if (nvram_match("tuf_4t4r_enable", "1")) {
+		if (strstr(nvram_safe_get("territory_code"), "CN") != NULL ||
+		    !nvram_match("1:sw_rxchain_mask", "0xf")) {
+			nvram_set("tuf_4t4r_enable", "0");
+			nvram_commit();
+			logmessage("tuf_4t4r", "enable rejected");
+			return -1;
+		}
+		nvram_set("1:4t4r", "1");
+		nvram_set("1:sw_txchain_mask", "0xf");
+		nvram_set("wl1_txchain", "15");
+	} else {
+		nvram_unset("1:4t4r");
+		nvram_set("1:sw_txchain_mask", "0x9");
+	}
+	nvram_commit();
+	return 0;
+}
+#endif
+
 #ifdef RTCONFIG_QCA
 int stop_wifi_service(void)
 {
@@ -16997,6 +17023,12 @@ check_ddr_done:
 		if(action & RC_SERVICE_STOP) stop_zram();
 		if(action & RC_SERVICE_START) start_zram();
 	}
+#ifdef TUFAX3000
+	else if (strcmp(script, "tuf4t4r") == 0)
+	{
+		if(action & RC_SERVICE_START) apply_tuf_4t4r();
+	}
+#endif
 #ifdef RTCONFIG_DNSPRIVACY
 	else if (strcmp(script, "stubby") == 0)
 	{
