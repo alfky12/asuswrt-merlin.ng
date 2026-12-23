@@ -22,6 +22,7 @@ used by ``--shot``/``--probe`` and ``--audit`` respectively.
 import argparse
 import http.cookies
 import json
+import math
 import mimetypes
 import os
 import re
@@ -1109,6 +1110,9 @@ class PreviewApp:
         self._version_lock = threading.Lock()
         self._version_value = ""
         self._version_time = 0.0
+        self._update_tick = 0
+        self._net_rx = 0
+        self._net_tx = 0
 
     def profile_for(self, cookie_value: Optional[str]) -> Profile:
         if cookie_value and cookie_value in self.profiles:
@@ -1121,6 +1125,54 @@ class PreviewApp:
         if cookie_value in THEMES:
             return cookie_value
         return self.args.theme
+
+    def update_cgi(self, query: Dict[str, List[str]]) -> str:
+        output = query.get("output", [""])[0]
+        arg0 = query.get("arg0", [""])[0]
+        with self._version_lock:
+            self._update_tick += 1
+            tick = self._update_tick
+            if output == "netdev":
+                rx_rate = 800000 + int(650000 * math.sin(tick / 3.0))
+                tx_rate = 220000 + int(180000 * math.sin(tick / 2.3 + 0.7))
+                self._net_rx += max(rx_rate, 1024)
+                self._net_tx += max(tx_rate, 1024)
+                payload = {
+                    "INTERNET": {"rx": self._net_rx, "tx": self._net_tx},
+                }
+                return "netdev = " + json.dumps(payload) + ";"
+        if output == "bandwidth":
+            if arg0 == "speed":
+                count = 2880
+                rx = [
+                    int(750000 + 550000 * math.sin(i / 120.0) + 120000 * math.sin(i / 30.0))
+                    for i in range(count)
+                ]
+                tx = [
+                    int(260000 + 180000 * math.sin(i / 90.0 + 0.7) + 60000 * math.sin(i / 25.0))
+                    for i in range(count)
+                ]
+                payload = {"INTERNET": {"rx": rx, "tx": tx}}
+                return "speed_history = " + json.dumps(payload) + ";"
+            if arg0 == "daily":
+                entries = []
+                for day in range(1, 31):
+                    stamp = ((2026 - 1900) << 16) | (11 << 8) | day
+                    rx = 420 + (day * 37) % 180
+                    tx = 160 + (day * 23) % 90
+                    entries.append([stamp, rx * 1024 * 1024, tx * 1024 * 1024])
+                return "daily_history = " + json.dumps(entries) + ";"
+            if arg0 == "monthly":
+                entries = []
+                for month in range(0, 13):
+                    year = 2025 + (11 + month) // 12
+                    mon = (11 + month) % 12
+                    stamp = ((year - 1900) << 16) | (mon << 8) | 1
+                    rx = 5200 + (month * 613) % 2600
+                    tx = 1800 + (month * 311) % 1100
+                    entries.append([stamp, rx * 1024 * 1024, tx * 1024 * 1024])
+                return "monthly_history = " + json.dumps(entries) + ";"
+        return ""
 
     def version(self) -> str:
         now = time.time()
@@ -1216,6 +1268,9 @@ class PreviewHandler(BaseHTTPRequestHandler):
             return self.send_config(query, profile, theme)
         if path == "/appGet.cgi":
             return self.send_appget(profile, theme, query, head)
+        if path == "/update.cgi":
+            body = self.app.update_cgi(query).encode("utf-8")
+            return self.send_bytes(200, "text/javascript; charset=utf-8", body, head)
         if path in APPLY_PATHS:
             return self.send_bytes(200, "text/html; charset=utf-8", b"", head)
         if path.endswith(".cgi"):

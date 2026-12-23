@@ -2879,3 +2879,1994 @@
 
     --textbox-focus-stroke-color: var(--primary-60);
 }
+
+/* WRT6 dashboard design layer.
+ * Loaded with color-table.css before the modern skin; scoped rules use the
+ * body prefix for higher specificity than the shared WRT6 skin rules. */
+
+@view-transition {
+	navigation: auto;
+}
+
+@keyframes wrt6-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes wrt6-page-enter {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes wrt6-card-enter {
+	from { opacity: 0; transform: translateY(4px); }
+	to { opacity: 1; transform: none; }
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] {
+	--wrt6-d-canvas: #F4F7FB;
+	--wrt6-d-page-top: #FAFBFD;
+	--wrt6-d-page-bottom: #F3F7FB;
+	--wrt6-d-surface: #FFFFFF;
+	--wrt6-d-surface-soft: #F9FAFD;
+	--wrt6-d-surface-alt: #F5F7FA;
+	--wrt6-d-border: #E4E8EF;
+	--wrt6-d-border-soft: #EDF0F4;
+	--wrt6-d-border-strong: #D0D5DD;
+	--wrt6-d-text: #101828;
+	--wrt6-d-text-body: #344054;
+	--wrt6-d-text-muted: #667085;
+	--wrt6-d-accent: #006CE1;
+	--wrt6-d-accent-bright: #2962EC;
+	--wrt6-d-accent-ink: #006CE1;
+	--wrt6-d-accent-soft: #EAF2FF;
+	--wrt6-d-nav-active: #EAF2FF;
+	--wrt6-d-header-from: #FFFFFF;
+	--wrt6-d-header-to: #F8FAFE;
+	--wrt6-d-strip-from: #FFFFFF;
+	--wrt6-d-strip-to: #FAFBFD;
+	--wrt6-d-card-soft-top: #FCFDFF;
+	--wrt6-d-card-soft-bottom: #F8FAFD;
+	--wrt6-d-glass: rgba(255, 255, 255, 0.78);
+	--wrt6-d-glass-strong: rgba(255, 255, 255, 0.90);
+	--wrt6-d-glass-border: rgba(228, 232, 239, 0.9);
+	--wrt6-d-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	--wrt6-d-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+	--wrt6-d-shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.05), 0 14px 34px rgba(16, 24, 40, 0.10);
+	--wrt6-d-shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.04);
+	--wrt6-d-shadow-map: drop-shadow(0 1px 2px rgba(16, 24, 40, 0.04)) drop-shadow(0 8px 24px rgba(16, 24, 40, 0.06));
+	--wrt6-d-shadow-map-hover: drop-shadow(0 2px 4px rgba(16, 24, 40, 0.05)) drop-shadow(0 14px 34px rgba(16, 24, 40, 0.10));
+	--wrt6-d-danger: #D92D20;
+	--wrt6-d-danger-ink: #B42318;
+	--wrt6-d-danger-soft: #FEF2F2;
+	--wrt6-d-danger-border: #FECDCA;
+	--wrt6-d-success: #12B76A;
+	--wrt6-d-success-ink: #067647;
+	--wrt6-d-success-soft: #ECFDF3;
+	--wrt6-d-teal: #06AED4;
+	--wrt6-d-track: #E9EEF5;
+	--wrt6-d-icon-well: #EEF5FF;
+	--wrt6-d-icon-well-danger: #FEE4E2;
+	--wrt6-d-icon-well-border: #E1EBF8;
+	--wrt6-d-button-white: #FFFFFF;
+	--wrt6-d-qis-from: #2F6BFF;
+	--wrt6-d-qis-to: #1D4ED8;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] {
+	--wrt6-d-canvas: #0B0B0F;
+	--wrt6-d-page-top: #121217;
+	--wrt6-d-page-bottom: #0E0E13;
+	--wrt6-d-surface: #151519;
+	--wrt6-d-surface-soft: #191920;
+	--wrt6-d-surface-alt: #1C1C22;
+	--wrt6-d-border: #2B2B33;
+	--wrt6-d-border-soft: #24242B;
+	--wrt6-d-border-strong: #3A3A44;
+	--wrt6-d-text: #FFFFFF;
+	--wrt6-d-text-body: #D8D8DE;
+	--wrt6-d-text-muted: #A0A0AA;
+	--wrt6-d-accent: #006CE1;
+	--wrt6-d-accent-bright: #4C9FFF;
+	--wrt6-d-accent-ink: #69B0FF;
+	--wrt6-d-accent-soft: rgba(76, 159, 255, 0.16);
+	--wrt6-d-nav-active: #18283F;
+	--wrt6-d-header-from: #151519;
+	--wrt6-d-header-to: #181A22;
+	--wrt6-d-strip-from: #151519;
+	--wrt6-d-strip-to: #131318;
+	--wrt6-d-card-soft-top: #1C1C23;
+	--wrt6-d-card-soft-bottom: #191920;
+	--wrt6-d-glass: rgba(28, 28, 34, 0.74);
+	--wrt6-d-glass-strong: rgba(21, 21, 25, 0.88);
+	--wrt6-d-glass-border: rgba(255, 255, 255, 0.08);
+	--wrt6-d-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	--wrt6-d-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.35);
+	--wrt6-d-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 34px rgba(0, 0, 0, 0.45);
+	--wrt6-d-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35);
+	--wrt6-d-shadow-map: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+	--wrt6-d-shadow-map-hover: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 14px 34px rgba(0, 0, 0, 0.45));
+	--wrt6-d-danger: #FDA29B;
+	--wrt6-d-danger-ink: #FDA29B;
+	--wrt6-d-danger-soft: rgba(217, 45, 32, 0.16);
+	--wrt6-d-danger-border: rgba(240, 68, 56, 0.32);
+	--wrt6-d-success: #75E0A7;
+	--wrt6-d-success-ink: #75E0A7;
+	--wrt6-d-success-soft: rgba(18, 183, 106, 0.14);
+	--wrt6-d-teal: #2ED3C6;
+	--wrt6-d-track: #2A2A33;
+	--wrt6-d-icon-well: rgba(76, 159, 255, 0.13);
+	--wrt6-d-icon-well-danger: rgba(240, 68, 56, 0.16);
+	--wrt6-d-icon-well-border: rgba(255, 255, 255, 0.09);
+	--wrt6-d-button-white: #1C1C22;
+	--wrt6-d-qis-from: #2F6BFF;
+	--wrt6-d-qis-to: #1D4ED8;
+}
+
+/* Page shell, canvas and transitions */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body {
+	background-color: var(--wrt6-d-canvas) !important;
+	background-image:
+		radial-gradient(820px 360px at 8% -10%, rgba(41, 98, 236, 0.10), transparent 62%),
+		radial-gradient(680px 320px at 94% 2%, rgba(6, 174, 212, 0.07), transparent 58%),
+		linear-gradient(180deg, var(--wrt6-d-canvas) 0%, var(--wrt6-d-surface-alt) 100%) !important;
+	background-attachment: fixed !important;
+	color: var(--wrt6-d-text-body);
+	font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+	line-height: 1.45;
+	animation: wrt6-fade-in 0.22s ease-out both;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content {
+	animation: wrt6-page-enter 0.30s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 {
+	background-color: var(--wrt6-d-surface) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-header-from), var(--wrt6-d-header-to)) !important;
+	border-bottom: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 18px 18px 0 0 !important;
+	box-shadow: 0 1px 0 var(--wrt6-d-border-soft);
+	height: 72px;
+	padding: 0 20px;
+	gap: 12px;
+	animation: wrt6-fade-in 0.24s ease-out both;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > img[align="left"] {
+	height: 30px;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #modelName_top {
+	color: var(--wrt6-d-text) !important;
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > div[style*="float:left"] {
+	align-items: center;
+	display: flex;
+	height: 42px !important;
+	margin: 0 6px 0 2px !important;
+	opacity: 0.94;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > div[style*="float:left"] img {
+	height: 42px;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version {
+	align-content: center;
+	align-items: flex-start;
+	display: grid;
+	gap: 1px;
+	background-color: var(--wm-surface-alt) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-surface-alt), var(--wrt6-d-surface-alt)) !important;
+	border: 1px solid var(--wrt6-d-border) !important;
+	border-radius: 10px;
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body) !important;
+	font-size: 10.5px;
+	font-weight: 500;
+	height: 44px;
+	line-height: 1.25;
+	min-width: 136px;
+	padding: 6px 36px 6px 13px;
+	position: relative;
+	white-space: normal;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version > span {
+	color: var(--wrt6-d-text-muted);
+	font-size: 10.5px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	line-height: 1.15;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version > a {
+	display: block;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wrt6_firmver {
+	color: var(--wrt6-link) !important;
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version::after {
+	background: var(--wrt6-d-success);
+	border-radius: 50%;
+	color: #FFFFFF;
+	content: "✓";
+	font-family: Arial, sans-serif;
+	font-size: 10px;
+	font-weight: 700;
+	height: 18px;
+	line-height: 18px;
+	position: absolute;
+	right: 11px;
+	text-align: center;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 18px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn {
+	align-items: center;
+	background-color: var(--wrt6-d-button-white);
+	background-image: linear-gradient(180deg, var(--wrt6-d-button-white), var(--wrt6-d-button-white));
+	border: 1px solid var(--wrt6-d-border);
+	border-radius: 10px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body);
+	display: inline-flex;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 34px;
+	justify-content: center;
+	line-height: 32px;
+	padding: 0 14px 0 31px;
+	position: relative;
+	transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn:hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn:active {
+	background-color: var(--wrt6-d-accent-soft);
+	background-image: linear-gradient(180deg, var(--wrt6-d-accent-soft), var(--wrt6-d-accent-soft));
+	border-color: var(--wrt6-d-border-strong);
+	box-shadow: var(--wrt6-d-shadow);
+	color: var(--wrt6-d-text);
+	transform: translateY(-1px);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn span {
+	line-height: inherit !important;
+	padding: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn::before {
+	background-color: currentColor;
+	content: "";
+	height: 15px;
+	left: 11px;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 15px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a[href*="logout"] .titlebtn::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17l5-5-5-5M15 12H3'/%3E%3Cpath d='M15 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17l5-5-5-5M15 12H3'/%3E%3Cpath d='M15 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a[href*="reboot"] .titlebtn::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 11-2.64-6.36'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 11-2.64-6.36'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E");
+}
+
+/* Language picker */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dt {
+	background-color: var(--wm-surface);
+	background-image: linear-gradient(180deg, var(--wrt6-d-header-from), var(--wrt6-d-header-to));
+	border: 1px solid var(--wrt6-d-border);
+	border-radius: 10px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 34px;
+	line-height: 32px;
+	padding: 0 30px 0 32px;
+	width: 145px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dt::before {
+	background-color: var(--wrt6-d-text-muted);
+	content: "";
+	height: 15px;
+	left: 11px;
+	mask: url("/images/webui-modern/icons/globe.svg") center / contain no-repeat;
+	-webkit-mask: url("/images/webui-modern/icons/globe.svg") center / contain no-repeat;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 15px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dt::after {
+	border-bottom-color: var(--wrt6-d-text-muted);
+	border-right-color: var(--wrt6-d-text-muted);
+	top: 13px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dl::after {
+	top: 42px;
+}
+
+/* Sidebar rail */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu {
+	padding: 10px 12px 16px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu > div[style*="margin-top"],
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(3) > div[style*="margin-top"] {
+	margin-top: 0 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #tabMenu {
+	margin-top: 0 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu {
+	align-items: center;
+	background-image: none;
+	border: 0;
+	border-radius: 9px;
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body);
+	display: flex;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	height: 34px;
+	min-height: 34px;
+	padding: 0 9px;
+	transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+	width: 100%;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu + .menu {
+	margin-top: 1px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu > table td:first-child {
+	padding-right: 7px;
+	width: 22px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_Icon {
+	height: 20px;
+	width: 20px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_Desc {
+	color: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	text-align: left;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu:hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu:active {
+	background-color: var(--wrt6-d-accent-soft);
+	background-image: none;
+	color: var(--wrt6-d-accent-ink);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked {
+	/* Keep the asserted token background and white text; the opaque gradient
+	 * paints the soft active pill on top. */
+	background-color: var(--wm-accent);
+	background-image: linear-gradient(var(--wrt6-d-nav-active), var(--wrt6-d-nav-active));
+	border-radius: 10px;
+	box-shadow: inset 3px 0 0 var(--wrt6-d-accent);
+	color: #FFFFFF;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked:hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked:hover {
+	background-color: var(--wm-accent);
+	background-image: linear-gradient(var(--wrt6-d-nav-active), var(--wrt6-d-nav-active));
+	box-shadow: inset 3px 0 0 var(--wrt6-d-accent);
+	color: #FFFFFF;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked .menu_Desc,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked .menu_Desc {
+	color: var(--wrt6-d-accent-ink);
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked .menu_Icon,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked .menu_Icon {
+	background-color: var(--wrt6-d-accent-ink) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title {
+	background-color: var(--wrt6-d-accent);
+	background-image: linear-gradient(135deg, var(--wrt6-d-qis-from), var(--wrt6-d-qis-to));
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 6px 14px rgba(29, 78, 216, 0.22);
+	box-sizing: border-box;
+	color: #FFFFFF;
+	height: 38px;
+	margin-bottom: 8px;
+	padding: 0 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title:hover {
+	background-color: var(--wrt6-d-accent);
+	background-image: linear-gradient(135deg, var(--wrt6-d-qis-from), var(--wrt6-d-qis-to));
+	color: #FFFFFF;
+	transform: translateY(-1px);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title .menu_Desc,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title .menu_Icon {
+	color: #FFFFFF !important;
+	background-color: #FFFFFF !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title .menu_Desc {
+	background-color: transparent !important;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_Split {
+	box-sizing: border-box;
+	color: var(--wrt6-text-subtle);
+	font-family: inherit;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	padding: 14px 10px 5px;
+	width: 100%;
+}
+
+/* Top status strip */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar {
+	background-color: var(--wm-surface) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-strip-from), var(--wrt6-d-strip-to));
+	border-bottom: 1px solid var(--wrt6-d-border-soft);
+	box-sizing: border-box;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg {
+	background: transparent !important;
+	height: 44px !important;
+	padding: 0 !important;
+	vertical-align: middle !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg:has(.radio_hint) {
+	height: auto !important;
+	padding: 4px 0 2px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table {
+	display: block;
+	height: 44px !important;
+	margin: 0 0 0 216px !important;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr {
+	align-items: center;
+	display: flex;
+	height: 44px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td {
+	align-items: center;
+	box-sizing: border-box;
+	display: inline-flex;
+	height: 28px;
+	justify-content: center;
+	margin: 0 6px 0 0;
+	min-width: 34px;
+	order: 10;
+	padding: 0 9px;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status) {
+	background-color: var(--wrt6-d-surface-soft);
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 999px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	cursor: pointer;
+	flex: 0 0 auto;
+	gap: 7px;
+	padding: 0 10px 0 8px;
+	transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status)::after {
+	color: var(--wrt6-d-text-body);
+	content: none;
+	font-family: inherit;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.005em;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#connect_status) {
+	order: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status) {
+	order: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#wifi_hw_sw_status) {
+	order: 2;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#guestnetwork_status) {
+	order: 3;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#usb_status) {
+	order: 4;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#printer_status) {
+	order: 5;
+}
+
+/* Legacy notification.css hides the icon when there are no alerts; keep the
+ * neutral chip visible instead of leaving an empty pill behind. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status.notification_off) {
+	visibility: visible;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#connect_status.connectstatuson)::after {
+	content: "Status: Connected";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#connect_status.connectstatusoff)::after {
+	content: "Status: Disconnected";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status)::after {
+	content: "Alerts";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#wifi_hw_sw_status.wifihwswstatuson)::after {
+	content: "Wi-Fi: Active";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#wifi_hw_sw_status.wifihwswstatusoff)::after {
+	content: "Wi-Fi: Off";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#wifi_hw_sw_status.wifihwswstatuspartial)::after {
+	content: "Wi-Fi: Partial";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#guestnetwork_status.guestnetworkstatuson)::after {
+	content: "Guest Wi-Fi: On";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#guestnetwork_status.guestnetworkstatusoff)::after {
+	content: "Guest Wi-Fi: Off";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#usb_status.usbstatuson)::after {
+	content: "USB: On";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#usb_status.usbstatusoff)::after {
+	content: "USB: Off";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#printer_status.printstatuson)::after {
+	content: "Printer: On";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#printer_status.printstatusoff)::after {
+	content: "Printer: Off";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status):hover {
+	background-color: var(--wrt6-d-accent-soft);
+	border-color: var(--wrt6-d-border);
+	box-shadow: var(--wrt6-d-shadow);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar div[id$="_status"] {
+	background-color: var(--wrt6-d-accent) !important;
+	background-image: none !important;
+	flex: 0 0 18px;
+	height: 18px;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+	width: 18px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #connect_status {
+	mask-image: url("/images/webui-modern/icons/wan.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/wan.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status {
+	mask-image: url("/images/webui-modern/icons/wifi.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/wifi.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #guestnetwork_status {
+	mask-image: url("/images/webui-modern/icons/users.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/users.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_status {
+	mask-image: url("/images/webui-modern/icons/usb.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/usb.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #notification_status {
+	mask-image: url("/images/webui-modern/icons/shield.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/shield.svg");
+	visibility: visible !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #notification_status.notificationOn,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #notification_status.notification_off {
+	background-color: var(--wrt6-d-text-muted) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #notification_status.notification_on {
+	background-color: var(--wrt6-d-accent) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #printer_status {
+	mask-image: url("/images/webui-modern/icons/printer.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/printer.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #connect_status.connectstatusoff {
+	background-color: var(--wrt6-d-danger) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #connect_status.connectstatuson,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status.wifihwswstatuson,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_status.usbstatuson,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #guestnetwork_status.guestnetworkstatuson,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #printer_status.printstatuson {
+	background-color: var(--wrt6-d-success) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status.wifihwswstatusoff,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_status.usbstatusoff,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #guestnetwork_status.guestnetworkstatusoff,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #printer_status.printstatusoff {
+	background-color: var(--wrt6-d-text-muted) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status.wifihwswstatuspartial {
+	background-color: var(--wm-warning) !important;
+}
+
+@media screen and (max-width: 900px) {
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status)::after {
+		content: none !important;
+	}
+
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(#notification_status, #wifi_hw_sw_status, #connect_status, #guestnetwork_status, #usb_status, #printer_status) {
+		padding: 0 9px;
+	}
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar .titledown {
+	display: none !important;
+}
+
+/* Content shell */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(1) {
+	background-color: var(--wm-surface) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(2) {
+	background-color: var(--wm-surface) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(3) {
+	background-color: var(--wm-surface) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-page-top), var(--wrt6-d-page-bottom)) !important;
+	border-radius: 0 0 18px 0;
+	box-shadow: inset 1px 0 0 var(--wrt6-d-border-soft);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .radio_hint {
+	border-radius: 10px !important;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 30px;
+}
+
+/* Network Map cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_table {
+	padding: 10px 4px 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table {
+	height: auto !important;
+	opacity: 1 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#single_wan_icon, #iconRouter) {
+	filter: var(--wrt6-d-shadow-map);
+	transition: filter 0.18s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#single_wan_icon):hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter):hover {
+	filter: var(--wrt6-d-shadow-map-hover);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] {
+	background-color: var(--wm-surface) !important;
+	border: 1px solid var(--wrt6-d-border-soft) !important;
+	border-radius: 16px;
+	box-shadow: var(--wrt6-d-shadow) !important;
+	color: var(--wrt6-d-text-body);
+	transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"]:hover {
+	border-color: var(--wrt6-d-border) !important;
+	box-shadow: var(--wrt6-d-shadow-hover) !important;
+}
+
+/* WAN card: preserve the tested radius and opaque token surfaces. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #single_wan_icon {
+	background-color: var(--wm-surface) !important;
+	border-color: var(--wrt6-d-border-soft) !important;
+	border-radius: 16px 0 0 16px !important;
+	border-right: 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	padding: 14px 6px 14px 10px !important;
+	position: relative;
+	text-align: center;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #single_wan_status {
+	background-color: var(--wm-surface) !important;
+	border-color: var(--wrt6-d-border-soft) !important;
+	border-left: 0 !important;
+	border-radius: 0 16px 16px 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box;
+	height: 112px !important;
+	padding: 14px 14px 14px 12px !important;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #single_wan_icon,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #single_wan_status {
+	background-image: linear-gradient(180deg, var(--wrt6-d-danger-soft), var(--wrt6-d-danger-soft)) !important;
+	border-color: var(--wrt6-d-danger-border) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_icon > a {
+	align-items: center;
+	display: flex;
+	justify-content: center;
+	position: relative;
+	text-decoration: none;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_icon::before {
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	content: "";
+	height: 68px;
+	left: 50%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 68px;
+	z-index: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #single_wan_icon::before {
+	background: var(--wrt6-d-icon-well-danger);
+	border-color: var(--wrt6-d-danger-border);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconInternet,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconRouter,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconClient {
+	background-color: var(--wrt6-d-accent) !important;
+	height: 48px !important;
+	margin: 0 auto !important;
+	width: 48px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconInternet {
+	--wm-page-icon-size: 48px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconRouter {
+	--wm-page-icon-size: 46px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconClient {
+	--wm-page-icon-size: 46px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #iconInternet {
+	background-color: var(--wrt6-d-danger) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] span {
+	font-family: inherit !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status > div > span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status > div > div > span {
+	color: var(--wrt6-d-text-muted) !important;
+	font-size: 11px !important;
+	letter-spacing: 0.01em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status #NM_connect_title {
+	color: var(--wrt6-d-text) !important;
+	display: block;
+	font-size: 14px !important;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(#single_wan.single_wan_disconnected) #single_wan_status > div:first-child::after {
+	color: var(--wrt6-d-text-muted);
+	content: "Check your WAN cable or ISP connection";
+	display: block;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 1.45;
+	margin-top: 4px;
+	max-width: 140px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status br {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status #NM_connect_status {
+	align-items: center;
+	color: var(--wrt6-d-danger-ink) !important;
+	display: inline-flex;
+	font-size: 14px !important;
+	font-weight: 600;
+	gap: 5px;
+	margin-top: 3px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_connect_status::before {
+	background-color: var(--wrt6-d-danger);
+	content: "";
+	height: 13px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.6a2 2 0 00-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.6a2 2 0 00-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+	width: 13px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(#single_wan.single_wan_connected) #NM_connect_status::before {
+	background-color: var(--wrt6-d-success);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(#single_wan.single_wan_connected) #NM_connect_status {
+	color: var(--wrt6-d-success-ink) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_connect_status a {
+	color: var(--wrt6-d-danger-ink) !important;
+	text-decoration: none !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(#single_wan.single_wan_connected) #NM_connect_status a {
+	color: var(--wrt6-d-success-ink) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status .index_status {
+	color: var(--wrt6-d-text-body) !important;
+	font-size: 12px !important;
+	font-weight: 500;
+}
+
+/* Connector line between WAN and router cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_line {
+	height: 34px !important;
+	padding: 0 !important;
+	position: relative;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan {
+	background: var(--wrt6-d-border-strong) !important;
+	background-image: none !important;
+	height: 34px !important;
+	margin: 0 auto !important;
+	position: relative;
+	width: 1px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan::after {
+	background: var(--wrt6-d-danger);
+	border: 3px solid var(--wrt6-d-page-top);
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(217, 45, 32, 0.25);
+	box-sizing: border-box;
+	color: #FFFFFF;
+	content: "!";
+	font-family: Roboto, Arial, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	height: 24px;
+	left: 50%;
+	line-height: 18px;
+	position: absolute;
+	text-align: center;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 24px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan.single_wan_connected::after {
+	background: var(--wrt6-d-success);
+	box-shadow: 0 2px 6px rgba(18, 183, 106, 0.22);
+	content: "✓";
+	font-size: 11px;
+}
+
+/* Router card */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) > td:first-of-type {
+	background-color: var(--wrt6-d-glass) !important;
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	border-radius: 16px 0 0 16px !important;
+	border-right: 0 !important;
+	box-shadow: none !important;
+	height: 96px !important;
+	padding: 14px 6px !important;
+	text-align: center;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) > td:nth-of-type(2) {
+	background-color: var(--wrt6-d-glass) !important;
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	border-left: 0 !important;
+	border-radius: 0 16px 16px 0 !important;
+	box-shadow: none !important;
+	height: 96px !important;
+	padding: 14px 14px 14px 12px !important;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconRouter {
+	position: relative;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) > td:first-of-type::before {
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	content: "";
+	height: 68px;
+	left: 50%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 68px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) #wlSecurityContext::before {
+	color: var(--wrt6-d-text);
+	content: "Router";
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+	margin-bottom: 6px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wlSecurityContext > span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wlSecurityContext + div > span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mbModeContext > span {
+	color: var(--wrt6-d-text-muted) !important;
+	font-size: 11px !important;
+	letter-spacing: 0.01em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wl_securitylevel_span {
+	color: var(--wrt6-d-text) !important;
+	display: inline-block;
+	font-size: 14px !important;
+	font-weight: 600;
+	line-height: 1.35;
+	margin-top: 2px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #iflock {
+	height: 16px;
+	margin-left: 5px;
+	vertical-align: -2px;
+	width: 16px;
+}
+
+/* Connector branch between router and the two lower cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_td {
+	height: 24px !important;
+	padding: 0 !important;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_img {
+	display: none !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_td::before {
+	background: var(--wrt6-d-border-strong);
+	content: "";
+	height: 1px;
+	left: 22.4%;
+	position: absolute;
+	right: 24.8%;
+	top: 11px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_td::after {
+	background: var(--wrt6-d-border-strong);
+	content: "";
+	height: 12px;
+	left: 50%;
+	position: absolute;
+	top: 0;
+	width: 1px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td::before,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #usb_td::before {
+	background: var(--wrt6-d-border-strong);
+	content: "";
+	height: 12px;
+	left: 50%;
+	position: absolute;
+	top: -12px;
+	width: 1px;
+}
+
+/* Clients and USB cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #usb_td {
+	background-color: var(--wrt6-d-glass) !important;
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	border: 1px solid var(--wrt6-d-glass-border) !important;
+	border-radius: 16px !important;
+	box-shadow: var(--wrt6-d-shadow) !important;
+	box-sizing: border-box;
+	padding: 16px 8px 14px !important;
+	position: relative;
+	vertical-align: top;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientspace_td {
+	width: 20px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #clientsContainer {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #clientsContainer::before {
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	content: "";
+	height: 60px;
+	left: 50%;
+	position: absolute;
+	top: 10px;
+	transform: translateX(-50%);
+	width: 60px;
+	z-index: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #clientStatusLink {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	text-decoration: none;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconClient {
+	margin: 16px auto 6px !important;
+	position: relative;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .clients {
+	color: var(--wrt6-d-text-muted);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.45;
+	margin-top: 4px;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .clients span {
+	color: var(--wrt6-d-accent);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber {
+	color: var(--wrt6-d-text);
+	font-size: 0;
+	line-height: 1.35;
+	margin-top: 6px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber::before {
+	color: var(--wrt6-d-text);
+	content: "Connected Clients";
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+	margin-bottom: 2px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber #_clientNumber {
+	color: var(--wrt6-d-text);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber::after {
+	color: var(--wrt6-d-text-muted);
+	content: " Devices Connected";
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.005em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td input.button_gen {
+	background-color: var(--wm-accent) !important;
+	background-image: linear-gradient(var(--wrt6-d-button-white), var(--wrt6-d-button-white));
+	border: 1px solid var(--wrt6-d-border-strong);
+	border-radius: 10px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	box-sizing: border-box;
+	color: #FFFFFF;
+	cursor: pointer;
+	display: block;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 30px;
+	line-height: 28px;
+	margin: 12px auto 0 !important;
+	min-width: 0;
+	padding: 0 14px;
+	-webkit-text-fill-color: var(--wrt6-d-text-body);
+	transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td input.button_gen:hover {
+	background-color: var(--wm-accent) !important;
+	background-image: linear-gradient(var(--wrt6-d-accent-soft), var(--wrt6-d-accent-soft));
+	border-color: var(--wrt6-d-accent);
+	box-shadow: var(--wrt6-d-shadow);
+	transform: translateY(-1px);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer {
+	align-items: center;
+	border-top: 1px solid var(--wrt6-d-border-soft);
+	display: flex;
+	flex-direction: column;
+	margin-top: 14px;
+	padding-top: 12px;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer > a {
+	align-items: center;
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	box-sizing: border-box;
+	display: flex;
+	height: 52px;
+	justify-content: center;
+	text-decoration: none;
+	width: 52px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer #iconAMesh,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer #iconAMesh_dis {
+	background-color: var(--wrt6-d-text-muted) !important;
+	height: 32px !important;
+	margin: 0 !important;
+	width: 32px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer .iconAMesh {
+	background-color: var(--wrt6-d-accent) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body [id^="usbPathContainer_"] {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body [id^="deviceIcon_"] {
+	align-items: center;
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	box-sizing: border-box;
+	display: flex;
+	height: 60px;
+	justify-content: center;
+	margin: 10px 0 10px !important;
+	width: 60px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconNo,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconNoM2 {
+	background-color: var(--wrt6-d-text-muted) !important;
+	background-image: none !important;
+	height: 30px !important;
+	mask: url("/images/webui-modern/icons/usb.svg") center / contain no-repeat;
+	-webkit-mask: url("/images/webui-modern/icons/usb.svg") center / contain no-repeat;
+	margin: 0 !important;
+	width: 30px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconUSBdisk,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconM2 {
+	background-color: var(--wrt6-d-accent) !important;
+	height: 30px !important;
+	margin: 0 !important;
+	width: 30px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .usb_text {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	margin-top: 2px;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .usb_text::after {
+	content: " Storage";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td [id^="deviceDec_"] > div,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td [id^="deviceDec_"] {
+	color: var(--wrt6-d-text-muted);
+	font-family: inherit;
+	font-size: 12px;
+	line-height: 1.45;
+	margin: 4px 0 0 !important;
+	max-width: 126px;
+	padding: 0 4px;
+}
+
+/* System Status panel frame */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusTitle {
+	align-items: center;
+	background-color: var(--wm-surface) !important;
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-bottom: 0;
+	border-radius: 16px 16px 0 0;
+	box-sizing: border-box;
+	color: var(--wrt6-text-strong) !important;
+	display: flex;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	height: auto;
+	letter-spacing: -0.01em;
+	min-height: 44px;
+	padding: 10px 16px 9px;
+	text-align: left;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusTitle #helpname {
+	color: var(--wrt6-text-strong) !important;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	padding-left: 0 !important;
+	text-align: left;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .NM_radius_bottom_container {
+	background-color: var(--wrt6-d-surface) !important;
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-top: 0;
+	border-radius: 0 0 16px 16px;
+	box-shadow: var(--wrt6-d-shadow);
+	box-sizing: border-box;
+	height: auto !important;
+	overflow: hidden;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .NM_radius_bottom_container iframe,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #statusframe {
+	background: transparent;
+	border: 0;
+	display: block;
+	width: 100% !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #statusframe {
+	height: 700px !important;
+}
+
+/* System Status iframe content */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) {
+	background: var(--wrt6-d-surface) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .main-block {
+	margin: 0 !important;
+	padding: 4px 12px 14px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .main-block > .display-flex {
+	align-items: center;
+	background: var(--wrt6-d-surface-alt);
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 10px;
+	box-sizing: border-box;
+	display: flex;
+	gap: 3px;
+	margin: 2px 0 14px;
+	padding: 3px;
+	width: 100%;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tab-block {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-muted) !important;
+	flex: 1 1 0;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	height: 28px;
+	line-height: 28px;
+	margin: 0 !important;
+	min-height: 0;
+	min-width: 0;
+	padding: 0 8px !important;
+	text-align: center;
+	transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #status_tab { order: 0; }
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #wireless_tab { order: 1; }
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #light_effect_tab { order: 2; }
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tab-block:hover {
+	background: transparent !important;
+	color: var(--wrt6-d-text) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tab-click {
+	background: var(--wrt6-d-surface) !important;
+	box-shadow: 0 1px 3px rgba(16, 24, 40, 0.10), inset 0 0 0 1px var(--wrt6-d-border-soft);
+	color: var(--wrt6-d-text) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .unit-block {
+	background-color: var(--wrt6-d-surface-soft) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-card-soft-top), var(--wrt6-d-card-soft-bottom));
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 14px;
+	box-sizing: border-box;
+	box-shadow: var(--wrt6-d-highlight);
+	color: var(--wrt6-d-text-body);
+	margin: 0 0 10px;
+	padding: 12px 14px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .division-block {
+	align-items: center;
+	border: 0;
+	color: var(--wrt6-d-text);
+	display: flex;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	gap: 8px;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	margin: 0 0 10px;
+	padding: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .division-block::before {
+	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+	background: conic-gradient(from -90deg, var(--wrt6-d-accent) 0 6%, var(--wrt6-d-track) 6% 100%);
+	border-radius: 50%;
+	content: "";
+	flex: 0 0 auto;
+	height: 34px;
+	mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+	position: relative;
+	width: 34px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .division-block::before {
+	background: conic-gradient(from -90deg, var(--wrt6-d-accent) 0 42%, var(--wrt6-d-track) 42% 100%);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #phy_ports:empty,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #plc_ports:empty,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #led_field:empty,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #yadns_field:empty {
+	display: none !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block {
+	font-size: 14px;
+	margin-bottom: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block::before {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block {
+	font-size: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block::after {
+	content: "Real-Time Traffic";
+	font-size: 14px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block {
+	align-items: center;
+	display: grid;
+	gap: 6px 8px;
+	grid-template-columns: 1fr auto;
+	margin: 0 0 10px;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:last-child {
+	margin-bottom: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block::after {
+	background: center / contain no-repeat;
+	content: "";
+	grid-column: 2;
+	grid-row: 1;
+	height: 24px;
+	justify-self: end;
+	opacity: 0.9;
+	pointer-events: none;
+	width: 44px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(1)::after {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath d='M1 19 C9 19 12 7 19 12 C25 16 30 5 37 12 C41 16 44 5 47 8' fill='none' stroke='%232962EC' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(2)::after {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath d='M1 19 C10 19 14 17 20 16 C27 14 31 15 37 11 C41 8 44 6 47 5' fill='none' stroke='%2306AED4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .bar-text-net {
+	color: var(--wrt6-d-text-body);
+	font-family: inherit;
+	font-size: 0;
+	font-weight: 500;
+	grid-column: 1;
+	grid-row: 1;
+	margin: 0;
+	order: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(1) .bar-text-net::after {
+	content: "Download";
+	font-size: 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(2) .bar-text-net::after {
+	content: "Upload";
+	font-size: 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .bar-text-percent-net {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 12px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	grid-column: 1 / -1;
+	grid-row: 1;
+	justify-self: stretch;
+	margin: 0;
+	padding-right: 50px;
+	text-align: right;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .bar-container {
+	background-color: var(--wrt6-d-track);
+	border-radius: 999px;
+	box-shadow: none;
+	grid-column: 1 / -1;
+	grid-row: 2;
+	height: 6px;
+	order: 2;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	width: 100% !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .bar-container::before {
+	background: var(--wrt6-d-accent-bright);
+	border-radius: 50%;
+	content: "";
+	height: 6px;
+	left: 0;
+	position: absolute;
+	top: 0;
+	width: 6px;
+	z-index: 2;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(2) .bar-container::before {
+	background: var(--wrt6-d-teal);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .core-color-container {
+	border-radius: 999px;
+	height: 100%;
+	transition: width 0.5s ease-in-out;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .rx-color {
+	background-color: var(--wrt6-d-accent-bright);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tx-color {
+	background-color: var(--wrt6-d-teal);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .ram-color {
+	background-color: var(--wrt6-d-accent);
+}
+
+/* CPU and RAM cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field {
+	margin-top: 34px !important;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field::before {
+	color: var(--wrt6-d-text);
+	content: "System Performance";
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	left: 2px;
+	position: absolute;
+	top: -25px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field > svg {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .info-block {
+	align-items: center;
+	display: grid;
+	gap: 4px 8px;
+	grid-template-columns: 1fr auto;
+	margin: 0 0 8px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .info-block:last-child {
+	margin-bottom: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .info-block .bar-container {
+	grid-column: 1 / -1;
+	grid-row: 2;
+	margin-top: 2px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .bar-text {
+	color: var(--wrt6-d-text-body);
+	display: block;
+	font-family: inherit;
+	font-size: 12px !important;
+	font-weight: 500;
+	grid-column: 1;
+	grid-row: 1;
+	margin: 0 !important;
+	text-align: left;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .bar-text-percent {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 13px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	grid-column: 2;
+	grid-row: 1;
+	text-align: right;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-0 {
+	background-color: var(--wrt6-d-accent-bright);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-1 {
+	background-color: var(--wrt6-d-teal);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-2 {
+	background-color: var(--wrt6-d-success);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-3 {
+	background-color: var(--wrt6-d-danger);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field {
+	margin-bottom: 16px !important;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field > div:first-of-type {
+	margin-bottom: 8px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .ram-content {
+	color: var(--wrt6-d-text-muted);
+	display: flex;
+	font-family: inherit;
+	font-size: 11px !important;
+	gap: 8px;
+	justify-content: space-between;
+	margin: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .ram-content:first-child {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .ram-text-width {
+	flex: 1;
+	font-family: inherit;
+	text-align: left;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .ram-content:last-child {
+	margin-bottom: 8px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .ram-content:last-child .ram-text-width {
+	color: var(--wrt6-d-text-body);
+	font-size: 11.5px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field :is(#ram_used_info, #ram_free_info, #ram_total_info)::before {
+	color: var(--wrt6-d-text-muted);
+	font-size: 10.5px;
+	font-weight: 500;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_used_info::before {
+	content: "Used ";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_free_info::before {
+	content: "Free ";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_total_info::before {
+	content: "Total ";
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .info-block {
+	align-items: center;
+	display: block;
+	margin: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .info-block .bar-container {
+	grid-column: auto;
+	grid-row: auto;
+	margin: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .info-block .bar-text-width.bar-text {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_quantification {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 15px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 1;
+	padding-right: 0;
+	position: absolute;
+	right: 14px;
+	text-align: right;
+	top: 21px;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_quantification::after {
+	color: var(--wrt6-d-text-muted);
+	content: " Used";
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .division-block,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .division-block {
+	font-size: 14px;
+}
+
+/* Network information rows */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field::before {
+	color: var(--wrt6-d-text);
+	content: "Network Information";
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	margin: 0 2px 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-block {
+	align-items: center;
+	background-color: var(--wrt6-d-surface-soft);
+	background-image: linear-gradient(180deg, var(--wrt6-d-card-soft-top), var(--wrt6-d-card-soft-bottom));
+	border: 0;
+	border-bottom: 1px solid var(--wrt6-d-border-soft);
+	border-left: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 0;
+	border-right: 1px solid var(--wrt6-d-border-soft);
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	margin: 0;
+	padding: 10px 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-block:first-of-type {
+	border-radius: 12px 12px 0 0;
+	border-top: 1px solid var(--wrt6-d-border-soft);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-block:last-of-type {
+	border-bottom: 0;
+	border-radius: 0 0 12px 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-title {
+	color: var(--wrt6-d-text-muted);
+	flex: 0 0 auto;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	margin: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-content {
+	align-items: center;
+	background: transparent;
+	color: var(--wrt6-d-text);
+	display: inline-flex;
+	font-family: inherit;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	gap: 7px;
+	margin: 0;
+	padding: 0;
+	text-align: right;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-content:empty::after {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-content::after {
+	background-color: var(--wrt6-d-text-muted);
+	content: "";
+	display: inline-block;
+	height: 14px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
+	width: 14px;
+}
+
+/* Ports and remaining status sections */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) :is(.table-header, .table-body) {
+	background: transparent;
+	color: var(--wrt6-d-text-body);
+	font-family: inherit;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .table-header {
+	color: var(--wrt6-d-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) :is(.table-content, .table-content-first) {
+	border-color: var(--wrt6-d-border-soft);
+	font-family: inherit;
+	padding: 6px 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .port_status_bg {
+	margin-top: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) :is(.port_status_bg::before, .port_status_bg .label_W_bg::before) {
+	border-bottom-color: var(--wrt6-d-border-soft);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .port_status_bg .port_text {
+	color: var(--wrt6-d-text-muted);
+	font-family: inherit;
+	font-size: 11px;
+}
+
+/* Page transition layer */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.24s;
+	animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 {
+	view-transition-name: wrt6-header;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(3) {
+	view-transition-name: wrt6-content;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_table .menu,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] {
+	animation: wrt6-card-enter 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] {
+		animation: none !important;
+	}
+
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body *,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body *::before,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}
