@@ -3151,7 +3151,8 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 }
 
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn span {
-	line-height: inherit !important;
+	height: auto !important;
+	line-height: 1.2 !important;
 	padding: 0;
 }
 
