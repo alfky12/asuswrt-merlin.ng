@@ -3184,6 +3184,13 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 
 /* Language picker */
 
+/* Center the picker with the header action pills; the shared modern layer
+ * pins it to the top with a 13px top margin. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .navigation {
+	align-self: center;
+	margin: 0 0 0 8px !important;
+}
+
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dt {
 	background-color: var(--wm-surface);
 	background-image: linear-gradient(180deg, var(--wrt6-d-header-from), var(--wrt6-d-header-to));
