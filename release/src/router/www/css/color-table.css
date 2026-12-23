@@ -92,18 +92,6 @@
     --font-size-52: 3.25rem;
     --font-size-64: 4rem;
     --font-size-72: 4.5rem;
-
-    /* Form control sm · B0 from color-table.preview --form-size-sm-* */
-    --form-size-sm-padding-y: 0.3125rem;
-    --form-size-sm-padding-x: 0.5rem;
-    --form-size-sm-font-size: 0.75rem;
-    --form-size-sm-line-height: 1.25;
-    --form-size-sm-radius: 0.375rem;
-    --input-padding-y: 0.5625rem;
-    --input-padding-x: 0.75rem;
-    --input-font-size: 0.8125rem;
-    --input-line-height: 1.35;
-    --input-min-height: 2.5rem;
 }
 
 /* ==================== Palette (Base Colors) ==================== */
@@ -1285,17 +1273,16 @@
     --badge-primary-container-text: var(--brand-primary);
     --badge-primary-container-border: rgba(var(--brand-primary-rgb), 0.30);
     --badge-primary-outline-bg: transparent;
-    /* light：勿混 text-invert（白）→ 字會洗成低對比；對齊 preview／cdui.badges */
-    --badge-primary-outline-text: var(--brand-primary);
-    --badge-primary-outline-border: rgba(var(--brand-primary-rgb), 0.55);
+    --badge-primary-outline-text: color-mix(in srgb, var(--brand-primary) 50%, var(--text-invert) 50%);
+    --badge-primary-outline-border: rgba(var(--brand-primary-rgb), 0.36);
 
     /* Neutral */
     --badge-neutral-container-bg: rgba(var(--text-primary-rgb), 0.06);
     --badge-neutral-container-text: var(--text-primary);
     --badge-neutral-container-border: rgba(var(--border-default-rgb), 0.60);
     --badge-neutral-outline-bg: transparent;
-    --badge-neutral-outline-text: var(--text-primary);
-    --badge-neutral-outline-border: rgba(var(--border-default-rgb), 0.72);
+    --badge-neutral-outline-text: var(--text-secondary);
+    --badge-neutral-outline-border: rgba(var(--border-default-rgb), 0.60);
 
     /* Success (map to message: positive-strong) */
     --badge-success-solid-bg: var(--status-msg-positive-strong);
@@ -1306,7 +1293,7 @@
     --badge-success-container-border: rgba(var(--status-msg-positive-strong-rgb), 0.30);
     --badge-success-outline-bg: transparent;
     --badge-success-outline-text: var(--status-msg-positive-strong);
-    --badge-success-outline-border: rgba(var(--status-msg-positive-strong-rgb), 0.55);
+    --badge-success-outline-border: rgba(var(--status-msg-positive-strong-rgb), 0.36);
 
     /* Warning (map to message: negative on light for WCAG) */
     --badge-warning-solid-bg: var(--status-msg-negative);
@@ -1317,7 +1304,7 @@
     --badge-warning-container-border: rgba(var(--status-msg-negative-rgb), 0.36);
     --badge-warning-outline-bg: transparent;
     --badge-warning-outline-text: var(--status-msg-negative);
-    --badge-warning-outline-border: rgba(var(--status-msg-negative-rgb), 0.60);
+    --badge-warning-outline-border: rgba(var(--status-msg-negative-rgb), 0.44);
 
     /* Error (map to message: negative-strong) */
     --badge-error-solid-bg: var(--status-msg-negative-strong);
@@ -1328,7 +1315,7 @@
     --badge-error-container-border: rgba(var(--status-msg-negative-strong-rgb), 0.32);
     --badge-error-outline-bg: transparent;
     --badge-error-outline-text: var(--status-msg-negative-strong);
-    --badge-error-outline-border: rgba(var(--status-msg-negative-strong-rgb), 0.55);
+    --badge-error-outline-border: rgba(var(--status-msg-negative-strong-rgb), 0.40);
 
     /* Info (map to message: important) */
     --badge-info-solid-bg: var(--status-msg-important);
@@ -1338,8 +1325,8 @@
     --badge-info-container-text: var(--status-msg-important);
     --badge-info-container-border: rgba(var(--status-msg-important-rgb), 0.30);
     --badge-info-outline-bg: transparent;
-    --badge-info-outline-text: var(--status-msg-important);
-    --badge-info-outline-border: rgba(var(--status-msg-important-rgb), 0.55);
+    --badge-info-outline-text: color-mix(in srgb, var(--status-msg-important) 50%, var(--text-invert) 50%);
+    --badge-info-outline-border: rgba(var(--status-msg-important-rgb), 0.36);
 }
 
 
@@ -1355,10 +1342,6 @@
     --text-secondary: var(--neutral-50);
     --text-muted: var(--neutral-70);
     --text-invert: var(--black-alpha-100);
-    /* B0 · CDUI #/buttons Style2 idle dark */
-    --neutral-outline-btn-idle-fg: #ebebeb;
-    --neutral-outline-btn-idle-border: #73747b;
-    --neutral-outline-btn-idle-bg: transparent;
     --brand-primary: var(--primary-50);
     --accent: var(--secondary-50, var(--primary-50));
     --border-default: var(--neutral-90);
@@ -1546,8 +1529,7 @@
     --badge-primary-container-text: var(--brand-primary);
     --badge-primary-container-border: rgba(var(--brand-primary-rgb), 0.40);
     --badge-primary-outline-bg: transparent;
-    /* dark：outline 字色提亮（對齊卸 preview 後 WCAG；混色僅此檔） */
-    --badge-primary-outline-text: color-mix(in srgb, var(--brand-primary) 72%, #fff);
+    --badge-primary-outline-text: var(--brand-primary);
     --badge-primary-outline-border: rgba(var(--brand-primary-rgb), 0.50);
 
     /* Neutral */
@@ -1555,8 +1537,8 @@
     --badge-neutral-container-text: var(--text-primary);
     --badge-neutral-container-border: rgba(var(--border-strong-rgb), 0.60);
     --badge-neutral-outline-bg: transparent;
-    --badge-neutral-outline-text: color-mix(in srgb, var(--text-primary) 82%, transparent);
-    --badge-neutral-outline-border: color-mix(in srgb, var(--text-primary) 35%, transparent);
+    --badge-neutral-outline-text: var(--text-secondary);
+    --badge-neutral-outline-border: rgba(var(--border-strong-rgb), 0.70);
 
     /* Success (map to message: positive-strong) */
     --badge-success-solid-bg: var(--status-msg-positive-strong);
@@ -1566,7 +1548,7 @@
     --badge-success-container-text: var(--status-msg-positive-strong);
     --badge-success-container-border: rgba(var(--status-msg-positive-strong-rgb), 0.48);
     --badge-success-outline-bg: transparent;
-    --badge-success-outline-text: color-mix(in srgb, var(--status-msg-positive-strong) 70%, #fff);
+    --badge-success-outline-text: var(--status-msg-positive-strong);
     --badge-success-outline-border: rgba(var(--status-msg-positive-strong-rgb), 0.52);
 
     /* Warning (map to message: negative) */
@@ -1577,7 +1559,7 @@
     --badge-warning-container-text: var(--status-msg-negative);
     --badge-warning-container-border: rgba(var(--status-msg-negative-rgb), 0.50);
     --badge-warning-outline-bg: transparent;
-    --badge-warning-outline-text: color-mix(in srgb, var(--status-msg-negative) 75%, #fff);
+    --badge-warning-outline-text: var(--status-msg-negative);
     --badge-warning-outline-border: rgba(var(--status-msg-negative-rgb), 0.56);
 
     /* Error (map to message: negative-strong) */
@@ -1588,7 +1570,7 @@
     --badge-error-container-text: var(--status-msg-negative-strong);
     --badge-error-container-border: rgba(var(--status-msg-negative-strong-rgb), 0.50);
     --badge-error-outline-bg: transparent;
-    --badge-error-outline-text: color-mix(in srgb, var(--status-msg-negative-strong) 70%, #fff);
+    --badge-error-outline-text: var(--status-msg-negative-strong);
     --badge-error-outline-border: rgba(var(--status-msg-negative-strong-rgb), 0.56);
 
     /* Info (map to message: important) */
@@ -1599,7 +1581,7 @@
     --badge-info-container-text: var(--status-msg-important);
     --badge-info-container-border: rgba(var(--status-msg-important-rgb), 0.48);
     --badge-info-outline-bg: transparent;
-    --badge-info-outline-text: color-mix(in srgb, var(--status-msg-important) 70%, #fff);
+    --badge-info-outline-text: var(--status-msg-important);
     --badge-info-outline-border: rgba(var(--status-msg-important-rgb), 0.52);
 }
 
@@ -1653,7 +1635,7 @@
     --color-text-highlight: var(--text-primary-rgb); /* highlight */
     --color-text-menu-title: var(--text-secondary-rgb); /* #787878 */
     --color-text-title: var(--text-primary-rgb); /* #121212  */
-    --color-text-value: var(--text-secondary-rgb);
+    /*--color-text-value: 120, 120, 120;  #787878 */
     --color-text-time-day: var(--brand-primary-rgb); /* #006CE1 */
     --color-text-copyright: var(--text-secondary-rgb); /* #999999 */
     --color-text-hint: var(--red-50-rgb);
@@ -1926,20 +1908,15 @@
     --shadow-elevation20-primary-color: 0 1px 6px 4px rgba(var(--primary-50-rgb), 0.5);
     --shadow-elevation30-primary-color: 0 6px 8px 0px rgba(var(--primary-30-rgb), 0.4);
     --shadow-elevation40-primary-color: 0 6px 14px 0px rgba(var(--primary-30-rgb), 0.4);
-    --card-active-shadow: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 32%, transparent),
-        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
 
 
     /* textbox, input, form */
     --textbox-color: var(--text-primary);
     --textbox-bg-color: var(--surface-panel);
-    --textbox-normal-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
-    --textbox-normal-stroke-color: color-mix(in srgb, #000 8%, transparent);
-    --textbox-hover-fill-color: color-mix(in srgb, #fff 55%, var(--black-alpha-5, rgba(0, 0, 0, 0.05)));
-    --textbox-hover-stroke-color: color-mix(in srgb, #000 20%, transparent);
-    --textbox-focus-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
-    --textbox-focus-stroke-color: var(--brand-color);
-    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-color) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-color) 28%, transparent);
+    --textbox-normal-fill-color: var(--surface-hover);
+    --textbox-normal-stroke-color: var(--border-strong);
+    --textbox-focus-fill-color: var(--surface-hover);
+    --textbox-focus-stroke-color: var(--focus-ring);
     --textbox-disable-fill-color: var(--surface-hover);
     --textbox-disable-stroke-color: var(--border-subtle);
     --textbox-error-fill-color: var(--status-warning-light);
@@ -1948,6 +1925,7 @@
     --textbox-EL10-normal-fill-color: var(--black-alpha-5);
     --textbox-EL10-normal-stroke-color: var(--black-alpha-10);
     --textbox-EL10-focus-fill-color: var(--white-alpha-80);
+    --textbox-focus-stroke-color: var(--focus-ring);
 
 
     --text-input-default-color: var(--text-primary);
@@ -2209,36 +2187,13 @@
     --shadow-elevation20-primary-color: 0 1px 6px 4px rgba(var(--primary-50-rgb), 0.5);
     --shadow-elevation30-primary-color: 0 6px 8px 0px rgba(var(--primary-60-rgb), 0.4);
     --shadow-elevation40-primary-color: 0 6px 14px 0px rgba(var(--primary-60-rgb), 0.4);
-    --card-active-shadow: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 32%, transparent),
-        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
 
     --loader-mask-bg: var(--black-alpha-60);
 }
 
-/* B0 · Style2 idle light：禁止寫進 :root（會蓋掉 dark）。ROG overlay 再覆寫。 */
-[data-asuswrt-color="light"] {
-    --neutral-outline-btn-idle-fg: #0f0f10;
-    --neutral-outline-btn-idle-border: #73747b;
-    --neutral-outline-btn-idle-bg: transparent;
-}
 
 /* ==================== Semantic Tokens - Color Mode: Light + Theme: ROG ==================== */
 [data-asuswrt-color="light"][data-asuswrt-theme="rog"] {
-    /* B0 · ROG Basic／outline-secondary idle（_rog-button-tokens light） */
-    --neutral-outline-btn-idle-fg: #1a1a1a;
-    --neutral-outline-btn-idle-border: #999999;
-    --neutral-outline-btn-idle-bg: rgba(255, 255, 255, 0.2);
-    --neutral-outline-btn-hover-fg: #f2f2f2;
-    --neutral-outline-btn-hover-fill: rgba(8, 54, 76, 0.2);
-    --neutral-outline-btn-hover-border: #106c99;
-    --neutral-outline-btn-active-fg: #f2f2f2;
-    --neutral-outline-btn-active-fill: rgba(77, 8, 12, 0.2);
-    --neutral-outline-btn-active-border: #991019;
-    /* B0 · ROG Importance／.btn-primary hover（_rog-button-tokens light） */
-    --primary-btn-hover-fill: linear-gradient(180deg, rgba(0, 161, 255, 0.5) 0%, #f2f2f2 100%);
-    --primary-btn-stroke-hover: #0089d9;
-    --primary-btn-text-color-hover: #1a1a1a;
-    --rog-btn-accent-glow-importance-hover: #0089d9;
 
     /* about containers*/
     --hint-bg-el10-warning: var(--pink-10);
@@ -2273,16 +2228,6 @@
 
 /* ==================== Semantic Tokens - Color Mode: Dark + Theme: ROG ==================== */
 [data-asuswrt-color="dark"][data-asuswrt-theme="rog"] {
-    /* B0 · ROG Basic／outline-secondary idle（_rog-button-tokens dark） */
-    --neutral-outline-btn-idle-fg: #ffffff;
-    --neutral-outline-btn-idle-border: var(--rog-btn-shell-border, #5e5e5e);
-    --neutral-outline-btn-idle-bg: rgba(0, 0, 0, 0.5);
-    --neutral-outline-btn-hover-fg: #ffffff;
-    --neutral-outline-btn-hover-fill: rgba(0, 128, 153, 0.2);
-    --neutral-outline-btn-hover-border: var(--rog-secondary-60, #008099);
-    --neutral-outline-btn-active-fg: #ffffff;
-    --neutral-outline-btn-active-fill: rgba(153, 0, 48, 0.2);
-    --neutral-outline-btn-active-border: var(--rog-primary-gradient-mid, #990030);
     /* about containers*/
     --hint-bg-el10-warning: var(--black-alpha-80);
     --border-custom: var(--secondary-40); /*customed page border color (qoe page)*/
@@ -2311,11 +2256,7 @@
     --primary-btn02-normal-stroke: var(--primary-50);
 
     --primary-btn-active-fill: var(--primary-50);
-    /* B0 · Importance hover：勿再用 primary-40（與 idle #FF3535 幾乎同色） */
-    --primary-btn-hover-fill: linear-gradient(180deg, #00404c 0%, rgba(0, 0, 0, 0.5) 100%);
-    --primary-btn-stroke-hover: var(--rog-secondary-60, #008099);
-    --primary-btn-text-color-hover: #ffffff;
-    --rog-btn-accent-glow-importance-hover: var(--rog-secondary-60, #008099);
+    --primary-btn-hover-fill: var(--primary-40);
     --primary-btn-disable-fill: var(--neutral-90);
 
     --primary-btn-text-color: var(--white-alpha-100);
@@ -2365,16 +2306,10 @@
 
 /* ==================== Brand Foundations - ROG sizing & typography ==================== */
 [data-asuswrt-theme="rog"] {
-    /* B0 · ROG btn glow 公式（color-table.preview --rog-btn-glow-*；--rog-glow-accent 在鈕上覆寫） */
-    --mix-a7e159076c: color-mix(in oklch, white 12%, transparent);
-    --rog-btn-glow-ring: color-mix(in oklch, var(--rog-glow-accent, #008099) 28%, transparent);
-    --rog-btn-glow-bloom: color-mix(in oklch, var(--rog-glow-accent, #008099) 32%, transparent);
     --global-radius: var(--radius-none);
     --radius-none: 0;
     --radius-xs: var(--radius-none);
     --radius-sm: var(--radius-none);
-    --form-size-sm-radius: 0;
-    --input-min-height: 2rem;
     --radius-md: var(--radius-none);
     --radius-lg: var(--radius-none);
     --radius-pill: var(--radius-none);
@@ -2393,8 +2328,7 @@
     --gradient-70: linear-gradient(88.88deg, #2cfbfb -5%, #568bff 25.8%, #d881ff 50%, #2cfbfb 65%); /*dark-mode-primary*/
     --gradient-80: linear-gradient(135.88deg, #f466c7 25%, #2cfbfb 50%, #1e73ff 80.8%); /*dark-mode-secondary*/
 
-    /* ROG 主漸層（紅→紫→藍）；站內 --gradient-color-primary 應指向此 */
-    --gradient-90: linear-gradient(135deg, #d4202a -2.22%, #772cc4 50%, #0097ff 90.8%); /*dark-mode-tertiary · primary brand gradient*/
+    --gradient-90: linear-gradient(88.88deg, #d4202a -2.22%, #772cc4 10%, #0097ff 50.8%); /*dark-mode-tertiary*/
     --gradient-100: linear-gradient(88.88deg, rgba(var(--surface-invert-rgb), 0.05) 10.22%, rgba(var(--surface-invert-rgb), 0.2) 85.8%); /*dark-mode-foreground*/
     /* status cores */
     --status-on: var(--teal-50);
@@ -2490,89 +2424,6 @@
 
 [data-asuswrt-color="dark"][data-asuswrt-theme="rog"][data-asuswrt-style~="tech"] {
     --global-bg-image: url('../images/rog-bg-T2-dark.webp');
-}
-
-/* ROG tech card glass（formal；mock 不掛 wrt-preview） */
-[data-asuswrt-theme="rog"][data-asuswrt-style~="tech"],
-[data-asuswrt-theme="rog"] [data-asuswrt-style~="tech"],
-[data-asuswrt-style~="tech"] [data-asuswrt-theme="rog"] {
-    --nm-map-cut-polygon: polygon(0 0, 12px 0, 0 12px, 0 100%, calc(100% - 12px) 100%, 100% calc(100% - 12px), 100% 0, 0 0);
-    --rog-tech-card-clip: var(--nm-map-cut-polygon);
-    --rog-tech-card-clip-ring: polygon(
-        evenodd,
-        0 0, 12px 0, 0 12px, 0 100%, calc(100% - 12px) 100%, 100% calc(100% - 12px), 100% 0, 0 0,
-        1px 1px, 13px 1px, 1px 13px, 1px calc(100% - 1px), calc(100% - 13px) calc(100% - 1px),
-        calc(100% - 1px) calc(100% - 13px), calc(100% - 1px) 1px, 1px 1px
-    );
-    --rog-tech-card-clip-ring-focus: polygon(
-        evenodd,
-        0 0, 12px 0, 0 12px, 0 100%, calc(100% - 12px) 100%, 100% calc(100% - 12px), 100% 0, 0 0,
-        2px 2px, 14px 2px, 2px 14px, 2px calc(100% - 2px), calc(100% - 14px) calc(100% - 2px),
-        calc(100% - 2px) calc(100% - 14px), calc(100% - 2px) 2px, 2px 2px
-    );
-    --rog-tech-card-glass-fill: rgb(255 255 255 / 31%);
-    --rog-tech-card-glass-sheen:
-        linear-gradient(180deg, rgb(255 255 255 / 20%) 0%, rgb(255 255 255 / 6%) 22%, transparent 42%),
-        linear-gradient(135deg, rgb(255 255 255 / 14%) 0%, transparent 26%);
-    --rog-tech-card-glass-border: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(90, 160, 255, 0.95) 28%, rgba(120, 180, 230, 0.55) 52%, rgba(30, 190, 240, 0.95) 100%);
-    --rog-tech-card-glass-backdrop: blur(24px) saturate(150%);
-    --rog-tech-card-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    --rog-tech-card-glass-fg: #0d0d12;
-    --rog-tech-card-glass-fg-muted: #2a2a32;
-    --rog-tech-card-glass-well: transparent;
-    --rog-tech-card-glass-stack: color-mix(in oklch, white 58%, rgb(120 175 220 / 34%));
-    --rog-tech-card-glass-stack-stroke: rgba(90, 160, 255, 0.55);
-    --rog-tech-card-glass-stack-border: 1px solid var(--rog-tech-card-glass-stack-stroke);
-    --rog-tech-card-glass-chip: rgb(255 255 255 / 90%);
-    --segment-fill-bg: color-mix(in oklch, black 8%, transparent);
-    --segment-fill-border: color-mix(in oklch, var(--border-subtle) 50%, transparent);
-    --segment-fill-hover-bg: color-mix(in oklch, black 12%, transparent);
-    --segment-fill-active-bg: color-mix(in oklch, white 78%, transparent);
-    --segment-fill-selected-bg: var(--segment-fill-active-bg);
-    --button-group-segmented-tonal-track-bg: transparent;
-    --button-group-segmented-tonal-track-border: color-mix(in oklch, black 10%, transparent);
-    --button-group-segmented-tonal-divider: color-mix(in oklch, black 8%, transparent);
-    --button-group-segmented-tonal-selected-bg: color-mix(in oklch, black 8%, transparent);
-    --button-group-segmented-tonal-selected-fg: var(--text-primary);
-    --button-group-segmented-track-bg: var(--segment-fill-bg);
-    --button-group-segmented-track-border: var(--segment-fill-border);
-    --button-group-segmented-item-bg: transparent;
-    --button-group-segmented-item-disabled-bg: transparent;
-    --button-group-segmented-item-disabled-border: var(--segment-fill-border);
-}
-[data-asuswrt-color="dark"][data-asuswrt-theme="rog"][data-asuswrt-style~="tech"],
-[data-asuswrt-theme="rog"][data-asuswrt-style~="tech"][data-asuswrt-color="dark"],
-[data-asuswrt-color="dark"][data-asuswrt-theme="rog"] [data-asuswrt-style~="tech"] {
-    --rog-tech-card-glass-fill: rgb(12 14 17 / 45%);
-    --rog-tech-card-glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 23%) 0%, rgba(255, 255, 255, 0.08) 45%, rgb(225 246 255 / 21%) 100%);
-    --rog-tech-card-glass-border: linear-gradient(135deg, rgba(69, 120, 232, 0.75) 0%, rgba(120, 180, 255, 0.28) 38%, rgba(80, 200, 255, 0.28) 62%, rgba(51, 187, 255, 0.75) 100%);
-    --rog-tech-card-glass-backdrop: blur(28px) saturate(180%);
-    --rog-tech-card-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    --rog-tech-card-glass-fg: #f2f2f2;
-    --rog-tech-card-glass-fg-muted: rgba(242, 242, 242, 0.64);
-    --rog-tech-card-glass-well: rgba(255, 255, 255, 0.06);
-    --rog-tech-card-glass-stack: #7c828924;
-    --rog-tech-card-glass-stack-stroke: rgba(255, 255, 255, 0.18);
-    --rog-tech-card-glass-stack-border: 1px solid var(--rog-tech-card-glass-stack-stroke);
-    --rog-tech-card-glass-chip: rgb(255 255 255 / 16%);
-    --segment-fill-bg: color-mix(in oklch, white 10%, transparent);
-    --segment-fill-border: color-mix(in oklch, white 18%, transparent);
-    --divider-border: var(--segment-fill-border);
-    --progress-track-bg: var(--segment-fill-border);
-    --progress-track-shadow: none;
-    --segment-fill-hover-bg: color-mix(in oklch, white 14%, transparent);
-    --segment-fill-active-bg: color-mix(in oklch, white 22%, transparent);
-    --segment-fill-selected-bg: var(--segment-fill-active-bg);
-    --button-group-segmented-tonal-track-bg: transparent;
-    --button-group-segmented-tonal-track-border: color-mix(in oklch, white 12%, transparent);
-    --button-group-segmented-tonal-divider: color-mix(in oklch, white 10%, transparent);
-    --button-group-segmented-tonal-selected-bg: color-mix(in oklch, white 18%, transparent);
-    --button-group-segmented-tonal-selected-fg: var(--text-primary);
-    --button-group-segmented-track-bg: var(--segment-fill-bg);
-    --button-group-segmented-track-border: var(--segment-fill-border);
-    --button-group-segmented-item-bg: transparent;
-    --button-group-segmented-item-disabled-bg: transparent;
-    --button-group-segmented-item-disabled-border: var(--segment-fill-border);
 }
 /* ==================== Component Styles - animate-border (ROG) ==================== */
 /* animate-border for rog */
@@ -2768,7 +2619,6 @@
     --chart-donut-cutout: 80%;
     --chart-line-width: 2px;
     --chart-point-radius: 2px;
-    --chart-line-zone-fill-alpha: 0.12;
 
     /* Default palette sequence */
     --chart-seq-1: var(--primary-50);
@@ -3030,303 +2880,1754 @@
     --textbox-focus-stroke-color: var(--primary-60);
 }
 
-/*
- * DEBT 2026-07-23 · release shim（明顯債務）
- * 來源：preview soft／segmented／ROG focus L0；為 GT-BN98_PRO 正式路徑可交付而手寫。
- * 規範：應走 scss → build:preview → 政策乙 formal；此窗刻意不遵循，之後必須回整刪除。
- * 覆蓋：reload busy（btn-soft-primary）、新增卡片 segmented、ROG focus-visible 2px。
- */
-:root,
-[data-asuswrt-color="light"] {
-    --tone-layer-1: color-mix(in srgb, var(--brand-color, var(--primary-60)) 8%, transparent);
-    --tone-layer-2: color-mix(in srgb, var(--brand-color, var(--primary-60)) 14%, transparent);
+/* WRT6 dashboard design layer.
+ * Loaded with color-table.css before the modern skin; scoped rules use the
+ * body prefix for higher specificity than the shared WRT6 skin rules. */
 
-    --btn-soft-primary-bg: color-mix(in srgb, var(--brand-color, var(--primary-60)) 16%, var(--surface-card));
-    --btn-soft-primary-border: color-mix(in srgb, var(--brand-color, var(--primary-60)) 32%, transparent);
-    --btn-soft-primary-bg-hover: color-mix(in srgb, var(--brand-color, var(--primary-60)) 22%, var(--surface-card));
-    --btn-soft-primary-border-hover: color-mix(in srgb, var(--brand-color, var(--primary-60)) 42%, transparent);
-    --btn-soft-primary-ink: var(--brand-color, var(--primary-60));
-    --btn-soft-primary-ink-hover: var(--primary-50, var(--btn-soft-primary-ink));
-
-    --btn-surface-hover-border: color-mix(in srgb, var(--border-strong, var(--border-subtle)) 80%, transparent);
-    --btn-surface-hover-shadow: color-mix(in srgb, var(--text-primary) 12%, transparent);
-    --btn-ghost-hover-bg: color-mix(in srgb, var(--text-muted) 12%, transparent);
-    --btn-ghost-active-bg: color-mix(in srgb, var(--brand-color, var(--primary-60)) 14%, var(--surface-card));
-
-    --button-group-segmented-track-bg: transparent;
-    --button-group-segmented-track-border: var(--border-subtle);
-    --button-group-segmented-item-fg: var(--text-primary);
-    --button-group-segmented-item-bg: transparent;
-    --button-group-segmented-item-hover-bg: var(--tone-layer-2);
-    --button-group-segmented-item-hover-fg: var(--text-primary);
-    --button-group-segmented-selected-bg: var(--brand-color, var(--primary-60));
-    --button-group-segmented-selected-hover-bg: var(--primary-50, var(--brand-color, var(--primary-60)));
-    --button-group-segmented-selected-fg: var(--primary-btn-text-color, #fff);
-    --button-group-segmented-selected-border: transparent;
-    --button-group-segmented-selected-shadow: none;
-    --button-group-segmented-item-disabled-fg: var(--text-muted);
-    --button-group-segmented-item-disabled-bg: var(--surface-card);
-    --button-group-segmented-item-disabled-border: var(--border-subtle);
-    --button-group-focus-ring: color-mix(in srgb, var(--brand-color, var(--primary-60)) 35%, transparent);
-
-    --text-on-brand: var(--primary-btn-text-color, #fff);
-    --rog-btn-focus-ring: #4545ff;
-
-    /* divider／control border（對齊 _extracted-wrt-colorish-l1；勿裸用 border-subtle＝neutral-90） */
-    --control-border-default: color-mix(in oklch, var(--border-strong) 72%, var(--surface-card));
-    --control-border-strong: color-mix(in oklch, var(--border-strong) 86%, var(--surface-card));
-    --control-border-subtle: color-mix(in oklch, var(--border-strong) 42%, var(--surface-card));
-    --divider-border: var(--control-border-subtle);
+@view-transition {
+	navigation: auto;
 }
 
-[data-asuswrt-color="dark"] {
-    --tone-layer-1: color-mix(in srgb, var(--brand-color, var(--primary-50)) 10%, transparent);
-    --tone-layer-2: color-mix(in srgb, var(--brand-color, var(--primary-50)) 16%, transparent);
-
-    --btn-soft-primary-bg: color-mix(in srgb, var(--brand-color, var(--primary-50)) 18%, var(--surface-card));
-    --btn-soft-primary-border: color-mix(in srgb, var(--brand-color, var(--primary-50)) 36%, transparent);
-    --btn-soft-primary-bg-hover: color-mix(in srgb, var(--brand-color, var(--primary-50)) 26%, var(--surface-card));
-    --btn-soft-primary-border-hover: color-mix(in srgb, var(--brand-color, var(--primary-50)) 48%, transparent);
-    --btn-soft-primary-ink: color-mix(in srgb, var(--brand-color, var(--primary-50)) 55%, #fff);
-    --btn-soft-primary-ink-hover: color-mix(in srgb, var(--btn-soft-primary-ink) 88%, #fff);
-
-    --button-group-segmented-track-border: var(--border-subtle);
-    --button-group-segmented-item-fg: color-mix(in srgb, var(--text-primary) 94%, #fff);
-    --button-group-segmented-selected-bg: var(--brand-color, var(--primary-50));
-    --button-group-segmented-selected-hover-bg: var(--primary-40, var(--brand-color, var(--primary-50)));
-    --button-group-segmented-selected-fg: var(--primary-btn-text-color, #fff);
-    --button-group-focus-ring: color-mix(in srgb, var(--brand-color, var(--primary-50)) 45%, transparent);
-
-    /* dark：border-default／subtle 皆 #272a31 → 分隔線不可見；用 control-border 混色提對比 */
-    --control-border-default: color-mix(in oklch, var(--border-strong) 62%, var(--surface-card));
-    --control-border-strong: color-mix(in oklch, var(--border-strong) 50%, var(--surface-card));
-    --control-border-subtle: color-mix(in oklch, var(--border-strong) 74%, var(--surface-card));
-    --divider-border: var(--control-border-subtle);
+@keyframes wrt6-fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
 
-[data-asuswrt-color="light"][data-asuswrt-theme="rog"] {
-    --rog-btn-focus-ring: #4545ff;
+@keyframes wrt6-page-enter {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: none; }
 }
 
-[data-asuswrt-color="dark"][data-asuswrt-theme="rog"] {
-    --rog-btn-focus-ring: var(--secondary-50, #00d5ff);
+@keyframes wrt6-card-enter {
+	from { opacity: 0; transform: translateY(4px); }
+	to { opacity: 1; transform: none; }
 }
 
-/* B0 · 2026-08-18 · BWM KPI 對比：preview `_chart-tokens` 點／面分層
-   hex 只留在 `--rog-chart-*`；`--chart-series-*` 只 var()。dark wired-stroke 禁 mix white。 */
-:root:not([data-asuswrt-theme="rog"]),
-[data-asuswrt-color="light"]:not([data-asuswrt-theme="rog"]) {
-    /* 面＝primary-40；點／KPI／線＝primary-60（淺底加深彩度） */
-    --chart-series-wired: var(--primary-40, var(--primary-50, var(--primary-60, var(--brand-color))));
-    --chart-series-wired-stroke: var(--primary-60, var(--brand-base, var(--brand-color)));
-    --chart-series-wireless: var(--teal-50, var(--teal-60));
-    --chart-series-wireless-stroke: var(--teal-60, #0094cd);
-    --chart-series-online: var(--text-secondary);
-}
-[data-asuswrt-color="dark"]:not([data-asuswrt-theme="rog"]) {
-    --chart-series-wired: var(--primary-40, var(--primary-50, var(--brand-color)));
-    --chart-series-wired-stroke: var(--chart-series-wired);
-    --chart-series-wireless: var(--teal-50, var(--teal-60));
-    --chart-series-wireless-stroke: var(--chart-series-wireless);
-    --chart-series-online: var(--text-secondary);
-}
-html[data-asuswrt-theme="asus"][data-asuswrt-color="light"],
-html[data-asuswrt-theme="business"][data-asuswrt-color="light"] {
-    --chart-series-wired: #61adff;
-    --chart-series-wired-stroke: #006ce1;
-    --chart-series-wireless: #2ed3f1;
-    --chart-series-wireless-stroke: #0094cd;
-    --chart-series-online: #8a8c8f;
-}
-html[data-asuswrt-theme="tuf"][data-asuswrt-color="light"]:not([data-asuswrt-cobrand]) {
-    --chart-series-wired: #ffb84d;
-    --chart-series-wired-stroke: #ff9e1b;
-    --chart-series-wireless: #2ed3f1;
-    --chart-series-wireless-stroke: #0094cd;
-    --chart-series-online: #898a8d;
-}
-html[data-asuswrt-theme="proart"][data-asuswrt-color="light"] {
-    --chart-series-wired: #cdac83;
-    --chart-series-wired-stroke: #9a7a59;
-    --chart-series-wireless: #2ed3f1;
-    --chart-series-wireless-stroke: #0094cd;
-    --chart-series-online: #afb7c6;
-}
-[data-asuswrt-theme="rog"][data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-theme="rog"] [data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-color="light"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
-    --rog-chart-wired: #516bff;
-    --rog-chart-wired-stroke: #516bff;
-    --rog-chart-wireless: #00c3ea;
-    --rog-chart-wireless-stroke: #0094cd;
-    --rog-chart-online: #8a8c8f;
-    --chart-series-wired: var(--rog-chart-wired);
-    --chart-series-wired-stroke: var(--rog-chart-wired-stroke);
-    --chart-series-wireless: var(--rog-chart-wireless);
-    --chart-series-wireless-stroke: var(--rog-chart-wireless-stroke);
-    --chart-series-online: var(--rog-chart-online);
-    --chart-seq-1: var(--rog-chart-wired);
-    --chart-seq-1-rgb: 81, 107, 255;
-    --chart-color-1: var(--rog-chart-wired-stroke);
-}
-[data-asuswrt-theme="rog"][data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-theme="rog"] [data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-color="dark"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
-    --rog-chart-wired: #516bff;
-    --rog-chart-wired-stroke: oklch(from #516bff calc(l + 0.19) c h);
-    --rog-chart-wireless: #00d5ff;
-    --rog-chart-wireless-stroke: #00d5ff;
-    --rog-chart-online: #636466;
-    --chart-series-wired: var(--rog-chart-wired);
-    --chart-series-wired-stroke: var(--rog-chart-wired-stroke);
-    --chart-series-wireless: var(--rog-chart-wireless);
-    --chart-series-wireless-stroke: var(--rog-chart-wireless-stroke);
-    --chart-series-online: var(--rog-chart-online);
-    --chart-seq-1: var(--rog-chart-wired);
-    --chart-seq-1-rgb: 81, 107, 255;
-    --chart-color-1: var(--rog-chart-wired-stroke);
-}
-:root,
-[data-asuswrt-theme],
-[data-asuswrt-color] {
-    --progress-track-bg: var(--control-border-subtle);
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] {
+	--wrt6-d-canvas: #F4F7FB;
+	--wrt6-d-page-top: #FAFBFD;
+	--wrt6-d-page-bottom: #F3F7FB;
+	--wrt6-d-surface: #FFFFFF;
+	--wrt6-d-surface-soft: #F9FAFD;
+	--wrt6-d-surface-alt: #F5F7FA;
+	--wrt6-d-border: #E4E8EF;
+	--wrt6-d-border-soft: #EDF0F4;
+	--wrt6-d-border-strong: #D0D5DD;
+	--wrt6-d-text: #101828;
+	--wrt6-d-text-body: #344054;
+	--wrt6-d-text-muted: #667085;
+	--wrt6-d-accent: #006CE1;
+	--wrt6-d-accent-bright: #2962EC;
+	--wrt6-d-accent-ink: #006CE1;
+	--wrt6-d-accent-soft: #EAF2FF;
+	--wrt6-d-nav-active: #EAF2FF;
+	--wrt6-d-header-from: #FFFFFF;
+	--wrt6-d-header-to: #F8FAFE;
+	--wrt6-d-strip-from: #FFFFFF;
+	--wrt6-d-strip-to: #FAFBFD;
+	--wrt6-d-card-soft-top: #FCFDFF;
+	--wrt6-d-card-soft-bottom: #F8FAFD;
+	--wrt6-d-glass: rgba(255, 255, 255, 0.78);
+	--wrt6-d-glass-strong: rgba(255, 255, 255, 0.90);
+	--wrt6-d-glass-border: rgba(228, 232, 239, 0.9);
+	--wrt6-d-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	--wrt6-d-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+	--wrt6-d-shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.05), 0 14px 34px rgba(16, 24, 40, 0.10);
+	--wrt6-d-shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.04);
+	--wrt6-d-danger: #D92D20;
+	--wrt6-d-danger-soft: #FEF2F2;
+	--wrt6-d-danger-border: #FECDCA;
+	--wrt6-d-success: #12B76A;
+	--wrt6-d-success-soft: #ECFDF3;
+	--wrt6-d-teal: #06AED4;
+	--wrt6-d-track: #E9EEF5;
+	--wrt6-d-icon-well: #EEF5FF;
+	--wrt6-d-icon-well-danger: #FEE4E2;
+	--wrt6-d-icon-well-border: #E1EBF8;
+	--wrt6-d-button-white: #FFFFFF;
+	--wrt6-d-qis-from: #2F6BFF;
+	--wrt6-d-qis-to: #1D4ED8;
 }
 
-/* B0 · 2026-08-19 · preview `_rog-form-tokens` · focus＝--brand-primary 邊＋浮起 shadow */
-[data-asuswrt-theme="rog"][data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-theme="rog"] [data-asuswrt-color="light"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-color="light"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
-    --textbox-normal-fill-color: rgba(255, 255, 255, 0.2);
-    --textbox-normal-stroke-color: #999999;
-    --textbox-hover-fill-color: rgba(255, 255, 255, 0.2);
-    --textbox-focus-fill-color: rgba(255, 255, 255, 0.2);
-    --textbox-focus-stroke-color: var(--brand-primary, var(--brand-color));
-    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
-    --textbox-hover-stroke-color: #106c99;
-    --input-focus-ring: color-mix(in oklch, var(--brand-primary, var(--brand-color)) 38%, transparent);
-}
-[data-asuswrt-theme="rog"][data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-theme="rog"] [data-asuswrt-color="dark"]:not([data-asuswrt-cobrand]),
-[data-asuswrt-color="dark"] [data-asuswrt-theme="rog"]:not([data-asuswrt-cobrand]) {
-    --textbox-normal-fill-color: rgba(0, 0, 0, 0.2);
-    --textbox-normal-stroke-color: #5e5e5e;
-    --textbox-hover-fill-color: rgba(0, 0, 0, 0.2);
-    --textbox-focus-fill-color: rgba(0, 0, 0, 0.2);
-    --textbox-focus-stroke-color: var(--brand-primary, var(--brand-color));
-    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
-    --textbox-hover-stroke-color: #106c99;
-    --input-focus-ring: color-mix(in oklch, var(--brand-primary, var(--brand-color)) 38%, transparent);
-}
-
-/* B0 · 2026-08-18 · form-control 四態 · preview `_baseline-form-tokens`（非 ROG overlay） */
-:root:not([data-asuswrt-theme="rog"]),
-[data-asuswrt-color="light"]:not([data-asuswrt-theme="rog"]) {
-    --textbox-normal-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
-    --textbox-normal-stroke-color: color-mix(in srgb, #000 8%, transparent);
-    --textbox-hover-fill-color: color-mix(in srgb, #fff 55%, var(--black-alpha-5, rgba(0, 0, 0, 0.05)));
-    --textbox-hover-stroke-color: color-mix(in srgb, #000 20%, transparent);
-    --textbox-focus-fill-color: var(--black-alpha-5, rgba(0, 0, 0, 0.05));
-    --textbox-focus-stroke-color: var(--brand-color);
-    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-color) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-color) 28%, transparent);
-    --input-focus-ring: color-mix(in oklch, var(--textbox-focus-stroke-color, var(--brand-color)) 38%, transparent);
-}
-[data-asuswrt-color="dark"]:not([data-asuswrt-theme="rog"]) {
-    --textbox-normal-fill-color: var(--white-alpha-8, rgba(255, 255, 255, 0.08));
-    --textbox-normal-stroke-color: color-mix(in srgb, #fff 13%, transparent);
-    --textbox-hover-fill-color: color-mix(in srgb, #fff 16%, transparent);
-    --textbox-hover-stroke-color: color-mix(in srgb, #fff 28%, transparent);
-    --textbox-focus-fill-color: var(--white-alpha-8, rgba(255, 255, 255, 0.08));
-    --textbox-focus-stroke-color: var(--brand-color);
-    --textbox-focus-shadow: 0 10px 28px color-mix(in srgb, var(--brand-color) 42%, transparent), 0 2px 8px color-mix(in srgb, var(--brand-color) 28%, transparent);
-    --input-focus-ring: color-mix(in oklch, var(--textbox-focus-stroke-color, var(--brand-color)) 38%, transparent);
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] {
+	--wrt6-d-canvas: #0B0B0F;
+	--wrt6-d-page-top: #121217;
+	--wrt6-d-page-bottom: #0E0E13;
+	--wrt6-d-surface: #151519;
+	--wrt6-d-surface-soft: #191920;
+	--wrt6-d-surface-alt: #1C1C22;
+	--wrt6-d-border: #2B2B33;
+	--wrt6-d-border-soft: #24242B;
+	--wrt6-d-border-strong: #3A3A44;
+	--wrt6-d-text: #FFFFFF;
+	--wrt6-d-text-body: #D8D8DE;
+	--wrt6-d-text-muted: #A0A0AA;
+	--wrt6-d-accent: #006CE1;
+	--wrt6-d-accent-bright: #4C9FFF;
+	--wrt6-d-accent-ink: #69B0FF;
+	--wrt6-d-accent-soft: rgba(76, 159, 255, 0.16);
+	--wrt6-d-nav-active: #18283F;
+	--wrt6-d-header-from: #151519;
+	--wrt6-d-header-to: #181A22;
+	--wrt6-d-strip-from: #151519;
+	--wrt6-d-strip-to: #131318;
+	--wrt6-d-card-soft-top: #1C1C23;
+	--wrt6-d-card-soft-bottom: #191920;
+	--wrt6-d-glass: rgba(28, 28, 34, 0.74);
+	--wrt6-d-glass-strong: rgba(21, 21, 25, 0.88);
+	--wrt6-d-glass-border: rgba(255, 255, 255, 0.08);
+	--wrt6-d-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	--wrt6-d-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.35);
+	--wrt6-d-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 34px rgba(0, 0, 0, 0.45);
+	--wrt6-d-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35);
+	--wrt6-d-danger: #FDA29B;
+	--wrt6-d-danger-soft: rgba(217, 45, 32, 0.16);
+	--wrt6-d-danger-border: rgba(240, 68, 56, 0.32);
+	--wrt6-d-success: #75E0A7;
+	--wrt6-d-success-soft: rgba(18, 183, 106, 0.14);
+	--wrt6-d-teal: #2ED3C6;
+	--wrt6-d-track: #2A2A33;
+	--wrt6-d-icon-well: rgba(76, 159, 255, 0.13);
+	--wrt6-d-icon-well-danger: rgba(240, 68, 56, 0.16);
+	--wrt6-d-icon-well-border: rgba(255, 255, 255, 0.09);
+	--wrt6-d-button-white: #1C1C22;
+	--wrt6-d-qis-from: #2F6BFF;
+	--wrt6-d-qis-to: #1D4ED8;
 }
 
-/* B0 · 庫 shadow 階梯（preview `_shadow-tokens`；mock 引 --wrt-shadow-*） */
-:root {
-    --shadow-core-haze-xs: 0 1px 4px rgba(0, 0, 0, 0.05);
-    --shadow-core-haze-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-    --shadow-core-haze-md: 0 4px 8px rgba(0, 0, 0, 0.15);
-    --shadow-core-haze-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
-    --shadow-core-haze-xl: 0 16px 32px rgba(0, 0, 0, 0.25);
-    --shadow-core-haze-xs-rgb: 0, 0, 0;
-    --shadow-core-haze-sm-rgb: 0, 0, 0;
-    --shadow-core-haze-md-rgb: 0, 0, 0;
-    --shadow-core-haze-lg-rgb: 0, 0, 0;
-    --shadow-core-haze-xl-rgb: 0, 0, 0;
-    --shadow-core-rest: var(--shadow-core-haze-xs);
-    --shadow-core-float: 0 2px 8px rgba(0, 0, 0, 0.1);
-    --shadow-core-lift: 0 4px 8px rgba(0, 0, 0, 0.15);
-    --shadow-core-stack: 0 6px 14px rgba(0, 0, 0, 0.2);
-    --shadow-core-popup: var(--shadow-core-haze-xl);
-    --shadow-core-brand-rest: 0 1px 4px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
-    --shadow-core-brand-float: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
-    --shadow-core-brand-lift: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 32%, transparent),
-        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 18%, transparent);
-    --shadow-core-brand-stack: 0 8px 24px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 36%, transparent);
-    --card-active-shadow: var(--shadow-core-brand-lift);
-}
-[data-asuswrt-color="dark"] {
-    --shadow-core-haze-xs: 0 1px 4px rgba(0, 0, 0, 0.25);
-    --shadow-core-haze-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
-    --shadow-core-haze-md: 0 4px 8px rgba(0, 0, 0, 0.5);
-    --shadow-core-haze-lg: 0 8px 16px rgba(0, 0, 0, 0.55);
-    --shadow-core-haze-xl: 0 16px 32px rgba(0, 0, 0, 0.6);
-    --shadow-core-rest: var(--shadow-core-haze-xs);
-    --shadow-core-float: 0 2px 8px rgba(0, 0, 0, 0.4);
-    --shadow-core-lift: 0 4px 8px rgba(0, 0, 0, 0.5);
-    --shadow-core-stack: 0 6px 14px rgba(0, 0, 0, 0.55);
-    --shadow-core-popup: var(--shadow-core-haze-xl);
-    --shadow-core-brand-rest: 0 1px 4px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 28%, transparent);
-    --shadow-core-brand-float: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 36%, transparent);
-    --shadow-core-brand-lift: 0 2px 8px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 40%, transparent),
-        0 6px 16px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 24%, transparent);
-    --shadow-core-brand-stack: 0 8px 24px color-mix(in srgb, var(--brand-primary, var(--brand-color)) 44%, transparent);
-    --card-active-shadow: var(--shadow-core-brand-lift);
+/* Page shell, canvas and transitions */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body {
+	background-color: var(--wrt6-d-canvas) !important;
+	background-image:
+		radial-gradient(820px 360px at 8% -10%, rgba(41, 98, 236, 0.10), transparent 62%),
+		radial-gradient(680px 320px at 94% 2%, rgba(6, 174, 212, 0.07), transparent 58%),
+		linear-gradient(180deg, var(--wrt6-d-canvas) 0%, var(--wrt6-d-surface-alt) 100%) !important;
+	background-attachment: fixed !important;
+	color: var(--wrt6-d-text-body);
+	font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+	line-height: 1.45;
+	animation: wrt6-fade-in 0.22s ease-out both;
 }
 
-/* B0 · 2026-08-19 · form-switch L0（preview wrt-form-check-brand-tokens） */
-:root, [data-asuswrt-color="light"] {
-    --form-switch-width: 46px;
-    --form-switch-height: 22px;
-    --form-switch-radius: 11px;
-    --form-switch-inset: 2px;
-    --form-switch-track-off-bg: transparent;
-    --form-switch-track-off-border: var(--border-strong);
-    --form-switch-track-on: var(--brand-color);
-    --form-switch-track-on-border: var(--brand-color);
-    --form-switch-thumb-off: var(--border-strong, #73747b);
-    --form-switch-thumb-on: var(--text-on-brand, #fff);
-    --form-switch-caption-off: var(--text-primary);
-    --form-switch-caption-on: var(--text-on-brand, #fff);
-}
-/* ROG／TUF gaming · `_gaming-switch-tokens`（thumb 對比色，勿與軌道同色） */
-[data-asuswrt-theme="rog"],
-[data-asuswrt-theme="tuf"] {
-    --form-switch-width: 52px;
-    --form-switch-radius: 0;
-    --form-switch-track-off-bg: #ffffff;
-    --form-switch-track-off-border: #73747b;
-    --form-switch-track-on: var(--brand-color);
-    --form-switch-track-on-border: var(--brand-color);
-    --form-switch-thumb-off: #73747b;
-    --form-switch-thumb-on: var(--text-on-brand, #ffffff);
-    --form-switch-caption-off: #73747b;
-    --form-switch-caption-on: var(--text-on-brand, #ffffff);
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content {
+	animation: wrt6-page-enter 0.30s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-[data-asuswrt-theme="rog"][data-asuswrt-color="dark"],
-[data-asuswrt-theme="tuf"][data-asuswrt-color="dark"] {
-    --form-switch-track-off-bg: #000000;
-    --form-switch-track-off-border: #ffffff;
-    --form-switch-track-on: var(--brand-color);
-    --form-switch-track-on-border: var(--brand-color);
-    --form-switch-thumb-off: #ffffff;
-    --form-switch-thumb-on: var(--text-on-brand, #ffffff);
-    --form-switch-caption-off: #ffffff;
-    --form-switch-caption-on: var(--text-on-brand, #ffffff);
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 {
+	background-color: var(--wrt6-d-surface) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-header-from), var(--wrt6-d-header-to)) !important;
+	border-bottom: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 18px 18px 0 0 !important;
+	box-shadow: 0 1px 0 var(--wrt6-d-border-soft);
+	height: 72px;
+	padding: 0 20px;
+	gap: 12px;
+	animation: wrt6-fade-in 0.24s ease-out both;
 }
 
-/* Keep this sentinel at the end for the UI4 stylesheet loader. */
-:root {
-  --wrt-color-table-ready: 1;
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > img[align="left"] {
+	height: 30px;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #modelName_top {
+	color: var(--wrt6-d-text) !important;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > div[style*="float:left"] {
+	align-items: center;
+	display: flex;
+	height: 42px !important;
+	margin: 0 6px 0 2px !important;
+	opacity: 0.94;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > div[style*="float:left"] img {
+	height: 42px;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version {
+	align-content: center;
+	align-items: flex-start;
+	display: grid;
+	gap: 1px;
+	background-color: var(--wm-surface-alt) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-surface-alt), var(--wrt6-d-surface-alt)) !important;
+	border: 1px solid var(--wrt6-d-border) !important;
+	border-radius: 10px;
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body) !important;
+	font-size: 10px;
+	font-weight: 500;
+	height: 42px;
+	line-height: 1.25;
+	min-width: 126px;
+	padding: 5px 34px 5px 12px;
+	position: relative;
+	white-space: normal;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version > span {
+	color: var(--wrt6-d-text-muted);
+	font-size: 10px;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	line-height: 1.15;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version > a {
+	display: block;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wrt6_firmver {
+	color: var(--wrt6-link) !important;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > .wrt6_fw_version::after {
+	background: var(--wrt6-d-success);
+	border-radius: 50%;
+	color: #FFFFFF;
+	content: "✓";
+	font-family: Arial, sans-serif;
+	font-size: 10px;
+	font-weight: 700;
+	height: 16px;
+	line-height: 16px;
+	position: absolute;
+	right: 10px;
+	text-align: center;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 16px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn {
+	align-items: center;
+	background-color: var(--wrt6-d-button-white);
+	background-image: linear-gradient(180deg, var(--wrt6-d-button-white), var(--wrt6-d-button-white));
+	border: 1px solid var(--wrt6-d-border);
+	border-radius: 10px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body);
+	display: inline-flex;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 34px;
+	justify-content: center;
+	line-height: 32px;
+	padding: 0 14px 0 31px;
+	position: relative;
+	transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn:hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn:active {
+	background-color: var(--wrt6-d-accent-soft);
+	background-image: linear-gradient(180deg, var(--wrt6-d-accent-soft), var(--wrt6-d-accent-soft));
+	border-color: var(--wrt6-d-border-strong);
+	box-shadow: var(--wrt6-d-shadow);
+	color: var(--wrt6-d-text);
+	transform: translateY(-1px);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn span {
+	line-height: inherit !important;
+	padding: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a .titlebtn::before {
+	background-color: currentColor;
+	content: "";
+	height: 15px;
+	left: 11px;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 15px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a[href*="logout"] .titlebtn::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17l5-5-5-5M15 12H3'/%3E%3Cpath d='M15 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17l5-5-5-5M15 12H3'/%3E%3Cpath d='M15 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 > a[href*="reboot"] .titlebtn::before {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 11-2.64-6.36'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 11-2.64-6.36'/%3E%3Cpath d='M21 3v6h-6'/%3E%3C/svg%3E");
+}
+
+/* Language picker */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dt {
+	background-color: var(--wm-surface);
+	background-image: linear-gradient(180deg, var(--wrt6-d-header-from), var(--wrt6-d-header-to));
+	border: 1px solid var(--wrt6-d-border);
+	border-radius: 10px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 34px;
+	line-height: 32px;
+	padding: 0 30px 0 32px;
+	width: 145px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dt::before {
+	background-color: var(--wrt6-d-text-muted);
+	content: "";
+	height: 15px;
+	left: 11px;
+	mask: url("/images/webui-modern/icons/globe.svg") center / contain no-repeat;
+	-webkit-mask: url("/images/webui-modern/icons/globe.svg") center / contain no-repeat;
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 15px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dt::after {
+	border-bottom-color: var(--wrt6-d-text-muted);
+	border-right-color: var(--wrt6-d-text-muted);
+	top: 13px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .navigation li dl::after {
+	top: 42px;
+}
+
+/* Sidebar rail */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu {
+	padding: 10px 12px 16px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu > div[style*="margin-top"],
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(3) > div[style*="margin-top"] {
+	margin-top: 0 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #tabMenu {
+	margin-top: 0 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu {
+	align-items: center;
+	background-image: none;
+	border: 0;
+	border-radius: 9px;
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-body);
+	display: flex;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	height: 34px;
+	min-height: 34px;
+	padding: 0 9px;
+	transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+	width: 100%;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu + .menu {
+	margin-top: 1px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu > table td:first-child {
+	padding-right: 7px;
+	width: 22px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_Icon {
+	height: 20px;
+	width: 20px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_Desc {
+	color: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	text-align: left;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu:hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu:active {
+	background-color: var(--wrt6-d-accent-soft);
+	background-image: none;
+	color: var(--wrt6-d-accent-ink);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked {
+	/* Keep the asserted token background and white text; the opaque gradient
+	 * paints the soft active pill on top. */
+	background-color: var(--wm-accent);
+	background-image: linear-gradient(var(--wrt6-d-nav-active), var(--wrt6-d-nav-active));
+	border-radius: 10px;
+	box-shadow: inset 3px 0 0 var(--wrt6-d-accent);
+	color: #FFFFFF;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked:hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked:hover {
+	background-color: var(--wm-accent);
+	background-image: linear-gradient(var(--wrt6-d-nav-active), var(--wrt6-d-nav-active));
+	box-shadow: inset 3px 0 0 var(--wrt6-d-accent);
+	color: #FFFFFF;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked .menu_Desc,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked .menu_Desc {
+	color: var(--wrt6-d-accent-ink);
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menuClicked .menu_Icon,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_clicked .menu_Icon {
+	background-color: var(--wrt6-d-accent-ink) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title {
+	background-color: var(--wrt6-d-accent);
+	background-image: linear-gradient(135deg, var(--wrt6-d-qis-from), var(--wrt6-d-qis-to));
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 6px 14px rgba(29, 78, 216, 0.22);
+	box-sizing: border-box;
+	color: #FFFFFF;
+	height: 38px;
+	margin-bottom: 8px;
+	padding: 0 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title:hover {
+	background-color: var(--wrt6-d-accent);
+	background-image: linear-gradient(135deg, var(--wrt6-d-qis-from), var(--wrt6-d-qis-to));
+	color: #FFFFFF;
+	transform: translateY(-1px);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title .menu_Desc,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title .menu_Icon {
+	color: #FFFFFF !important;
+	background-color: #FFFFFF !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_QIS_title .menu_Desc {
+	background-color: transparent !important;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mainMenu .menu_Split {
+	box-sizing: border-box;
+	color: var(--wrt6-text-subtle);
+	font-family: inherit;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	padding: 14px 10px 5px;
+	width: 100%;
+}
+
+/* Top status strip */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar {
+	background-color: var(--wm-surface) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-strip-from), var(--wrt6-d-strip-to));
+	border-bottom: 1px solid var(--wrt6-d-border-soft);
+	box-sizing: border-box;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg {
+	background: transparent !important;
+	height: 44px !important;
+	padding: 0 !important;
+	vertical-align: middle !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg:has(.radio_hint) {
+	height: auto !important;
+	padding: 4px 0 2px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table {
+	display: block;
+	height: 44px !important;
+	margin: 0 0 0 216px !important;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr {
+	align-items: center;
+	display: flex;
+	height: 44px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td {
+	align-items: center;
+	box-sizing: border-box;
+	display: inline-flex;
+	height: 28px;
+	justify-content: center;
+	margin: 0 6px 0 0;
+	min-width: 34px;
+	padding: 0 9px;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(> div[id$="_status"]) {
+	background-color: var(--wrt6-d-surface-soft);
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 999px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	cursor: pointer;
+	transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar > tbody > tr > td.minup_bg > table > tbody > tr > td:has(> div[id$="_status"]):hover {
+	background-color: var(--wrt6-d-accent-soft);
+	border-color: var(--wrt6-d-border);
+	box-shadow: var(--wrt6-d-shadow);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar div[id$="_status"] {
+	background-color: var(--wrt6-d-accent) !important;
+	background-image: none !important;
+	height: 18px;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	-webkit-mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+	width: 18px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #connect_status {
+	mask-image: url("/images/webui-modern/icons/wan.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/wan.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status {
+	mask-image: url("/images/webui-modern/icons/wifi.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/wifi.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #guestnetwork_status {
+	mask-image: url("/images/webui-modern/icons/users.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/users.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_status {
+	mask-image: url("/images/webui-modern/icons/usb.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/usb.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #notification_status {
+	mask-image: url("/images/webui-modern/icons/shield.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/shield.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #printer_status {
+	mask-image: url("/images/webui-modern/icons/printer.svg");
+	-webkit-mask-image: url("/images/webui-modern/icons/printer.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #connect_status.connectstatusoff {
+	background-color: var(--wrt6-d-danger) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #connect_status.connectstatuson,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status.wifihwswstatuson {
+	background-color: var(--wrt6-d-success) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status.wifihwswstatusoff,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_status.usbstatusoff,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #guestnetwork_status.guestnetworkstatusoff {
+	background-color: var(--wrt6-d-text-muted) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wifi_hw_sw_status.wifihwswstatuspartial {
+	background-color: var(--wm-warning) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusBar .titledown {
+	display: none !important;
+}
+
+/* Content shell */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(1) {
+	background-color: var(--wm-surface) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(2) {
+	background-color: var(--wm-surface) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(3) {
+	background-color: var(--wm-surface) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-page-top), var(--wrt6-d-page-bottom)) !important;
+	border-radius: 0 0 18px 0;
+	box-shadow: inset 1px 0 0 var(--wrt6-d-border-soft);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .radio_hint {
+	border-radius: 10px !important;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 30px;
+}
+
+/* Network Map cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_table {
+	padding: 10px 4px 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table {
+	height: auto !important;
+	opacity: 1 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#single_wan_icon, #iconRouterLink) {
+	filter: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] {
+	background-color: var(--wm-surface) !important;
+	border: 1px solid var(--wrt6-d-border-soft) !important;
+	border-radius: 16px;
+	box-shadow: var(--wrt6-d-shadow) !important;
+	color: var(--wrt6-d-text-body);
+	transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"]:hover {
+	border-color: var(--wrt6-d-border) !important;
+	box-shadow: var(--wrt6-d-shadow-hover) !important;
+}
+
+/* WAN card: preserve the tested radius and opaque token surfaces. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #single_wan_icon {
+	background-color: var(--wm-surface) !important;
+	border-color: var(--wrt6-d-border-soft) !important;
+	border-radius: 16px 0 0 16px !important;
+	border-right: 0 !important;
+	box-sizing: border-box;
+	padding: 14px 6px 14px 10px !important;
+	position: relative;
+	text-align: center;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #single_wan_status {
+	background-color: var(--wm-surface) !important;
+	border-color: var(--wrt6-d-border-soft) !important;
+	border-left: 0 !important;
+	border-radius: 0 16px 16px 0 !important;
+	box-sizing: border-box;
+	height: 112px !important;
+	padding: 14px 14px 14px 12px !important;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #single_wan_icon,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #single_wan_status {
+	background-image: linear-gradient(180deg, var(--wrt6-d-danger-soft), var(--wrt6-d-danger-soft)) !important;
+	border-color: var(--wrt6-d-danger-border) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_icon > a {
+	align-items: center;
+	display: flex;
+	justify-content: center;
+	position: relative;
+	text-decoration: none;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_icon::before {
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	content: "";
+	height: 68px;
+	left: 50%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 68px;
+	z-index: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #single_wan_icon::before {
+	background: var(--wrt6-d-icon-well-danger);
+	border-color: var(--wrt6-d-danger-border);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconInternet,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconRouter,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconClient {
+	background-color: var(--wrt6-d-accent) !important;
+	height: 48px !important;
+	margin: 0 auto !important;
+	width: 48px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconInternet {
+	--wm-page-icon-size: 48px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconRouter {
+	--wm-page-icon-size: 46px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconClient {
+	--wm-page-icon-size: 46px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_disconnected) #iconInternet {
+	background-color: var(--wrt6-d-danger) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] span {
+	font-family: inherit !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status > div > span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status > div > div > span {
+	color: var(--wrt6-d-text-muted) !important;
+	font-size: 11px !important;
+	letter-spacing: 0.01em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_connect_title {
+	color: var(--wrt6-d-text) !important;
+	display: block;
+	font-size: 14px !important;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status br {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_connect_status {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin-top: 5px;
+	font-size: 13px !important;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_connect_status::before {
+	background-color: var(--wrt6-d-danger);
+	content: "";
+	height: 13px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.6a2 2 0 00-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.6L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L14.7 3.6a2 2 0 00-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+	width: 13px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_connected) #NM_connect_status::before {
+	background-color: var(--wrt6-d-success);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_connect_status a {
+	color: var(--wrt6-d-danger) !important;
+	text-decoration: none !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table:has(.single_wan_connected) #NM_connect_status a {
+	color: var(--wrt6-d-success) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status .index_status {
+	color: var(--wrt6-d-text-body) !important;
+	font-size: 12px !important;
+	font-weight: 500;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_status #NM_connect_status {
+	color: var(--wrt6-d-danger) !important;
+}
+
+/* Connector line between WAN and router cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan_line {
+	height: 34px !important;
+	padding: 0 !important;
+	position: relative;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan {
+	background: var(--wrt6-d-border-strong) !important;
+	background-image: none !important;
+	height: 34px !important;
+	margin: 0 auto !important;
+	position: relative;
+	width: 1px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan::after {
+	background: var(--wrt6-d-danger);
+	border: 3px solid var(--wrt6-d-page-top);
+	border-radius: 8px;
+	box-shadow: 0 2px 6px rgba(217, 45, 32, 0.25);
+	box-sizing: border-box;
+	color: #FFFFFF;
+	content: "!";
+	font-family: Roboto, Arial, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	height: 24px;
+	left: 50%;
+	line-height: 18px;
+	position: absolute;
+	text-align: center;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 24px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #single_wan.single_wan_connected::after {
+	background: var(--wrt6-d-success);
+	box-shadow: 0 2px 6px rgba(18, 183, 106, 0.22);
+	content: "✓";
+	font-size: 11px;
+}
+
+/* Router card */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) > td:first-of-type {
+	background-color: var(--wrt6-d-glass) !important;
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	border-radius: 16px 0 0 16px !important;
+	border-right: 0 !important;
+	padding: 16px 6px !important;
+	text-align: center;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) > td:nth-of-type(2) {
+	background-color: var(--wrt6-d-glass) !important;
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	border-left: 0 !important;
+	border-radius: 0 16px 16px 0 !important;
+	padding: 14px 14px 14px 12px !important;
+	vertical-align: middle;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconRouter {
+	position: relative;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) > td:first-of-type::before {
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	content: "";
+	height: 68px;
+	left: 50%;
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 68px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wlSecurityContext > span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wlSecurityContext + div > span,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mbModeContext > span {
+	color: var(--wrt6-d-text-muted) !important;
+	font-size: 11px !important;
+	letter-spacing: 0.01em;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wl_securitylevel_span {
+	color: var(--wrt6-d-text) !important;
+	display: inline-block;
+	font-size: 14px !important;
+	font-weight: 600;
+	line-height: 1.35;
+	margin-top: 2px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #iflock {
+	height: 16px;
+	margin-left: 5px;
+	vertical-align: -2px;
+	width: 16px;
+}
+
+/* Connector branch between router and the two lower cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_td {
+	height: 24px !important;
+	padding: 0 !important;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_img {
+	display: none !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_td::before {
+	background: var(--wrt6-d-border-strong);
+	content: "";
+	height: 1px;
+	left: 26%;
+	position: absolute;
+	right: 26%;
+	top: 11px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #line3_td::after {
+	background: var(--wrt6-d-border-strong);
+	content: "";
+	height: 12px;
+	left: 50%;
+	position: absolute;
+	top: 0;
+	width: 1px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td::before,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #usb_td::before {
+	background: var(--wrt6-d-border-strong);
+	content: "";
+	height: 12px;
+	left: 50%;
+	position: absolute;
+	top: -12px;
+	width: 1px;
+}
+
+/* Clients and USB cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #usb_td {
+	background-color: var(--wrt6-d-glass) !important;
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	border: 1px solid var(--wrt6-d-glass-border) !important;
+	border-radius: 16px !important;
+	box-shadow: var(--wrt6-d-shadow) !important;
+	box-sizing: border-box;
+	padding: 16px 8px 14px !important;
+	position: relative;
+	vertical-align: top;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientspace_td {
+	width: 20px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #clientsContainer {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #clientsContainer::before {
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	content: "";
+	height: 60px;
+	left: 50%;
+	position: absolute;
+	top: 10px;
+	transform: translateX(-50%);
+	width: 60px;
+	z-index: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #clientStatusLink {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	text-decoration: none;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #iconClient {
+	margin: 16px auto 6px !important;
+	position: relative;
+	z-index: 1;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .clients {
+	color: var(--wrt6-d-text-muted);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.45;
+	margin-top: 4px;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .clients span {
+	color: var(--wrt6-d-accent);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td input.button_gen {
+	background-color: var(--wm-accent) !important;
+	background-image: linear-gradient(var(--wrt6-d-button-white), var(--wrt6-d-button-white));
+	border: 1px solid var(--wrt6-d-border-strong);
+	border-radius: 10px;
+	box-shadow: var(--wrt6-d-shadow-soft);
+	box-sizing: border-box;
+	color: #FFFFFF;
+	cursor: pointer;
+	display: block;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 30px;
+	line-height: 28px;
+	margin: 12px auto 0 !important;
+	min-width: 0;
+	padding: 0 14px;
+	-webkit-text-fill-color: var(--wrt6-d-text-body);
+	transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td input.button_gen:hover {
+	background-color: var(--wm-accent) !important;
+	background-image: linear-gradient(var(--wrt6-d-accent-soft), var(--wrt6-d-accent-soft));
+	border-color: var(--wrt6-d-accent);
+	box-shadow: var(--wrt6-d-shadow);
+	transform: translateY(-1px);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer {
+	align-items: center;
+	border-top: 1px solid var(--wrt6-d-border-soft);
+	display: flex;
+	flex-direction: column;
+	margin-top: 14px;
+	padding-top: 12px;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer > a {
+	align-items: center;
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	box-sizing: border-box;
+	display: flex;
+	height: 52px;
+	justify-content: center;
+	text-decoration: none;
+	width: 52px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer #iconAMesh,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer #iconAMesh_dis {
+	background-color: var(--wrt6-d-text-muted) !important;
+	height: 32px !important;
+	margin: 0 !important;
+	width: 32px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #ameshContainer .iconAMesh {
+	background-color: var(--wrt6-d-accent) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body [id^="usbPathContainer_"] {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body [id^="deviceIcon_"] {
+	align-items: center;
+	background: var(--wrt6-d-icon-well);
+	border: 1px solid var(--wrt6-d-icon-well-border);
+	border-radius: 50%;
+	box-sizing: border-box;
+	display: flex;
+	height: 60px;
+	justify-content: center;
+	margin: 10px 0 10px !important;
+	width: 60px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconNo,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconNoM2 {
+	background-color: var(--wrt6-d-text-muted) !important;
+	background-image: none !important;
+	height: 30px !important;
+	mask: url("/images/webui-modern/icons/usb.svg") center / contain no-repeat;
+	-webkit-mask: url("/images/webui-modern/icons/usb.svg") center / contain no-repeat;
+	margin: 0 !important;
+	width: 30px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconUSBdisk,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .iconM2 {
+	background-color: var(--wrt6-d-accent) !important;
+	height: 30px !important;
+	margin: 0 !important;
+	width: 30px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .usb_text {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	margin-top: 2px;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td [id^="deviceDec_"] > div,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td [id^="deviceDec_"] {
+	color: var(--wrt6-d-text-muted);
+	font-family: inherit;
+	font-size: 12px;
+	line-height: 1.45;
+	margin: 4px 0 0 !important;
+	max-width: 126px;
+	padding: 0 4px;
+}
+
+/* System Status panel frame */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusTitle {
+	align-items: center;
+	background-color: var(--wm-surface) !important;
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-bottom: 0;
+	border-radius: 16px 16px 0 0;
+	box-sizing: border-box;
+	color: var(--wrt6-text-strong) !important;
+	display: flex;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	height: auto;
+	letter-spacing: -0.01em;
+	min-height: 42px;
+	padding: 10px 16px 8px;
+	text-align: left;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .statusTitle #helpname {
+	color: var(--wrt6-text-strong) !important;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	padding-left: 0 !important;
+	text-align: left;
+	text-shadow: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .NM_radius_bottom_container {
+	background-color: var(--wrt6-d-surface) !important;
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-top: 0;
+	border-radius: 0 0 16px 16px;
+	box-shadow: var(--wrt6-d-shadow);
+	box-sizing: border-box;
+	height: auto !important;
+	overflow: hidden;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .NM_radius_bottom_container iframe,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #statusframe {
+	background: transparent;
+	border: 0;
+	display: block;
+	width: 100% !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #statusframe {
+	height: 700px !important;
+}
+
+/* System Status iframe content */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) {
+	background: var(--wrt6-d-surface) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .main-block {
+	margin: 0 !important;
+	padding: 4px 12px 14px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .main-block > .display-flex {
+	align-items: center;
+	background: var(--wrt6-d-surface-alt);
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 10px;
+	box-sizing: border-box;
+	display: flex;
+	gap: 3px;
+	margin: 2px 0 14px;
+	padding: 3px;
+	width: 100%;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tab-block {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	box-sizing: border-box;
+	color: var(--wrt6-d-text-muted) !important;
+	flex: 1 1 0;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	height: 28px;
+	line-height: 28px;
+	margin: 0 !important;
+	min-height: 0;
+	min-width: 0;
+	padding: 0 8px !important;
+	text-align: center;
+	transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #status_tab { order: 0; }
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #wireless_tab { order: 1; }
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #light_effect_tab { order: 2; }
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tab-block:hover {
+	background: transparent !important;
+	color: var(--wrt6-d-text) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tab-click {
+	background: var(--wrt6-d-surface) !important;
+	box-shadow: 0 1px 3px rgba(16, 24, 40, 0.10), inset 0 0 0 1px var(--wrt6-d-border-soft);
+	color: var(--wrt6-d-text) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .unit-block {
+	background-color: var(--wrt6-d-surface-soft) !important;
+	background-image: linear-gradient(180deg, var(--wrt6-d-card-soft-top), var(--wrt6-d-card-soft-bottom));
+	border: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 14px;
+	box-sizing: border-box;
+	box-shadow: var(--wrt6-d-highlight);
+	color: var(--wrt6-d-text-body);
+	margin: 0 0 10px;
+	padding: 12px 14px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .division-block {
+	align-items: center;
+	border: 0;
+	color: var(--wrt6-d-text);
+	display: flex;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	gap: 8px;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	margin: 0 0 10px;
+	padding: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .division-block::before {
+	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+	background: conic-gradient(from -90deg, var(--wrt6-d-accent) 0 6%, var(--wrt6-d-track) 6% 100%);
+	border-radius: 50%;
+	content: "";
+	flex: 0 0 auto;
+	height: 34px;
+	mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+	position: relative;
+	width: 34px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .division-block::before {
+	background: conic-gradient(from -90deg, var(--wrt6-d-accent) 0 42%, var(--wrt6-d-track) 42% 100%);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #phy_ports:empty,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #plc_ports:empty,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #led_field:empty,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #yadns_field:empty {
+	display: none !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block {
+	font-size: 14px;
+	margin-bottom: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block::before {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block {
+	font-size: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field > .division-block::after {
+	content: "Real-Time Traffic";
+	font-size: 14px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block {
+	align-items: center;
+	display: grid;
+	gap: 6px 8px;
+	grid-template-columns: 1fr auto;
+	margin: 0 0 10px;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:last-child {
+	margin-bottom: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block::after {
+	background: center / contain no-repeat;
+	content: "";
+	grid-column: 2;
+	grid-row: 1;
+	height: 24px;
+	justify-self: end;
+	opacity: 0.9;
+	pointer-events: none;
+	width: 44px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(1)::after {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath d='M1 19 C9 19 12 7 19 12 C25 16 30 5 37 12 C41 16 44 5 47 8' fill='none' stroke='%232962EC' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(2)::after {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cpath d='M1 19 C10 19 14 17 20 16 C27 14 31 15 37 11 C41 8 44 6 47 5' fill='none' stroke='%2306AED4' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .bar-text-net {
+	color: var(--wrt6-d-text-body);
+	font-family: inherit;
+	font-size: 0;
+	font-weight: 500;
+	grid-column: 1;
+	grid-row: 1;
+	margin: 0;
+	order: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(1) .bar-text-net::after {
+	content: "Download";
+	font-size: 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(2) .bar-text-net::after {
+	content: "Upload";
+	font-size: 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .bar-text-percent-net {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 12px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	grid-column: 1 / -1;
+	grid-row: 1;
+	justify-self: stretch;
+	margin: 0;
+	padding-right: 50px;
+	text-align: right;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .bar-container {
+	background-color: var(--wrt6-d-track);
+	border-radius: 999px;
+	box-shadow: none;
+	grid-column: 1 / -1;
+	grid-row: 2;
+	height: 6px;
+	order: 2;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	width: 100% !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .bar-container::before {
+	background: var(--wrt6-d-accent-bright);
+	border-radius: 50%;
+	content: "";
+	height: 6px;
+	left: 0;
+	position: absolute;
+	top: 0;
+	width: 6px;
+	z-index: 2;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #net_field .info-block:nth-of-type(2) .bar-container::before {
+	background: var(--wrt6-d-teal);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .core-color-container {
+	border-radius: 999px;
+	height: 100%;
+	transition: width 0.5s ease-in-out;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .rx-color {
+	background-color: var(--wrt6-d-accent-bright);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .tx-color {
+	background-color: var(--wrt6-d-teal);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .ram-color {
+	background-color: var(--wrt6-d-accent);
+}
+
+/* CPU and RAM cards */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field {
+	margin-top: 34px !important;
+	position: relative;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field::before {
+	color: var(--wrt6-d-text);
+	content: "System Performance";
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	left: 2px;
+	position: absolute;
+	top: -25px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field > svg {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .info-block {
+	align-items: center;
+	display: grid;
+	gap: 4px 8px;
+	grid-template-columns: 1fr auto;
+	margin: 0 0 8px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .info-block:last-child {
+	margin-bottom: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .info-block .bar-container {
+	grid-column: 1 / -1;
+	grid-row: 2;
+	margin-top: 2px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .bar-text {
+	color: var(--wrt6-d-text-body);
+	display: block;
+	font-family: inherit;
+	font-size: 12px !important;
+	font-weight: 500;
+	grid-column: 1;
+	grid-row: 1;
+	margin: 0 !important;
+	text-align: left;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .bar-text-percent {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 13px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	grid-column: 2;
+	grid-row: 1;
+	text-align: right;
+	width: auto !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-0 {
+	background-color: var(--wrt6-d-accent-bright);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-1 {
+	background-color: var(--wrt6-d-teal);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-2 {
+	background-color: var(--wrt6-d-success);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .core-color-3 {
+	background-color: var(--wrt6-d-danger);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field {
+	margin-bottom: 16px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field > div:first-of-type {
+	margin-bottom: 6px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .ram-content {
+	color: var(--wrt6-d-text-muted);
+	display: flex;
+	font-family: inherit;
+	font-size: 11px !important;
+	gap: 8px;
+	justify-content: space-between;
+	margin: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .ram-text-width {
+	flex: 1;
+	font-family: inherit;
+	text-align: left;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field > div:first-of-type .ram-content:last-child .ram-text-width {
+	color: var(--wrt6-d-text-body);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .info-block {
+	align-items: center;
+	display: grid;
+	gap: 4px 8px;
+	grid-template-columns: 1fr auto;
+	margin: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .info-block .bar-container {
+	grid-column: 1 / -1;
+	grid-row: 2;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .info-block .bar-text-width.bar-text {
+	display: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_quantification {
+	color: var(--wrt6-d-text);
+	font-family: inherit;
+	font-size: 16px !important;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	grid-column: 1 / -1;
+	grid-row: 1;
+	padding-right: 0;
+	text-align: left;
+	width: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #ram_field .division-block,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #cpu_field .division-block {
+	font-size: 13px;
+}
+
+/* Network information rows */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field::before {
+	color: var(--wrt6-d-text);
+	content: "Network Information";
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	margin: 0 2px 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-block {
+	align-items: center;
+	background-color: var(--wrt6-d-surface-soft);
+	background-image: linear-gradient(180deg, var(--wrt6-d-card-soft-top), var(--wrt6-d-card-soft-bottom));
+	border: 0;
+	border-bottom: 1px solid var(--wrt6-d-border-soft);
+	border-left: 1px solid var(--wrt6-d-border-soft);
+	border-radius: 0;
+	border-right: 1px solid var(--wrt6-d-border-soft);
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	margin: 0;
+	padding: 10px 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-block:first-of-type {
+	border-radius: 12px 12px 0 0;
+	border-top: 1px solid var(--wrt6-d-border-soft);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-block:last-of-type {
+	border-bottom: 0;
+	border-radius: 0 0 12px 12px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-title {
+	color: var(--wrt6-d-text-muted);
+	flex: 0 0 auto;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	margin: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-content {
+	align-items: center;
+	background: transparent;
+	color: var(--wrt6-d-text);
+	display: inline-flex;
+	font-family: inherit;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	gap: 7px;
+	margin: 0;
+	padding: 0;
+	text-align: right;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) #hw_information_field .info-content::after {
+	background-color: var(--wrt6-d-text-muted);
+	content: "";
+	display: inline-block;
+	height: 14px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
+	width: 14px;
+}
+
+/* Ports and remaining status sections */
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) :is(.table-header, .table-body) {
+	background: transparent;
+	color: var(--wrt6-d-text-body);
+	font-family: inherit;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .table-header {
+	color: var(--wrt6-d-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) :is(.table-content, .table-content-first) {
+	border-color: var(--wrt6-d-border-soft);
+	font-family: inherit;
+	padding: 6px 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .port_status_bg {
+	margin-top: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) :is(.port_status_bg::before, .port_status_bg .label_W_bg::before) {
+	border-bottom-color: var(--wrt6-d-border-soft);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#net_field) .port_status_bg .port_text {
+	color: var(--wrt6-d-text-muted);
+	font-family: inherit;
+	font-size: 11px;
+}
+
+/* Page transition layer */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.24s;
+	animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 {
+	view-transition-name: wrt6-header;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(3) {
+	view-transition-name: wrt6-content;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_table .menu,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] {
+	animation: wrt6-card-enter 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table td[bgcolor="#444f53"] {
+		animation: none !important;
+	}
+
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body *,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body *::before,
+	html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
 }
