@@ -3919,6 +3919,17 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	width: 68px;
 }
 
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table tr:has(#iconRouter) #wlSecurityContext::before {
+	color: var(--wrt6-d-text);
+	content: "Router";
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+	margin-bottom: 6px;
+}
+
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wlSecurityContext > span,
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #wlSecurityContext + div > span,
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #mbModeContext > span {
@@ -4060,6 +4071,38 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	font-weight: 700;
 }
 
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber {
+	color: var(--wrt6-d-text);
+	font-size: 0;
+	line-height: 1.35;
+	margin-top: 6px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber::before {
+	color: var(--wrt6-d-text);
+	content: "Connected Clients";
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+	margin-bottom: 2px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber #_clientNumber {
+	color: var(--wrt6-d-text);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clientNumber::after {
+	color: var(--wrt6-d-text-muted);
+	content: " Devices Connected";
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.005em;
+}
+
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #_NM_table #clients_td input.button_gen {
 	background-color: var(--wm-accent) !important;
 	background-image: linear-gradient(var(--wrt6-d-button-white), var(--wrt6-d-button-white));
@@ -4173,6 +4216,10 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	line-height: 1.35;
 	margin-top: 2px;
 	text-shadow: none;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td .usb_text::after {
+	content: " Storage";
 }
 
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #usb_td [id^="deviceDec_"] > div,
