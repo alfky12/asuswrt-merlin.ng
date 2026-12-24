@@ -5530,13 +5530,30 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	color: var(--wrt6-text-disabled) !important;
 }
 
+/* Issue #1088: the firewall tables have 4 and 6 columns, but their thead
+ * cell still spans 7. Move that row to a caption so the table grid only has
+ * the real columns, then let the inline width attributes size them. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid {
+	table-layout: auto;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid thead {
+	display: table-caption;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid :is(thead tr, thead td) {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+}
+
 /* Issue #1088: keep the firewall input matrices inside their cells. */
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid :is(input[type="text"], select) {
 	box-sizing: border-box;
 	margin-left: 0;
 	max-width: 100%;
 	min-width: 0;
-	width: 100% !important;
+	width: 100% !important; /* the grid cells own the column widths */
 }
 
 /* Issue #1088: firmware and signature version rows use a flex line so the
