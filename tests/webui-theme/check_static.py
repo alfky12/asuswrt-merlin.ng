@@ -146,7 +146,7 @@ SKIN_WM_TOKENS = {
     "--wm-accent-pressed": "#00448F",
     "--wm-on-accent": "#FFFFFF",
     "--wm-accent-soft": "rgba(0, 108, 225, 0.10)",
-    "--wm-warning": "#8A5A00",
+    "--wm-warning": "#C2410C",
     "--wm-radius": "0.75rem",
     "--wm-radius-sm": "0.5rem",
     "--wm-focus-ring": "0 0 0 3px rgba(0, 108, 225, 0.20)",

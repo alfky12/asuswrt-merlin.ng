@@ -15,7 +15,7 @@ html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt
 	--wm-accent-pressed: #00448F;
 	--wm-on-accent: #FFFFFF;
 	--wm-accent-soft: rgba(0, 108, 225, 0.10);
-	--wm-warning: #8A5A00;
+	--wm-warning: #C2410C;
 	--wrt-badge-warning-color: var(--wm-warning); /* master's alias token for inline warnings */
 	--wm-radius: 0.75rem;
 	--wm-radius-sm: 0.5rem;
@@ -26,7 +26,7 @@ html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt
 	--wrt6-action-hover: #0051A8;
 	--wrt6-warning-bg: #FFF6E8;
 	--wrt6-warning-border: #F5D6A2;
-	--wrt6-warning-text: #8A5A00;
+	--wrt6-warning-text: #C2410C;
 	--wrt6-warning-bright: #F5C451; /* warning on the dark AiProtection _m panels */
 	--wrt-text-color: var(--wrt6-text-body); /* master aliases used by inline page styles */
 	--wrt-text-muted-color: var(--wrt6-text-subtle);

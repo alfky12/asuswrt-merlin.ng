@@ -260,13 +260,14 @@ Notes:
 | USB application icons | Asuswrt 6 / Asuswrt 6 Black | `APP_Installation.asp` `.app_list` glyphs are accent masks in `webui-modern-pages.css`; light also repaints the legacy `#FormTitle.app_table` `#4d595d` panel and its text. Per-ID `--wm-app-icon` mapping: AiDisk→usb, Servers/Media Server→server, Printer→printer, 3G/4G→modem, Download Master/Tencent→download, AiCloud→cloud, Time Machine→clock, FileFlex→document (`#fileflex_png`; its apps_array fallback now uses `fileflex_png`, not the Download Master ID), unknown installed-app IDs fall back to `usb.svg`. The legacy sprite is removed only in modern mode and the 80×80 status circle stays visible. Asuswrt 6 left-aligns the app list, removes the inline title underline and drops the legacy minimum height |
 | FormTable text spans | Asuswrt 6 / Asuswrt 6 Black | Unclassed spans and the listed text classes lose the legacy blue-grey chip; global `.hint-color` warnings use the warning token (yellow on dark, dark amber on light); known inline warning spans keep the warning colour; client-table category descriptions are muted |
 | Header branding | Asuswrt 6 / Asuswrt 6 Black | Single flex banner: ASUS and Merlin logos, model name with ellipsis, logout/reboot buttons and the language menu. Asuswrt 6 uses a 62px bar, compact pill actions and a CSS caret on the language control. Asuswrt 6 Black keeps the white ASUS wordmark and inverts the black Merlin wizard mark. The closed banner has no overflow or child overlap at 1280px and 1024px; the open language menu is anchored below the bar and paints above the status bar |
+| Issue #1088 theme follow-ups | Asuswrt 6 / Asuswrt 6 Black | Language menu paints above the page shell; DSL status uses `dsl.svg`; Web & Apps Filters caret and suggestion list; client icon tiles drop the legacy grey surface; Internet Speed iframe cards, history and controls use theme tokens; Advanced Wireless selects get a caret gutter and `inputCtrl()` backgrounds are overridden; firewall grids keep inputs inside their columns; firmware and signature action rows use a flex line; light AiMesh loads the WHITE asset stylesheets with palette overrides; light warning text uses `#C2410C`; AiProtection descriptions stay neutral; the content column is one solid card surface |
 | Login page | Asuswrt 6 / Asuswrt 6 Black | `Main_Login.asp` sets `data-webui-theme` before `<body>` with the mirrored build matrix, sets `data-webui-variant` in the modern branch, and injects `webui-modern-login.css` for every modern value. Asuswrt 6 adds `data-webui-skin="wrt6"` and `webui-modern-login-wrt6.css` (white card, blue gradient button, Roboto, blue top accent); Asuswrt 6 Black adds `webui-modern-login-wrt6-dark.css` (charcoal card, white type, blue action). The dark login stylesheet also repaints the inline `!important` scrollbar track/thumb with `--wm-bg`/`--wm-accent`. The light variant adds `webui-modern-login-light.css` after the dark login stylesheet, overriding the page/card/input/captcha surfaces, the title, the captcha refresh glyph and the legacy `#fff`/`#93d2d9`/`#FC0` literals; the shipped title icon and `#reCaptcha` SVG are darkened for the light card. The dark centered card covers the title/model, inputs, primary button, error/captcha areas and a brand footer; on viewports under 600px high the pseudo-footer is hidden and the card starts at the top so it cannot overlap. `#login_filed` is the stable login-card selector. Legacy, branded, CoBrand and GD profiles keep the legacy login with no variant and no modern stylesheets |
 | QIS wizard | Separate mobile UI | QIS V3 (`QIS_wizard.htm`) is a jQuery Mobile wizard: it loads the shared `css/color-table.css` plus its own `mobile/css/jquery.mobile.css`, `mobile/css/qis.css` and `mobile/css/icon.css`, and sets `data-asuswrt-theme`. It gets no modern rules and is not redesigned in Phase 2 |
 | Error pages, generic popups, AiDisk | Legacy / out of scope | No page-specific support; the AiProtection weakness scan card is covered. Some QIS/AiDisk/popup pages load `state.js` and inherit the base layer only. See the note below |
 | Network-map and AiMesh topology canvases | Legacy (both) | Topology artwork is not redesigned; documented as a Phase 2b limitation |
 | QoS band selector artwork | Legacy (both) | Image-based `usp_style.css` buttons; retained legacy artwork |
 | Device-map sprite icons (`.clientIcon`, `.vendorIcon`) | Legacy (both) | Sprite artwork is retained; light repaints only the popup/view containers and chips, not the sprites |
-| Add/edit/remove PNG buttons | Legacy (both) | `accountadd.png`, `accountedit.png` and `accountdelete.png` are 31×31 3-D bitmaps with black outlines; they remain visible on the raised light button surface, and a filter is deliberately not applied because it would invert the whole button |
+| Add/edit/remove PNG buttons | Asuswrt 6 / Asuswrt 6 Black | Theme line icons on the control surface replace `accountadd.png`, `accountedit.png` and `accountdelete.png`; legacy mode keeps the 31×31 bitmaps |
 | ROG, TUF, TS, UI4, business, proart and CoBrand builds | Unchanged | The gate keeps them on their existing UI |
 
 The light WRT6 pass also repaints legacy components that were fixed dark:
@@ -561,7 +562,7 @@ pip or network access is involved.
   selector mapping to the header comment of `webui-modern-icons.css`. Every
   `.menu_*` and `css/icon.css` class that paints a background image must be
   covered or listed in a `webui-icon-exempt: .selector (reason)` comment (vendor
-  logos are exempt). The pack currently has 39 icons.
+  logos are exempt). The pack currently has 40 icons.
 - **Adding dictionary keys.** Add non-empty values for every new key to all 25
   language `*.dict` files; the label reuses the existing `Configuration_theme`
   key. Do not duplicate keys. `LnxDictPrep` and `gendict.pl` must both succeed.
@@ -583,14 +584,12 @@ Current limitations:
   theme engine; there is no automatic light/dark switching. The login title
   icon is darkened with a filter. Light cannot safely recolour legacy PNG
   artwork that carries its own dark tile: the `white_04.gif` USB/M.2 ring is
-  therefore replaced by a static accent ring, while the 31×31 add/edit/remove
-  bitmaps (`accountadd.png`, `accountedit.png`, `accountdelete.png`), topology
-  canvases and QoS band images keep their shipped artwork. A filter is not
-  applied to those buttons because it would invert the whole control. The
-  50×50 `.clientIcon` avatar tile in Client List/Parental rows also keeps its
-  legacy dark `#596E74` surface: its white `i.type*` sprite is designed for
-  that tile, while the surrounding cards and text are repainted light. Other
-  shipped dark controls/artwork remain: the language dropdown
+  therefore replaced by a static accent ring, while topology canvases and QoS
+  band images keep their shipped artwork. Legacy mode keeps the 31×31
+  add/edit/remove bitmaps; Asuswrt 6 uses line icons on the control surface.
+  The `.clientIcon` avatar tile in Client List/Parental rows drops its legacy
+  `#596E74` surface and recolours the white `i.type*` sprite for the active
+  palette. Other shipped dark controls/artwork remain: the language dropdown
   `dropdown_bt.png`, and the client-preview/user-icons artwork behind
   `.client_preview_icon` / `.usericons_content` (their surfaces are repainted
   light, but the artwork itself is unchanged).

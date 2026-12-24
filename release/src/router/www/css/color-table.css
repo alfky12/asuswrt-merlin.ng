@@ -5329,3 +5329,405 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 		animation-duration: 0.01ms !important;
 	}
 }
+
+/* Issue #1088: the banner language menu must paint above the page shell. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .banner1 {
+	position: relative;
+	z-index: 90;
+}
+
+/* Issue #1088: give the DSL line status icon its glyph instead of an accent
+ * square from the generic div[id$="_status"] mask rule. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #adsl_line_status {
+	-webkit-mask-image: url("/images/webui-modern/icons/dsl.svg");
+	background-color: var(--wrt6-d-accent) !important;
+	mask-image: url("/images/webui-modern/icons/dsl.svg");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #adsl_line_status.linestatusup {
+	background-color: var(--wrt6-d-success) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #adsl_line_status.linestatusdown {
+	background-color: var(--wrt6-d-danger) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #adsl_line_status.linestatuselse,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #adsl_line_status.linestatusdiag {
+	background-color: var(--wm-warning) !important;
+}
+
+/* Issue #1088: replace the legacy grey #pull_arrow box and red gif arrow
+ * with a compact monochrome caret control. */
+html[data-webui-theme="modern"] #pull_arrow {
+	background: transparent !important;
+	border: 0 !important;
+	box-sizing: content-box;
+	cursor: pointer;
+	filter: brightness(0) opacity(0.65);
+	height: 14px;
+	margin-left: 4px;
+	padding: 0 !important;
+	vertical-align: middle;
+	width: 10px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"] #pull_arrow {
+	filter: brightness(0) invert(1) opacity(0.75);
+}
+
+/* Style the Web & Apps Filters / client suggestion list like the theme. */
+html[data-webui-theme="modern"][data-webui-skin="wrt6"] .FormTitle .clientlist_dropdown {
+	background: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border-strong);
+	border-radius: 8px;
+	box-sizing: border-box;
+	margin-left: 0 !important;
+	margin-top: 4px !important;
+	padding: 4px;
+}
+
+html[data-webui-theme="modern"][data-webui-skin="wrt6"] .FormTitle .clientlist_dropdown div,
+html[data-webui-theme="modern"][data-webui-skin="wrt6"] .FormTitle .clientlist_dropdown a {
+	background: transparent;
+	color: var(--wrt6-text-body);
+	font-family: inherit;
+}
+
+html[data-webui-theme="modern"][data-webui-skin="wrt6"] .FormTitle .clientlist_dropdown div:hover,
+html[data-webui-theme="modern"][data-webui-skin="wrt6"] .FormTitle .clientlist_dropdown a:hover {
+	background: var(--wm-accent-soft);
+	color: var(--wrt6-link-hover);
+}
+
+/* Issue #1088: client device icons use white legacy sprites on a grey tile.
+ * Drop the tile and recolour the sprite for the active palette instead. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.clientIcon, .clientIcon_clicked, .clientIcon_no_hover) {
+	background-color: transparent !important;
+	box-shadow: none !important;
+	filter: brightness(0) opacity(0.72);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.clientIcon, .clientIcon_clicked, .clientIcon_no_hover):hover,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .clientIcon.clicked {
+	background-color: transparent !important;
+	filter: brightness(0) opacity(1);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body :is(.clientIcon, .clientIcon_clicked, .clientIcon_no_hover) {
+	filter: brightness(0) invert(1) opacity(0.86);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body :is(.clientIcon, .clientIcon_clicked, .clientIcon_no_hover):hover,
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body .clientIcon.clicked {
+	filter: brightness(0) invert(1) opacity(1);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.imgUserIcon_card, .imgUserIcon_viewlist, .client_canvasUserIcon, .client_preview_icon) {
+	background-color: var(--wm-surface-alt);
+	box-shadow: inset 0 0 0 1px var(--wm-border);
+}
+
+/* Issue #1088: theme the Internet Speed iframe cards, history table and
+ * controls; internetSpeed.css hard-codes dark blue-grey surfaces. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) {
+	background: transparent !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(#internetSpeed_iframe) #FormTitle {
+	background: var(--wm-surface) !important;
+	border: 1px solid var(--wm-border);
+	border-radius: 12px !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) .speedTest_div,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) .speed_level_detail {
+	background: var(--wm-surface);
+	border: 1px solid var(--wm-border);
+	border-radius: 12px;
+	box-shadow: var(--wrt6-shadow-soft);
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) :is(.level_ping_div, .cur_server_container, #outer_server_container, .up_arrow_container, .alert_notification, .speed_level_container) {
+	background: var(--wm-surface-alt);
+	border: 1px solid var(--wm-border);
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) :is(.date_div, .time_div, .test_result, .ping_result_value, .detail_downup_text, .speed_level_text2) {
+	color: var(--wrt6-text-strong);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) :is(.date_div, .wan_connect_info > div:first-child::before, .common_separate_bg > div:nth-child(2)::before) {
+	border-color: var(--wm-border);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) :is(.download_upload_text, .ping_result_title, .ping_unit, .history_title, .history_title_m, .result_unit, .no_test_result, .history_ping_div, .history_jitter_div, .history_loss_div, .detail_title, .speed_level_rating, .speed_level_desc_font) {
+	color: var(--wrt6-text-subtle);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) :is(.history_downup_font, .history_downup_div, .ping_title, .ping_result_value) {
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) :is(#function_row, .history_row, .host_div, .detail_title, .detail_last_test_div, .detail_level_desc_div, .level_desc_title, .speed_level_desc_div, .iPerf_content_field) {
+	border-color: var(--wm-border);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) .history_select {
+	border-color: var(--wm-border-strong);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) .history_select:hover {
+	border-color: var(--wm-accent);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) .available-internet-speed .warning,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) .wan_notice,
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body:has(.bg_internetSpeed) .wan_notice_m {
+	color: var(--wm-warning);
+}
+
+/* Issue #1088: give select controls a right-side caret gutter instead of
+ * relying on the native arrow sitting flush against the border. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(select.input_option, select.input_option_left, select.input_option_lang) {
+	-webkit-appearance: none;
+	appearance: none;
+	background-image:
+		linear-gradient(45deg, transparent 50%, var(--wrt6-text-subtle) 50%),
+		linear-gradient(135deg, var(--wrt6-text-subtle) 50%, transparent 50%);
+	background-position:
+		calc(100% - 15px) calc(50% + 1px),
+		calc(100% - 10px) calc(50% + 1px);
+	background-repeat: no-repeat;
+	background-size: 5px 5px, 5px 5px;
+	padding-right: 28px !important;
+}
+
+/* Issue #1088: inputCtrl() still writes legacy #CCCCCC / #596E74 / #475A5F
+ * backgrounds on Advanced_Wireless_Content and other pages. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]):not([type="button"]):not([type="file"]), select, textarea):is(
+	[style*="#CCCCCC" i],
+	[style*="rgb(204, 204, 204)" i],
+	[style*="#596E74" i],
+	[style*="rgb(89, 110, 116)" i],
+	[style*="#475A5F" i],
+	[style*="rgb(71, 90, 95)" i]
+) {
+	background-color: var(--wm-surface) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]):not([type="button"]):not([type="file"]), select, textarea):disabled:is(
+	[style*="#CCCCCC" i],
+	[style*="rgb(204, 204, 204)" i],
+	[style*="#596E74" i],
+	[style*="rgb(89, 110, 116)" i],
+	[style*="#475A5F" i],
+	[style*="rgb(71, 90, 95)" i]
+) {
+	background-color: var(--wm-surface-alt) !important;
+	color: var(--wrt6-text-disabled) !important;
+}
+
+/* Issue #1088: keep the firewall input matrices inside their cells. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .FormTable_table.fw_input_grid :is(input[type="text"], select) {
+	box-sizing: border-box;
+	margin-left: 0;
+	max-width: 100%;
+	min-width: 0;
+	width: 100% !important;
+}
+
+/* Issue #1088: firmware and signature version rows use a flex line so the
+ * action button cannot overlap the version text. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .wrt6_fw_inline {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	justify-content: space-between;
+	min-height: 38px;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .wrt6_fw_inline > div:first-child {
+	flex: 1 1 220px;
+	line-height: 1.5;
+	min-width: 0;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .wrt6_fw_inline :is(#update_div, #linkpage_div) {
+	margin: 0 !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #fw_version_tr #check_beta_div {
+	margin-top: 6px;
+}
+
+/* Issue #1088: align the AiMesh page panels, tabs and controls with the
+ * active Asuswrt 6 palette. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.info_right, .card_block_bg, .client_tab_bg, .popup_hint_bg, .hover_pop_hint_bg, .system_settings_bg) {
+	background-color: var(--wm-surface);
+	border-color: var(--wm-border);
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.item_bg.category, .common_content_bg, .common_title_content_bg > div.content_bg, .backhaul_info .common_content_bg, .backhaul_info .common_title_content_bg .content_bg, .separation_line p, .select_option_bg > select, .manage_settings_bg .dropdown_item_bg .dropdown_select, .popup_hint_bg .textInput) {
+	background-color: var(--wm-surface-alt);
+	border-color: var(--wm-border);
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.custom_select_selected, .custom_pure_text, .custom_select_items, .custom_select_items div) {
+	background-color: var(--wm-surface);
+	border-color: var(--wm-border);
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.custom_select input, .category_bg, .fw_version_title_bg, .signal_hint_text, .common_title, .common_title_content_bg, .common_separate_bg span, .wan_connect_info .connect_info_title, .client_tab_bg div, .client_num_bg div.right, .client_list_bg .client_content_bg > .client_content_mac_ip, .system_settings_bg .system_text, .manage_common_title, .popup_hint_bg .hint_text .gray_text) {
+	color: var(--wrt6-text-subtle);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.fw_version_text, .wan_connect_info .connect_info_text, .common_content_text, .category_bg.clicked, .client_num_bg, .client_list_bg .client_content_bg > .client_content_name, .manage_common_title, .system_settings_bg .system_text, .node_btn_control > div, .custom_select_same_as_selected) {
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .category_bg {
+	background-image: none;
+	border-color: var(--wm-border);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .category_bg.clicked {
+	background-color: var(--wm-accent-soft);
+	color: var(--wrt6-link);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .client_tab_bg div {
+	border-color: var(--wm-border);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .client_tab_bg div.clicked {
+	background-color: var(--wm-accent);
+	color: var(--wm-on-accent);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.node_btn_control > div, .client_list_bg .client_action_bg > span, .close_icon, .support) {
+	background-color: var(--wm-surface-alt);
+	background-image: none;
+	border: 1px solid var(--wm-border);
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.node_btn_control > div:hover, .client_list_bg .client_action_bg > span:hover) {
+	background-color: var(--wm-accent-soft);
+	border-color: var(--wrt6-link);
+	color: var(--wrt6-link);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.client_list_bg .each_client_bg:before, .system_settings_bg:before, .manage_settings_bg .sub_item_bg .manage_sub_item_bg > div:before, .connect_info_bg:before, .common_separate_bg.horizontal_line:before, .item_bg.signal:before, .item_bg.location:before, .manage_settings_bg > div.horizontal_line:before, .host_div, .separation_line i) {
+	border-color: var(--wm-border);
+	background-color: var(--wm-border);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .system_settings_bg:hover {
+	background-color: var(--wm-surface-alt);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.system_settings_bg .switch.off, .manage_switch_led .switch.off, .manage_switch_wifi .switch.off) {
+	background: var(--wm-surface-raised);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.system_settings_bg .switch.on, .manage_switch_led .switch.on, .manage_switch_wifi .switch.on) {
+	background: var(--wm-accent);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .system_settings_bg .switch:before {
+	background: var(--wm-on-accent);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .client_list_bg .client_icon_bg.default_icon {
+	background-color: transparent;
+	box-shadow: none;
+	filter: brightness(0) opacity(0.72);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body .client_list_bg .client_icon_bg.default_icon {
+	filter: brightness(0) invert(1) opacity(0.86);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .aimesh_tab {
+	color: var(--wrt6-text-body);
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .aimesh_tab > span.clicked:before {
+	border-bottom-color: var(--wrt6-link);
+}
+
+/* Issue #1088: AiProtection card descriptions are body copy, not warnings;
+ * keep the legacy inline #FC0 from turning them brown in the light palette. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #FormTitle#FormTitle .block_bg div:is(
+	[style*="font-size: 14px;color:#FC0" i],
+	[style*="font-size:14px;color:#FC0" i]
+) {
+	color: var(--wrt6-text-subtle) !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #FormTitle :is(#mali_count, #vp_count, #infected_count, #mals_count, #cc_count) {
+	color: var(--wrt6-text-strong) !important;
+}
+
+/* Issue #1088: replace the 31px bitmap add/edit/remove buttons with theme
+ * line icons on the matching control surface. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.add_btn, .edit_btn, .remove_btn) {
+	background-color: var(--wm-surface-alt);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 18px 18px;
+	border: 1px solid var(--wm-border-strong);
+	border-radius: 8px;
+	box-shadow: none;
+	color: var(--wrt6-link);
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] body :is(.add_btn, .edit_btn, .remove_btn) {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006CE1' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body :is(.add_btn, .edit_btn, .remove_btn) {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C9FFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] body .remove_btn {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006CE1' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body .remove_btn {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C9FFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant="light"][data-webui-skin="wrt6"] body .edit_btn {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006CE1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant="dark"][data-webui-skin="wrt6"] body .edit_btn {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C9FFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z'/%3E%3C/svg%3E");
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.add_btn, .edit_btn, .remove_btn):hover {
+	background-color: var(--wm-accent-soft);
+	border-color: var(--wrt6-link);
+}
+
+/* Issue #1088: the page column is one solid card surface instead of a
+ * gradient that only shows the inner FormTitle as a separate card. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .content > tbody > tr > td:nth-child(3) {
+	background-color: var(--wm-surface) !important;
+	background-image: none !important;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.add_btn, .edit_btn, .remove_btn) {
+	box-sizing: border-box;
+	height: 32px;
+	padding: 0;
+	width: 32px;
+}

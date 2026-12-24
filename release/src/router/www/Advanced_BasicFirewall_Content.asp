@@ -689,17 +689,20 @@ if(val < min || val > max) {		//is_in_range
 										</tr>
 							      	</table>
 									<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table fw_input_grid">
+										<colgroup>
+											<col width="30%"><col width="36%"><col width="22%"><col width="12%">
+										</colgroup>
 										<thead>
 											<tr>
-							              		<td colspan="7"><#FirewallIPv6_list#>&nbsp;(<#List_limit#>&nbsp;128)</td>
+										<td colspan="4"><#FirewallIPv6_list#>&nbsp;(<#List_limit#>&nbsp;128)</td>
 							            	</tr>
 							 		  	</thead>
 							 		  	
 							          	<tr>											
-								            <th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,25);"><#FirewallConfig_LanWanSrcIP_itemname#></a></th>
-											<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,24);"><#FirewallConfig_LanWanSrcPort_itemname#></a></th>
-								            <th><#IPConnection_VServerProto_itemname#></th>
-											<th><#list_add_delete#></th>
+								            <th width="30%"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,25);"><#FirewallConfig_LanWanSrcIP_itemname#></a></th>
+											<th width="36%"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,24);"><#FirewallConfig_LanWanSrcPort_itemname#></a></th>
+								            <th width="22%"><#IPConnection_VServerProto_itemname#></th>
+											<th width="12%"><#list_add_delete#></th>
 							          	</tr>  
 							          		        
 							          	<tr>											
@@ -753,19 +756,22 @@ if(val < min || val > max) {		//is_in_range
 							      	</table>			
 							      	
 									<table width="100%" border="1" align="center" cellpadding="4" cellspacing="0" class="FormTable_table fw_input_grid">
+										<colgroup>
+											<col width="15%"><col width="24%"><col width="24%"><col width="14%"><col width="11%"><col width="12%">
+										</colgroup>
 										<thead>
 											<tr>
-							              		<td colspan="7"><#FirewallIPv6_list#>&nbsp;(<#List_limit#>&nbsp;128)</td>
+										<td colspan="6"><#FirewallIPv6_list#>&nbsp;(<#List_limit#>&nbsp;128)</td>
 							            	</tr>
 							 		  	</thead>
 							 		  	
 							          	<tr>
-											<th><#BM_UserList1#></th>
-											<th><#FirewallIPv6_remoteIP#></th>
-								            		<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,25);"><#IPConnection_VServerIP_itemname#></a></th>
-											<th><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,24);"><#FirewallConfig_LanWanSrcPort_itemname#></a></th>
-								            		<th><#IPConnection_VServerProto_itemname#></th>
-											<th><#list_add_delete#></th>
+											<th width="15%"><#BM_UserList1#></th>
+											<th width="24%"><#FirewallIPv6_remoteIP#></th>
+										<th width="24%"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,25);"><#IPConnection_VServerIP_itemname#></a></th>
+											<th width="14%"><a class="hintstyle" href="javascript:void(0);" onClick="openHint(7,24);"><#FirewallConfig_LanWanSrcPort_itemname#></a></th>
+										<th width="11%"><#IPConnection_VServerProto_itemname#></th>
+											<th width="12%"><#list_add_delete#></th>
 							          	</tr>  
 							          		        
 							          	<tr>

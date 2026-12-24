@@ -36,16 +36,19 @@ var getUrlParameter = function getUrlParameter(param){
 	return "";
 };
 var theme = getUrlParameter("current_theme").toLocaleUpperCase();
-if(theme == "WHITE"){
-	$('link').filter("[href='/aimesh/aimesh_topology.css']").after('<link rel="stylesheet" type="text/css" href="/aimesh/aimesh_topology_' + theme + '.css">');
+var useWhiteTheme = theme == "WHITE" ||
+	(window.webuiTheme && window.webuiTheme.mode === "modern" &&
+	 window.webuiTheme.variant === "light" && window.webuiTheme.skin === "wrt6");
+if(useWhiteTheme){
+	$('link').filter("[href='/aimesh/aimesh_topology.css']").after('<link rel="stylesheet" type="text/css" href="/aimesh/aimesh_topology_WHITE.css">');
 }
 function initial(){
 	show_menu();
 	$("#AiMesh_Topology").load("/aimesh/aimesh_topology.html", function(){
 		setTimeout(function(){
 			$('link').filter("[href='/aimesh/aimesh_topology.css']").after('<link rel="stylesheet" type="text/css" href="/aimesh/aimesh_system_settings.css">');
-			if(theme == "WHITE"){
-				$('link').filter("[href='/aimesh/aimesh_system_settings.css']").after('<link rel="stylesheet" type="text/css" href="/aimesh/aimesh_system_settings_' + theme + '.css">');
+			if(useWhiteTheme){
+				$('link').filter("[href='/aimesh/aimesh_system_settings.css']").after('<link rel="stylesheet" type="text/css" href="/aimesh/aimesh_system_settings_WHITE.css">');
 			}
 			$("#AiMesh_System_Settings").load("/aimesh/aimesh_system_settings.html");
 			addNewScript("/general.js");
