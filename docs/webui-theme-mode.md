@@ -291,8 +291,9 @@ the headless page to `/Main_Login.asp` before the probe reporter runs, so QIS is
 verified statically (shared `color-table.css` plus the mobile `qis.css`/
 `icon.css`, and no `/css/webui-modern/` link). The same redirect limitation is
 documented in `tools/webui-preview/README.md`.
-AiMesh `*_WHITE.css` overrides only load when the page is opened with
-`current_theme=WHITE`, so they are not part of the normal legacy/modern cascade.
+AiMesh `*_WHITE.css` overrides load for legacy `current_theme=WHITE` and
+for the modern light WRT6 variant; the modern dark variant uses only the base
+AiMesh stylesheets and the theme layer.
 
 ## Browser baseline
 
