@@ -4081,6 +4081,12 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	box-shadow: inset 1px 0 0 var(--wrt6-d-border-soft);
 }
 
+/* Issue #1088: state.js can wrap the Network Map in a -140px container
+ * when the top warning hint is visible; keep the page below the status bar. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body #NM_shift {
+	margin-top: 0 !important;
+}
+
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .radio_hint {
 	border-radius: 10px !important;
 	box-shadow: var(--wrt6-d-shadow-soft);
@@ -5601,7 +5607,7 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 	color: var(--wrt6-text-body);
 }
 
-html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.custom_select input, .category_bg, .fw_version_title_bg, .signal_hint_text, .common_title, .common_title_content_bg, .common_separate_bg span, .wan_connect_info .connect_info_title, .client_tab_bg div, .client_num_bg div.right, .client_list_bg .client_content_bg > .client_content_mac_ip, .system_settings_bg .system_text, .manage_common_title, .popup_hint_bg .hint_text .gray_text) {
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body :is(.custom_select input, .category_bg, .fw_version_title_bg, .signal_hint_text, .common_title, .common_title_content_bg, .common_separate_bg span, .wan_connect_info .connect_info_title, .client_tab_bg div:not(.clicked), .client_num_bg div.right, .client_list_bg .client_content_bg > .client_content_mac_ip, .system_settings_bg .system_text, .manage_common_title, .popup_hint_bg .hint_text .gray_text) {
 	color: var(--wrt6-text-subtle);
 }
 
@@ -5678,6 +5684,13 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .aimesh_tab > span.clicked:before {
 	border-bottom-color: var(--wrt6-link);
+}
+
+/* Issue #1088: keep the AiMesh location select inside its own row and clear
+ * of the connection quality label below. */
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .primary_info_bg .item_bg.location {
+	height: auto !important;
+	overflow: visible;
 }
 
 /* Issue #1088: AiProtection card descriptions are body copy, not warnings;
