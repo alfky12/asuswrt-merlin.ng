@@ -82,6 +82,16 @@
         cursor: pointer;
 }
 
+/* Keep the legacy firmware and signature rows on their original line. */
+html:not([data-webui-theme="modern"]) .wrt6_fw_inline > div:first-child {
+	height: 33px;
+	margin-top: 5px;
+}
+html:not([data-webui-theme="modern"]) .wrt6_fw_inline > div:not(:first-child) {
+	margin-left: 200px;
+	margin-top: -38px;
+}
+
 #rbk_Block{
 	font-family: Arial, Helvetica, MS UI Gothic, MS P Gothic, Microsoft Yahei UI, sans-serif;
 	width:800px;
