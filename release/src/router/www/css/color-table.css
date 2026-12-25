@@ -5687,10 +5687,15 @@ html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body
 }
 
 /* Issue #1088: keep the AiMesh location select inside its own row and clear
- * of the connection quality label below. */
+ * of the connection quality label below, including when only the location
+ * input is present. */
 html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .primary_info_bg .item_bg.location {
 	height: auto !important;
 	overflow: visible;
+}
+
+html[data-webui-theme="modern"][data-webui-variant][data-webui-skin="wrt6"] body .primary_info_bg .item_bg.location .custom_select {
+	min-height: 37px;
 }
 
 /* Issue #1088: AiProtection card descriptions are body copy, not warnings;
